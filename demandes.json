@@ -223,5 +223,65 @@
         "id": 45,
         "text": "hi",
         "timestamp": "2025-09-18 10:49:11"
+    },
+    {
+        "id": 46,
+        "text": "hello",
+        "timestamp": "2025-09-18 10:29:55"
+    },
+    {
+        "id": 47,
+        "text": "hi",
+        "timestamp": "2025-09-18 10:32:32"
+    },
+    {
+        "id": 48,
+        "text": "hi",
+        "timestamp": "2025-09-18 10:32:34"
+    },
+    {
+        "id": 49,
+        "text": "hi chat, say me hello",
+        "timestamp": "2025-09-18 10:36:25"
+    },
+    {
+        "id": 50,
+        "text": "hi chat, say me hello",
+        "timestamp": "2025-09-18 10:36:37"
+    },
+    {
+        "id": 51,
+        "text": "tell me a story about a little girl with a cat in 5 sentences",
+        "timestamp": "2025-09-18 10:39:51"
+    },
+    {
+        "id": 52,
+        "text": "hi, could you generate me a small story about a girl",
+        "timestamp": "2025-09-18 10:46:57"
+    },
+    {
+        "id": 53,
+        "text": "hi, could you generate me a small story about a girl",
+        "timestamp": "2025-09-18 10:50:13"
+    },
+    {
+        "id": 54,
+        "text": "hi, could you generate me a small story about a girl",
+        "timestamp": "2025-09-18 10:51:18"
+    },
+    {
+        "id": 55,
+        "text": "hi, could you generate me a small story about a girl",
+        "timestamp": "2025-09-18 10:51:18"
+    },
+    {
+        "id": 56,
+        "text": "genrate me a story about Yanis",
+        "timestamp": "2025-09-18 10:56:43"
+    },
+    {
+        "id": 57,
+        "text": "genrate me a story about Yanis",
+        "timestamp": "2025-09-18 10:58:14"
     }
 ]

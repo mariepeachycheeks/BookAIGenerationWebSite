@@ -47,10 +47,8 @@ def load_responses():
     return []
 
 """def save_response(ai_response_text):
-    Sauvegarde une nouvelle réponse dans le fichier JSON
     responses = load_responses()
     
-    Créer un nouvel objet réponse
     new_response = {
         "id": len(responses) + 1,
         "text": ai_response_text, #promt.text

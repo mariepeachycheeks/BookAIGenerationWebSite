@@ -68,7 +68,7 @@ class LMStudioClient:
             
             
             payload = {
-                "model": "qwen/qwen3-8b", 
+                "model": "TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF", 
                 "messages": [
                     {"role": "user", "content": prompt}
                 ],
