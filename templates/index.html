@@ -25,7 +25,7 @@
               type="text"
               name="prompt"
               placeholder="Type your prompt here..."
-              value="{{ prompt }}"
+              value="{{ prompt if prompt else '' }}"
               autofocus
             />
           </div>
