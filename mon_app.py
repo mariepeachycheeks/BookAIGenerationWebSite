@@ -46,25 +46,21 @@ def load_responses():
             return json.load(f)
     return []
 
-"""def save_response(ai_response_text):
-    Sauvegarde une nouvelle réponse dans le fichier JSON
+def save_response(ai_response_text):
     responses = load_responses()
-    
-    Créer un nouvel objet réponse
+
     new_response = {
         "id": len(responses) + 1,
-        "text": ai_response_text, #promt.text
+        "text": ai_response_text,
         "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     }
     
-    Ajouter à la liste des réponses
     responses.append(new_response)
     
-    Sauvegarder dans le fichier JSON
     with open(RESPONSES_FILE, 'w', encoding='utf-8') as f:
         json.dump(responses, f, ensure_ascii=False, indent=4)
     
-    return new_response"""
+    return new_response
 
 @app.route('/', methods=['GET', 'POST'])
 def home():
@@ -75,29 +71,22 @@ def home():
             saved_demande = save_demandes(prompt)
             # Rediriger vers la page de visualisation avec l'ID de la réponse
             ai_response = lm_client.generate_response(prompt)
-            #save_response(ai_response)
-            return redirect(url_for('show_demande', demande_id=saved_demande["id"]))
+            print(ai_response)
+            save_response(ai_response)
+            return redirect(url_for('show_demande'))
     
     return render_template('index.html')
 
-@app.route('/demande/<int:demande_id>')
-def show_demande(demande_id):
-    """Affiche une demande et sa réponse"""
-    demandes = load_demandes()
-    reponses = load_responses()  # Charger aussi les réponses
+@app.route('/demande')
+def show_demande():
+    reponses = load_responses()  
+    demandes = load_demandes()  
+    reponse = reponses[-1]
+    demande = demandes[-1]
     
-    # Trouver la demande
-    demande = next((r for r in demandes if r['id'] == demande_id), None)
-    
-    # Trouver la réponse correspondante (même ID)
-    reponse = next((r for r in reponses if r['id'] == demande_id), None)
-    
-    if demande:
-        return render_template('demande.html', 
-                             demande=demande, 
-                             reponse=reponse)  # Passer les deux au template
-    else:
-        return "Demande non trouvée", 404
+   
+    return render_template('demande.html', reponse=reponse, demande = demande)  
+ 
         
 @app.route('/generer_reponses')
 def generer_reponses():
