@@ -1,0 +1,42 @@
+[
+    {
+        "id": 1,
+        "text": "a story about a footballer",
+        "age": "8",
+        "langue": "francais",
+        "pages": "3",
+        "timestamp": "2025-09-19 15:56:23"
+    },
+    {
+        "id": 2,
+        "text": "a story about a footballer",
+        "age": "8",
+        "langue": "francais",
+        "pages": "3",
+        "timestamp": "2025-09-19 15:58:26"
+    },
+    {
+        "id": 3,
+        "text": "a story about a footballer",
+        "age": "8",
+        "langue": "francais",
+        "pages": "3",
+        "timestamp": "2025-09-19 15:58:44"
+    },
+    {
+        "id": 4,
+        "text": "a story about a footballer",
+        "age": "8",
+        "langue": "francais",
+        "pages": "3",
+        "timestamp": "2025-09-19 16:00:13"
+    },
+    {
+        "id": 5,
+        "text": "a sad story",
+        "age": "4",
+        "langue": "espagnol",
+        "pages": "4",
+        "timestamp": "2025-09-19 16:02:19"
+    }
+]

@@ -1,0 +1,30 @@
+[
+    {
+        "id": 2,
+        "prompt": "```\n\nNotes:\n- The JSON file should have a required `title` field.\n- Each page's `page` field contains the number of pages in the story, and the corresponding `text` field contains the text for each page.\n- The `moral` field is optional but recommended. It can provide a positive moral message to children reading the story.",
+        "ai_response": "a story about a footballer",
+        "processing_date": "2025-09-19 15:58:27",
+        "original_timestamp": "2025-09-19 15:58:27"
+    },
+    {
+        "id": 3,
+        "prompt": "a story about a footballer",
+        "ai_response": "```\n\nJSON Validation:\n\n```jsonc\n{\n  \"$schema\": \"https://json.schemastore.org/template\",\n  \"author\": \"<|user|>\",\n  \"name\": \"Histoire pour enfants de 8 ans sur un joueur d'équipe de football\",\n  \"description\": \"Un histoires pour enfants de 8 ans, sur un joueur d'équipe de football\",\n  \"main\": \"index.js\",\n  \"scripts\": {\n    \"start\": \"node index.js\"\n  },\n  \"license\": \"MIT\",\n  \"dependencies\": {\n    \"express\": \"^4.17.1\",\n    \"mongoose\": \"^5.9.23\",\n    \"body-parser\": \"^1.19.0\",\n    \"jsonwebtoken\": \"^8.5.1\"\n  }\n}\n```",
+        "processing_date": "2025-09-19 15:58:48",
+        "original_timestamp": "2025-09-19 15:58:48"
+    },
+    {
+        "id": 4,
+        "prompt": "a story about a footballer",
+        "ai_response": "Nous n'avons pas de cas d'utilisation de story en format JSON pour l'âge d'une enfant. Cependant, vous pouvez utiliser un exemple de story pour enfants comme ceci:\n\n```json\n{\n   \"title\": \"L'amour de la football\",\n   \"pages\": [\n     {\n       \"page\": 1,\n       \"text\": \"Un jour, une petite fille a été envoyée dans le but de remplacer son grand-père dans un match de foot. Elle avait pas mal d'intelligence et elle voulait voir les joueurs battre la tête pour leur équipe. Elle avait appris beaucoup de choses sur les balles de football, les couleurs des équipes et les règles du jeu. Mais le jour où son grand-père mourut, elle tomba amoureuse de ce sport et elle voulait faire le monde entier à l'aube de la journée pour jouer au foot !\"\n     },\n     {\n       \"page\": 2,\n       \"text\": \"Elle avait un talent exceptionnel pour le football. Elle pouvait voler les balles et prendre des coups de pied de la tête en plein air. Elle devint une star de l'équipe et elle fut choisie comme l'un des meilleurs joueurs du monde !\"\n     }\n   ],\n   \"moral\": \"Vous pouvez toujours trouver le plaisir du football dans votre vie!\"\n}\n```",
+        "processing_date": "2025-09-19 16:00:19",
+        "original_timestamp": "2025-09-19 16:00:19"
+    },
+    {
+        "id": 5,
+        "prompt": "a sad story",
+        "ai_response": "Voici une histoire pour enfants de 8 ans sur un tragique événement :\n\nFormat JSON obligatoire:\n{\n   \"title\": \"A sad story\",\n   \"pages\": [\n     {\n       \"page\": 1,\n       \"text\": \"Page 1 text\"\n     },\n     {\n       \"page\": 2,\n       \"text\": \"Page 2 text\"\n     }\n   ],\n   \"moral\": \"A tragic event with a positive moral\"\n}\nEn utilisant la syntaxe JSON et le format obligatoire, nous pouvons écrire une histoire pour enfants de 8 ans avec un titre, plusieurs pages, une morale positive, et des éléments de texte. Nous utilisons la notation courante pour la couverture et l'en-tête du contenu.",
+        "processing_date": "2025-09-19 16:02:22",
+        "original_timestamp": "2025-09-19 16:02:22"
+    }
+]
