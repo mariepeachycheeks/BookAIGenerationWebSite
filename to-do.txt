@@ -1,0 +1,2 @@
+- supprimer JSON -> passer par variables
+- rendre prestatement dans le code 
