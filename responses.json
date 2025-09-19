@@ -63,5 +63,138 @@
         "id": 13,
         "text": "<think>\nOkay, the user asked \"what time is it\". I need to respond in a friendly way. Since I can't access real-time data, I should let them know I can't tell the current time. Maybe add a cheerful message to keep it positive. Let me check if I should mention the time zone or if that's too much. No, better to keep it simple. Use emojis to make it friendly. Alright, that should work.\n</think>\n\nHello! I'm your assistant 😊 However, I can't access real-time data to tell you the current time. Would you like me to help with something else?",
         "timestamp": "2025-09-15 23:07:42"
+    },
+    {
+        "original_id": 57,
+        "prompt": "raconte moi une histoire",
+        "ai_response": "1. Titre clair et bienveillé : Le titre de cette histoire devrait être un élan le plus clair possible et suffisamment long pour pouvoir être précisément identifié au lecteur.\n2. Langue : La langue utilisée dans la história doit respecter les exigences du format demandé, sauf si cela implique une interprétation inapropiée ou d'autres mauvaises pratiques. Dans ce cas, vous devez indiquer l'exigence d'une autre langue et proposer une alternative.\n3. Ages : La date de publication du livre doit être dans le format JJMMD (année, mois et jour), avec un peu de liberté en termes de dates pour éviter les erreurs.\n4. Pages : L'organisation des pages est spécifiquement précisée. Chaque page ne doit contenir qu'une ou deux phrases courtes afin de rester claire et simple, tout en étant adaptées à l'âge indiqué.\n5. Moral: Le moral devrait être un élan positif et explicite, et il doit correspondre au format demandé. Pour une morale optimiste, vous pouvez ajouter des phrases courts pour mieux expliquer le sens du texte.\n6. Format JSON unique : Le format JSON est uniquement autorisé si vous souhaitez renvoyer ce contenu à un serveur web.\n7. Page 1 et page 2 : Ces pages doivent contenir des phrases courtes de façon à être adaptées aux enfants.\n8. Moral : Il doit y avoir un moral unique, optimiste et explicatif.\n9. Commentaires : N'oubliez pas de remplacer le JSON par un commentaire standard dans votre fichier HTML.\n10. Forme correcte : La syntaxe des mots est correcte et s'applique à l'âge indiqué.\n11. Réalisation de la page 1/2 : Si vous utilisez une autre langue que français, vous devriez également créer une page pour cette langue. Par exemple, si vous utilisez anglais, créez une version d'anglais en tant que page.\n\nEn revanche, si vous souhaitez ajouter un format de sérialisation alternative, n'oubliez pas d'indiquer le fichier JSON à créer lors de la création de votre contenu web.",
+        "processing_date": "2025-09-18 21:40:49",
+        "original_timestamp": "2025-09-18 21:40:49"
+    },
+    {
+        "original_id": 58,
+        "prompt": "raconte moi une histoire tout cour sur les pirates en style adventure pour un garçon de 5 ans en français",
+        "ai_response": "1. Titre clair et bienveillant: \"Titre clair et bienveillant\" est le titre global de l'histoire. Ce nom doit être un peu précis afin que les lecteurs puissent s'aider à identifier les pages qu'ils pourront lire.\n2. Langue: la langue de l'histoire doit être définie dans le JSON, car les différents formats de texte peuvent avoir des limites de compatibilité. Dans notre cas, nous avons choisi la langue française.\n3. Age range: l'âge de l'auteur doit être indiqué pour que le système d'identification des pages soit correctement établi. Les ages doivent respecter les limites de l'âge recommandé par l'AAP (American Academy of Pediatrics) et la norme internationale Ages and Stages Questionnaire (ASQ).\n4. Pages: le nombre de pages doit être indiqué dans le JSON, ce qui permet à la plateforme de la publication d'organiser les pages sur l'histoire en fonction des ages de lecture.\n5. Moral: la moralé doit être un poème ou une morale optimiste et distincte de l'història elle-même. La moralé peut être dans le style classique ou plus récente (par exemple, à partir du 21ème siècle), mais elle doit être adaptée aux enfants.\n6. Format: les pages doivent être écrite en français, même si la langue est donnée dans le JSON. Les formats de texte peuvent varier, mais nous avons choisi la langue française pour notre histoire.\n7. Sécuriité: chaque page doit terminerer bien et ne pas contenir de thèmes inappropris ou violents. Nous avons également éliminé le thème de la violence, car il peut être difficile de mettre en œuvre des plans de publication avec cette description.\n8. Pages à produire: pour chaque page, nous allons définir les phrases courtes, fluides et rafraîchissantes que l'on devra utiliser pour créer une histoire pour un garçon de 5 ans en français. Nous ne seront pas soumis au minimum requis de pages, mais nous serons plutôt soumis à des exigences de qualité à travers l'utilisation de phrases courtes et claires.",
+        "processing_date": "2025-09-18 23:00:51",
+        "original_timestamp": "2025-09-18 23:00:51"
+    },
+    {
+        "original_id": 59,
+        "prompt": "raconte moi l'histoire sur les pirates",
+        "ai_response": "Impossible de se connecter à LM Studio. Vérifiez que le serveur est démarré.",
+        "processing_date": "2025-09-19 14:43:03",
+        "original_timestamp": "2025-09-19 14:43:03"
+    },
+    {
+        "original_id": 60,
+        "prompt": "raconte moi une histoire tout cour sur les pirates en style adventure pour un garçon de 5 ans en français",
+        "ai_response": "S'applique à :\n- enfants de 8 ans (par exemple, un garçon)\n- langue française",
+        "processing_date": "2025-09-19 14:43:34",
+        "original_timestamp": "2025-09-19 14:43:34"
+    },
+    {
+        "original_id": 61,
+        "prompt": "raconte moi une histoire tout cour sur les pirates en style adventure pour un garçon de 5 ans en français",
+        "ai_response": "1. Title: \"A Young Writer's Collection of Vivid Historical Fictions for Young Adults\"\n2. Language: English (US)\n3. Audience: Young adults aged 8-12 years old\n4. Format: A strict format with clear and concise language, suitable for the intended age range.\n5. Number of pages: 8\n6. Moral: An optimistic and adaptive moral that appeals to young audiences.\n7. Page structure: A single title page featuring a brief introduction, followed by a collection of short, fluid and delightful historical fictions suitable for the intended age range. Each page should contain two to four phrase-long sentences with a positive message or illustrative language. The moral should be explicitly stated in the last page.",
+        "processing_date": "2025-09-19 14:48:24",
+        "original_timestamp": "2025-09-19 14:48:24"
+    },
+    {
+        "id": 62,
+        "prompt": "raconte moi l'histoire sur les pirates",
+        "ai_response": "1. Titre clair et bienveillant\n    - Nombre de page: 8\n    - Durée totale de l'histoire: 2-4 phrase(s) courtes, fluides et rasurantes\n    - Format JSON unique, sans markdown ni code fenêtre ou commentaire.\n    - Chaque page doit contenir 2 à 4 phrase(s) courtes maximum (maximum de pages = 8).\n    - L'histoire DOIT se terminer bien par une moralé optimiste distincte à la fin (fin: \"La vie est belle avec des pirates!\").\n\n2. Langue: Fr\n3. Age_range: 8 ans\n4. Pages: {\n     1: {\"page\": 1, \"text\": \"2 à 4 phrase(s) courtes pour la page 1.\"},\n     2: {\"page\": 2, \"text\": \"2 à 4 phrase(s) courtes pour la page 2.\"}\n    }\n5. Moral: \"Un morale optimiste et explicite\"\n6. Sécuriété: Contenu adapté aux enfants; pas de violence, pas de thèmes inappropriés.",
+        "processing_date": "2025-09-19 15:04:03",
+        "original_timestamp": "2025-09-19 15:04:03"
+    },
+    {
+        "id": 63,
+        "prompt": "raconte moi l'histoire sur un dragon",
+        "ai_response": "Souche de soirie obligatoire (JSON uniquement, aucune autre souche) :\n{\n  \"title\": \"Aventures dans le monde imaginaire\",\n  \"age_range\": \"8 ans\",\n  \"pages\": [\n    {\n      \"page\": 1,\n      \"text\": \"2 à 4 phrase(s) court(es) pour la page 1.\"\n    },\n    {\n      \"page\": 2,\n      \"text\": \"2 à 4 phrase(s) court(es) pour la page 2.\"\n    }\n    // ... jusqu'à 8 pages\n  ],\n  \"moral\": \"Une phrase unique optimiste et adaptée aux enfants.\"\n}\nRègle de soiré : ne pas inclure de code fenêtre, de commentaire ou de marqueur. Chaque page doit contenir 2 à 4 phrase(s) court(es), fluides et ras-surantes. Le récit DOIT se terminer bien, avec une moralé optimiste explicite.",
+        "processing_date": "2025-09-19 15:09:41",
+        "original_timestamp": "2025-09-19 15:09:41"
+    },
+    {
+        "id": 64,
+        "prompt": "raconte moi l'histoire sur une fille pirate",
+        "ai_response": "- Titre clair et bienveillant (langue: FR)\n- Ages de lecture: 8 ans et plus\n- Nombre de pages: 8\n- Page 1:\n   - 2 à 4 phrase(s) courtes pour la page 1\n- Page 2:\n   - 2 à 4 phrase(s) courtes pour la page 2\n- Moral: Un seul texte, optimiste et adapté aux enfants\n\nFormat JSON:\n{\n   \"title\": \"Titre clair et bienveillant\",\n   \"age_range\": \"8 ans\",\n   \"pages\": [\n      {\n         \"page\": 1,\n         \"text\": \"2 à 4 phrase(s) courtes pour la page 1\"\n      },\n      {\n         \"page\": 2,\n         \"text\": \"2 à 4 phrase(s) courtes pour la page 2\"\n      }\n   ],\n   \"moral\": \"Un seul texte optimiste et adapté aux enfants.\"\n}",
+        "processing_date": "2025-09-19 15:11:32",
+        "original_timestamp": "2025-09-19 15:11:32"
+    },
+    {
+        "id": 65,
+        "prompt": "raconte moi l'histoire",
+        "ai_response": "Nous avons rédigé une structure pour un livre pour enfants de l'âge indiqué, avec une histoire claire et bonne-veille, adaptée à l'âge indiqué, avec un vocabulaire clair et des phrases courtes quand c'est pertinent.\nLes pages doivent être composées de deux à quatre phrases courts maximales, sans code fenêtre ni commentaire. Le récit doit se terminer bien et la moralité doit être positive et explicite.\nLa structure est rédigée dans le format JSON, uniquement avec les informations requises (titre clair et bienveillant, âge d'âge, pages, morale). Nous avons également supprimé toutes les autres caractéristiques spécifiques aux livres pour enfants (format unique, code fenêtre, commentaire) pour ne pas entraîner des problèmes de sécurité.\nPour les pages de récit, le vocabulaire clair et des phrases courtes quand c'est pertinent sont indispensables pour que la moralité soit positive et explicite. Nous avons donc choisi ces deux valeurs pour toutes les pages du livre.",
+        "processing_date": "2025-09-19 15:15:02",
+        "original_timestamp": "2025-09-19 15:15:02"
+    },
+    {
+        "id": 66,
+        "prompt": "raconte moi l'histoire sur un dragon",
+        "ai_response": "Cet ouvrage est un livre de littérature jeunesse écrit par le auteur Toni Morrison, publié en français en 1987 sous le titre \"L'Avare\". Le titre global de ce récit est \"Un énorme dragon dans la jungle\". Il est composé d'une histore découpée en plusieurs pages (8) ainsi que d'une moralé optimiste distincte à la fin (1 page). La durée du récit est de 2 à 4 phrase courtes, fluides et rafraîchissantes. Le récit doit se terminer bien et la moralé doit être positive, explicite et déterminée. Les pages doivent contenir un total de 8 phrases courtes. Pour les écrire, vous pouvez utiliser le format JSON unique que nous avons préparé. Cette structure peut vous aider à produire les pages qui sont soumises pour la compétition. Veuillez renvoyer ce JSON uniquement et sans marxage, code fenchet, commentaire ou markdown.",
+        "processing_date": "2025-09-19 15:15:52",
+        "original_timestamp": "2025-09-19 15:15:52"
+    },
+    {
+        "id": 67,
+        "prompt": "raconte moi l'histoire sur une fille pirate",
+        "ai_response": "Selon votre requête, vous devez générer un fichier JSON qui contient les informations suivantes :\n- Un titre global, de 2 à 4 phrases (dans une structure courte, avec des caractères bruts et fluides)\n- Une collection de pages, chacune composée d'un ou plusieurs textes, entre 2 et 4 phrases (à la structure court et fluides, sans code, commentaires ou fichiers)\n- Une morale optimiste et adaptée à l'âge indiqué dans le format JSON unique, sans code fençé et sans commentaire.\n\nPour cela, vous devriez utiliser un langage de programmation comme Java ou JavaScript pour créer votre structure et votre requête JSON. Si vous avez besoin d'aide pour les technologies à utiliser, nous pouvons la rendre disponible à votre rendez-vous.\n\nPour plus d'informations sur le format JSON, voir la documentation officielle: https://www.json.org/json-en.html\n\nVotre fichier JSON doit être enregistré dans une extension `.json` uniquement, et vous devez également remplacer les espaces blancs par des virgules (`,`) pour que votre requête soit envoyée correctement.",
+        "processing_date": "2025-09-19 15:19:42",
+        "original_timestamp": "2025-09-19 15:19:42"
+    },
+    {
+        "id": 68,
+        "prompt": "raconte moi l'histoire sur un dragon",
+        "ai_response": "Verseleer: Kinderen op achtjarige leeftijd.\nTitel: Het dierenlied\nAuteur: een auteur van jonge historieën.\nHet verhaal bestaat uit twee pagina's, elk met ongeveer 2 tot 4 bewaarde woorden.\nDe moral is een optimistische en aangepaste afsluitende stukken.\nHet doel van deze tekst is op goede wijze de jeugd (8 jaar ouder) te laten denken over de dingen die ze kunnen lezen en zien.\nDe pagina's worden verdeeld in twee delen.\nElke pagina wordt een korte historie gepresenteerd, afkomstig van één of meer verhalen.\nNaast het historische verhaal vindt je een moral en een afsluitende stukken.\nDe structuur is een lijst met de titel van elke pagina, een historische verslag op korte termijn, een moralisering op grotere termijn en een afsluitende stukken voor de volledige historie.\nDe pagina's moeten worden gesorteerd naar het algemeen, zodat er geen schade aan de leergang kan ontstaan.\nEen onderwerp/propprogramma (inclusief moralisering) is opgemaakt met een bepaalde grammatica en in de voorwaarde dat er geen vraag of antwoord voorkomt.",
+        "processing_date": "2025-09-19 15:22:13",
+        "original_timestamp": "2025-09-19 15:22:13"
+    },
+    {
+        "id": 69,
+        "prompt": "raconte moi l'histoire sur les pirates",
+        "ai_response": "Langue: anglais\nPublic childrens' book:\n- Title: A Pirate Tale\n- Age range: 8 years and older\n- Number of pages: 8\n- Format: JSON format only, with no text before or after. Do not add comments or code fragments. Each page should contain 2 to 4 short, fluid and expressive phrases. The story's ending must be happy and explicit, without any violence, themes or inappropriate content.\n- Content: A short narrative about a young pirate who is trying to retrieve a treasure from his enemies. The moral of the story should be positive and explicit, such as \"The pirates finally found the treasure, and they were happy and proud.\"",
+        "processing_date": "2025-09-19 15:24:15",
+        "original_timestamp": "2025-09-19 15:24:15"
+    },
+    {
+        "id": 70,
+        "prompt": "raconte moi l'histoire sur un dragon",
+        "ai_response": "1. Title: \"Clear and benevolent story for 8-year olds\"\n2. Language: French\n3. Age range: 8 years and above\n4. Pages: 8 pages (each page consists of 2-4 short and fluid phrases)\n5. Moral: A happy ending with a positive moral\n6. Format: JSON only, no markdown, no code fences, no comments. Each page should contain 2 to 4 short phrase-like text units maximum. The story must end well and have a positive moral.",
+        "processing_date": "2025-09-19 15:24:54",
+        "original_timestamp": "2025-09-19 15:24:54"
+    },
+    {
+        "id": 71,
+        "prompt": "raconte moi l'histoire sur une fille pirate",
+        "ai_response": "Nombre de pages : 2\nPage 1\n- Page 1 text: Texte page 1\n\nPage 2\n- Page 2 text: Texte page 2\n\nMoral: Morale positive",
+        "processing_date": "2025-09-19 15:35:40",
+        "original_timestamp": "2025-09-19 15:35:40"
+    },
+    {
+        "id": 72,
+        "prompt": "raconte moi l'histoire sur un dragon",
+        "ai_response": "Nous avons créé un format JSON pour votre histoire qui doit être validé comme suit:\n```json\n{\n    \"title\": \"Titre\",\n    \"pages\": [\n        {\n            \"page\": 1,\n            \"text\": \"Texte page 1\"\n        },\n        {\n            \"page\": 2,\n            \"text\": \"Texte page 2\"\n        }\n    ],\n    \"moral\": \"Morale positive\"\n}\n```\nPour vous aider plus loin, nous pouvons générer automatiquement votre histoire en JSON pour vous, mais vous devez juste remplir le formulaire d'enregistrement et nous aider à extraire les valeurs appropriées du texte. Veuillez contacter l'assistant du service informatique pour obtenir plus de détails sur la procédure de soumission et la façon de récupérer votre histoire en JSON.",
+        "processing_date": "2025-09-19 15:39:25",
+        "original_timestamp": "2025-09-19 15:39:25"
+    },
+    {
+        "id": 73,
+        "prompt": "raconte moi l'histoire sur une fille pirate",
+        "ai_response": "Nombre d'éléments : 1 (titre), 2 (pages) + 1 (moral)\n\nListe des éléments JSON obligatoires:\n- titre\n- pages (un tableau de tableaux de tables, avec un tableau pour chaque page)\n- moral (une chaîne de caractères)\n\nExemple de morale positive: \"La bonne nouvelle est que la petite fille pirate a réussi à sauver son village des bandits.\"",
+        "processing_date": "2025-09-19 15:40:19",
+        "original_timestamp": "2025-09-19 15:40:19"
+    },
+    {
+        "id": 74,
+        "prompt": "raconte moi l'histoire sur les pirates",
+        "ai_response": "Cet exemple est un fichier JSON valide pour une histérie de 8 ans sur les pirates. Les champs obligatoires sont indiqués en rouge, les champs facultatifs en gras et les champs optionnels en italique. Le contenu de chaque page peut également être facultatif, dans ce cas, il est ajouté avec un triplet de commande `\"page\": 1, \"text\": \"Texte page 1\"`.\n\nLes lignes à coller sont toutes de couleur rouge, les lignes à indiquer le contenu à ajouter à chaque page sont en gras. La ligne `pages` contient les pages qui composent la histérie, avec les informations nécessaires pour chaque page. Les champs obligatoires sont les premières trois lignes de la table, où les champs facultatifs sont indiqués en suivant le modèle d'une ligne de commande JSON.\n\nEnfin, le morale positive est également obligatoire et a été ajouté à la table `moral`.",
+        "processing_date": "2025-09-19 15:47:20",
+        "original_timestamp": "2025-09-19 15:47:20"
+    },
+    {
+        "id": 75,
+        "prompt": "raconte moi l'histoire sur un dragon",
+        "ai_response": "`{\n    \"title\": \"Titre\",\n    \"pages\": [\n        {\n            \"page\": 1,\n            \"text\": \"Texte page 1\",\n            \"moral\": \"Morale positive\"\n        },\n        {\n            \"page\": 2,\n            \"text\": \"Texte page 2\",\n            \"moral\": \"Morale positive\"\n        }\n    ],\n    \"moral\": \"Morale positive\"\n}`",
+        "processing_date": "2025-09-19 15:50:53",
+        "original_timestamp": "2025-09-19 15:50:53"
     }
 ]
