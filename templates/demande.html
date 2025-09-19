@@ -1,272 +1,294 @@
 <!DOCTYPE html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Assistant IA - Réponse Générée</title>
-    <style>
-      /* Styles généraux */
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: 'Comic Sans MS', cursive, sans-serif;
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assistant IA - Réponse Générée</title>
+  <style>
+    /* Styles généraux */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e0f7fa 0%, #bbdefb 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Décorations */
+    .decoration {
+      position: absolute;
+      font-size: 2rem;
+      opacity: 0.7;
+      z-index: 0;
+      animation: float 6s infinite ease-in-out;
+    }
+
+    .star1 {
+      top: 10%;
+      left: 10%;
+      color: #ffeb3b;
+      animation-delay: 0s;
+    }
+
+    .star2 {
+      top: 15%;
+      right: 15%;
+      color: #ff9800;
+      animation-delay: 2s;
+    }
+
+    .cloud {
+      bottom: 20%;
+      left: 15%;
+      animation-delay: 1s;
+    }
+
+    .heart {
+      bottom: 15%;
+      right: 10%;
+      color: #f44336;
+      animation-delay: 3s;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
       }
-      
-      body {
-        background: linear-gradient(135deg, #e0f7fa 0%, #bbdefb 100%);
-        min-height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 20px;
-        position: relative;
-        overflow-x: hidden;
+
+      50% {
+        transform: translateY(-20px) rotate(10deg);
       }
-      
-      /* Décorations */
-      .decoration {
-        position: absolute;
-        font-size: 2rem;
-        opacity: 0.7;
-        z-index: 0;
-        animation: float 6s infinite ease-in-out;
+    }
+
+    /* Conteneur principal */
+    .container {
+      width: 100%;
+      max-width: 800px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Boîte de contenu */
+    .cartoon-box {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      border: 3px solid #bbdefb;
+      text-align: center;
+    }
+
+    /* Icône de succès */
+    .success-icon {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
       }
-      
-      .star1 {
-        top: 10%;
-        left: 10%;
-        color: #ffeb3b;
-        animation-delay: 0s;
+
+      50% {
+        transform: scale(1.1);
       }
-      
-      .star2 {
-        top: 15%;
-        right: 15%;
-        color: #ff9800;
-        animation-delay: 2s;
+    }
+
+    /* Titre */
+    h1 {
+      color: #1565c0;
+      margin-bottom: 25px;
+      font-size: 2.2rem;
+      text-shadow: 2px 2px 0px #bbdefb;
+    }
+
+    /* Conteneur de réponse */
+    .response-container {
+      background: #e3f2fd;
+      border-radius: 15px;
+      padding: 20px;
+      margin: 20px 0;
+      border-left: 5px solid #2196f3;
+      text-align: left;
+    }
+
+    /* Prompt utilisateur */
+    .prompt-text {
+      font-weight: bold;
+      color: #1565c0;
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+    }
+
+    /* Réponse IA */
+    .response-text {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      color: #333;
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 15px 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Métadonnées */
+    .response-meta {
+      margin-top: 15px;
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    /* Liens d'action */
+    .action-links {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 25px;
+      flex-wrap: wrap;
+    }
+
+    .action-link {
+      display: inline-block;
+      padding: 12px 25px;
+      background: #2196f3;
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(33, 150, 243, 0.3);
+    }
+
+    .action-link:hover {
+      background: #1565c0;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(33, 150, 243, 0.4);
+    }
+
+    .action-link.secondary {
+      background: #f5f5f5;
+      color: #666;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .action-link.secondary:hover {
+      background: #e0e0e0;
+      color: #333;
+    }
+
+    /* Indicateur de chargement */
+    .loading {
+      display: none;
+      margin: 20px 0;
+    }
+
+    .loading-spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #2196f3;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
       }
-      
-      .cloud {
-        bottom: 20%;
-        left: 15%;
-        animation-delay: 1s;
+
+      100% {
+        transform: rotate(360deg);
       }
-      
-      .heart {
-        bottom: 15%;
-        right: 10%;
-        color: #f44336;
-        animation-delay: 3s;
-      }
-      
-      @keyframes float {
-        0%, 100% { transform: translateY(0) rotate(0deg); }
-        50% { transform: translateY(-20px) rotate(10deg); }
-      }
-      
-      /* Conteneur principal */
-      .container {
-        width: 100%;
-        max-width: 800px;
-        position: relative;
-        z-index: 1;
-      }
-      
-      /* Boîte de contenu */
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
       .cartoon-box {
-        background: white;
-        border-radius: 20px;
-        padding: 30px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        border: 3px solid #bbdefb;
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      .action-links {
+        flex-direction: column;
+      }
+
+      .action-link {
+        width: 100%;
         text-align: center;
       }
-      
-      /* Icône de succès */
-      .success-icon {
-        font-size: 4rem;
-        margin-bottom: 20px;
-        animation: pulse 1.5s infinite;
-      }
-      
-      @keyframes pulse {
-        0%, 100% { transform: scale(1); }
-        50% { transform: scale(1.1); }
-      }
-      
-      /* Titre */
-      h1 {
-        color: #1565c0;
-        margin-bottom: 25px;
-        font-size: 2.2rem;
-        text-shadow: 2px 2px 0px #bbdefb;
-      }
-      
-      /* Conteneur de réponse */
-      .response-container {
-        background: #e3f2fd;
-        border-radius: 15px;
-        padding: 20px;
-        margin: 20px 0;
-        border-left: 5px solid #2196f3;
-        text-align: left;
-      }
-      
-      /* Prompt utilisateur */
-      .prompt-text {
-        font-weight: bold;
-        color: #1565c0;
-        margin-bottom: 15px;
-        font-size: 1.1rem;
-      }
-      
-      /* Réponse IA */
-      .response-text {
-        font-size: 1.2rem;
-        line-height: 1.6;
-        color: #333;
-        background: white;
-        padding: 15px;
-        border-radius: 10px;
-        margin: 15px 0;
-        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-      }
-      
-      /* Métadonnées */
-      .response-meta {
-        margin-top: 15px;
-        font-size: 0.9rem;
-        color: #666;
-      }
-      
-      /* Liens d'action */
-      .action-links {
-        display: flex;
-        justify-content: center;
-        gap: 15px;
-        margin-top: 25px;
-        flex-wrap: wrap;
-      }
-      
-      .action-link {
-        display: inline-block;
-        padding: 12px 25px;
-        background: #2196f3;
-        color: white;
-        text-decoration: none;
-        border-radius: 50px;
-        font-weight: bold;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 8px rgba(33, 150, 243, 0.3);
-      }
-      
-      .action-link:hover {
-        background: #1565c0;
-        transform: translateY(-3px);
-        box-shadow: 0 6px 12px rgba(33, 150, 243, 0.4);
-      }
-      
-      .action-link.secondary {
-        background: #f5f5f5;
-        color: #666;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-      }
-      
-      .action-link.secondary:hover {
-        background: #e0e0e0;
-        color: #333;
-      }
-      
-      /* Indicateur de chargement */
-      .loading {
-        display: none;
-        margin: 20px 0;
-      }
-      
-      .loading-spinner {
-        width: 40px;
-        height: 40px;
-        border: 4px solid #f3f3f3;
-        border-top: 4px solid #2196f3;
-        border-radius: 50%;
-        animation: spin 1s linear infinite;
-        margin: 0 auto;
-      }
-      
-      @keyframes spin {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
-      }
-      
-      /* Responsive */
-      @media (max-width: 600px) {
-        .cartoon-box {
-          padding: 20px;
-        }
-        
-        h1 {
-          font-size: 1.8rem;
-        }
-        
-        .action-links {
-          flex-direction: column;
-        }
-        
-        .action-link {
-          width: 100%;
-          text-align: center;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="decoration star1">★</div>
-    <div class="decoration star2">★</div>
-    <div class="decoration cloud">☁️</div>
-    <div class="decoration heart">❤️</div>
-<div class="response-container">
-          <!-- Afficher la question -->
-          <p class="prompt-text">Votre question: "{{ demande.text }}"</p>
-          
-          <!-- Afficher la réponse si elle existe -->
-          <div class="response-text">
-            {% if reponse %}
-              {{ reponse.text }}
-            {% else %}
-              ⏳ Réponse en cours de génération...
-            {% endif %}
-          </div>
-          
-          <div class="response-meta">
-            <p>ID: #{{ demande.id }} | Généré le: {{ demande.timestamp }}</p>
-          </div>
-        </div>
+    }
+  </style>
+</head>
 
-        <div class="action-links">
-          <a href="{{ url_for('home') }}" class="action-link">
-            ↩️ Poser une nouvelle question
-          </a>
-          <a href="/" class="action-link secondary"> 🏠 Retour à l'accueil </a>
-        </div>
-      </div>
+<body>
+  <div class="decoration star1">★</div>
+  <div class="decoration star2">★</div>
+  <div class="decoration cloud">☁️</div>
+  <div class="decoration heart">❤️</div>
+  <div class="response-container">
+    <!-- Afficher la question -->
+    <p class="prompt-text">Votre question: "{{ demande.text }}"</p>
+
+    Afficher la réponse si elle existe
+    <div class="response-text">
+      {% if reponse %}
+      {{ reponse.text }}
+      {% else %}
+      ⏳ Réponse en cours de génération...
+      {% endif %}
     </div>
 
-    <script>
-      // Fonction pour afficher l'indicateur de chargement
-      function showLoading() {
-        document.getElementById('loadingIndicator').style.display = 'block';
-      }
-      
-      // Fonction pour cacher l'indicateur de chargement
-      function hideLoading() {
-        document.getElementById('loadingIndicator').style.display = 'none';
-      }
-      
-      // Si la page vient d'être chargée, on cache l'indicateur de chargement
-      document.addEventListener('DOMContentLoaded', function() {
-        hideLoading();
-      });
-    </script>
-  </body>
+    <div class="response-meta">
+      <p>ID: #{{ demande.id }} | Généré le: {{ demande.timestamp }}</p>
+    </div>
+  </div>
+
+  <div class="action-links">
+    <a href="{{ url_for('home') }}" class="action-link">
+      ↩️ Poser une nouvelle question
+    </a>
+    <a href="/" class="action-link secondary"> 🏠 Retour à l'accueil </a>
+  </div>
+  </div>
+  </div>
+
+  <script>
+    // Fonction pour afficher l'indicateur de chargement
+    function showLoading() {
+      document.getElementById('loadingIndicator').style.display = 'block';
+    }
+
+    // Fonction pour cacher l'indicateur de chargement
+    function hideLoading() {
+      document.getElementById('loadingIndicator').style.display = 'none';
+    }
+
+    // Si la page vient d'être chargée, on cache l'indicateur de chargement
+    document.addEventListener('DOMContentLoaded', function () {
+      hideLoading();
+    });
+  </script>
+</body>
+
 </html>

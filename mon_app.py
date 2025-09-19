@@ -18,7 +18,7 @@ def load_demandes():
             return json.load(f)
     return []
 
-def save_demandes(prompt_text):
+def save_demandes(prompt_text, age, langue, pages):
     """Sauvegarde une nouvelle demande dans le fichier JSON"""
     demandes = load_demandes()
     
@@ -26,6 +26,9 @@ def save_demandes(prompt_text):
     new_demande = {
         "id": len(demandes) + 1,
         "text": prompt_text,
+        "age": age,
+        "langue": langue,
+        "pages": pages,
         "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     }
     
@@ -65,10 +68,13 @@ def save_response(ai_response_text):
 @app.route('/', methods=['GET', 'POST'])
 def home():
     if request.method == 'POST':
+        age = request.form.get('age', '').strip()
+        langue = request.form.get('langue', '').strip()
+        pages = request.form.get('pages', '').strip()
         prompt = request.form.get('prompt', '').strip()
-        if prompt:
+        if prompt and age and langue and pages:
             # Sauvegarder la réponse
-            saved_demande = save_demandes(prompt)
+            saved_demande = save_demandes(prompt, age, langue, pages)
             # Rediriger vers la page de visualisation avec l'ID de la réponse
             ai_response = lm_client.generate_response(prompt)
             print(ai_response)

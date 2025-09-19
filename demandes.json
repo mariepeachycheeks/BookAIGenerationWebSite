@@ -333,5 +333,52 @@
         "id": 67,
         "text": "give a me a story about nadia ben shika",
         "timestamp": "2025-09-18 12:12:02"
+    },
+    {
+        "id": 68,
+        "text": "a story about a footballer",
+        "timestamp": "2025-09-18 12:42:48"
+    },
+    {
+        "id": 69,
+        "text": "a story about a footballer",
+        "timestamp": "2025-09-18 12:46:14"
+    },
+    {
+        "id": 70,
+        "text": "a story about a footballer",
+        "timestamp": "2025-09-18 12:46:18"
+    },
+    {
+        "id": 71,
+        "text": "a story about romance in vienna",
+        "age": "8",
+        "langue": "francais",
+        "pages": "3",
+        "timestamp": "2025-09-19 15:05:13"
+    },
+    {
+        "id": 72,
+        "text": "a story about romance in vienna",
+        "age": "6",
+        "langue": "francais",
+        "pages": "3",
+        "timestamp": "2025-09-19 15:07:15"
+    },
+    {
+        "id": 73,
+        "text": "a story about a footballer",
+        "age": "8",
+        "langue": "fr",
+        "pages": "4",
+        "timestamp": "2025-09-19 15:10:48"
+    },
+    {
+        "id": 74,
+        "text": "a story about a footballer",
+        "age": "2",
+        "langue": "er",
+        "pages": "4",
+        "timestamp": "2025-09-19 15:12:35"
     }
 ]
