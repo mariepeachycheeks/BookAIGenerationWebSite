@@ -248,12 +248,13 @@
   <div class="decoration heart">❤️</div>
   <div class="response-container">
     <!-- Afficher la question -->
-    <p class="prompt-text">Votre question: "{{ demande.text }}"</p>
+     <!-- titre -->
+    <p class="prompt-text">Votre question: "{{ demande.text }}"</p> 
 
-    Afficher la réponse si elle existe
+   <!-- Afficher la réponse si elle existe -->
     <div class="response-text">
       {% if reponse %}
-      {{ reponse.text }}
+       {{ reponse.ai_response }}
       {% else %}
       ⏳ Réponse en cours de génération...
       {% endif %}

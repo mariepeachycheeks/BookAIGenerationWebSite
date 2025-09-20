@@ -38,48 +38,48 @@ class LMStudioClient:
         ]
 
         schema_instruction = f"""
-FORMAT DE SORTIE OBLIGATOIRE (JSON UNIQUEMENT, AUCUNE AUTRE SORTIE) :
-{{
-  "title": "Titre clair et bienveillant",
-  "language": "{lang}",
-  "age_range": "{str(age) + ' ans' if age else 'enfants'}",
-  "pages": [
-    {{"page": 1, "text": "2 à 4 phrases courtes pour la page 1."}},
-    {{"page": 2, "text": "2 à 4 phrases courtes pour la page 2."}}
-    // ... jusqu'à {pages} pages
-  ],
-  "moral": "Une phrase unique, optimiste et adaptée aux enfants."
-}}
-RÈGLES DE SORTIE : renvoyer UNIQUEMENT ce JSON, sans markdown, sans code fence, sans commentaire.
-Chaque page doit contenir 2 à 4 phrases courtes maximum.
-Le récit DOIT se terminer bien, et la morale DOIT être positive et explicite.
+ÉCRIS UNE BELLE HISTOIRE POUR ENFANTS DE {age} ANS EN {lang.upper()}.
+
+THÈME : {prompt_text.strip()}
+
+FORMAT :
+- UN TITRE AMUSANT
+- {pages} PAGES AVEC 2-4 PHRASES COURTES PAR PAGE  
+- UNE BELLE MORALE POSITIVE
+
+EXEMPLE :
+
+TITRE: L'aventure du petit nuage
+
+PAGE 1: Petit Nuage aimait voyager dans le ciel bleu.
+PAGE 2: Un jour, il voulut visiter la grande montagne.
+PAGE 3: Il rencontra des oiseaux qui devinrent ses amis.
+PAGE 4: Ensemble, ils créèrent un arc-en-ciel magnifique.
+
+MORALE: Les plus belles aventures se vivent avec des amis.
+
+MAINTENANT, ÉCRIS TON HISTOIRE COMPLÈTE :
 """
 
         system_content = (
-    "Tu es un auteur de littérature jeunesse. "
-    "Tu écris des histoires bienveillantes, imagées, adaptées à l'âge indiqué. "
-    "TU DOIS IMPÉRATIVEMENT répondre UNIQUEMENT avec un JSON valide, sans aucun texte avant ou après. "
-    "NE FAIS PAS de commentaires, NE RÉPÈTE PAS les instructions, GÉNÈRE DIRECTEMENT l'histoire en JSON."
-)
+            "Tu es un merveilleux conteur pour enfants. "
+            "Tu écris des histoires magiques, émouvantes et adaptées à l'âge des enfants. "
+            "Utilise un langage simple, des phrases courtes et une morale positive. "
+            "Fais rêver les enfants avec ton imagination !"
+        )
 
         user_content = (
-    f"Écris une histoire pour enfants de 8 ans sur: {prompt_text.strip()}\n\n"
-    "Format JSON obligatoire:\n"
-    "{\n"
-    '  "title": "Titre",\n'
-    '  "pages": [\n'
-    '    {"page": 1, "text": "Texte page 1"},\n'
-    '    {"page": 2, "text": "Texte page 2"}\n'
-    '  ],\n'
-    '  "moral": "Morale positive"\n'
-    "}"
-)
+            f"Écris une histoire pour enfants de {age} ans en {lang} sur le thème: {prompt_text.strip()}\n\n"
+            f"L'histoire doit faire {pages} pages, chaque page avec 2-4 phrases courtes.\n"
+            "Format simple et naturel comme un vrai livre pour enfants."
+        )
+        
         return [
             {"role": "system", "content": system_content},
             {"role": "user", "content": user_content},
         ]
 
-    def generate_response(self, prompt_text):
+    def generate_response(self, prompt_text, age="8", language="fr", pages="8"):
         """
         Envoie une requête à LM Studio avec le format d'histoire structurée
         """
@@ -87,9 +87,9 @@ Le récit DOIT se terminer bien, et la morale DOIT être positive et explicite.
             # Créer le payload pour l'histoire structurée
             story_payload = {
                 "prompt": prompt_text,
-                "language": "fr",
-                "pages": DEFAULT_PAGES,
-                "audience_age": "8"
+                "language": language,
+                "pages": int(pages),
+                "audience_age": age
             }
             
             # Construire les messages avec le format structuré
@@ -101,7 +101,7 @@ Le récit DOIT se terminer bien, et la morale DOIT être positive et explicite.
                 "model": "tinyllama-1.1b-chat-v1.0", 
                 "messages": messages,
                 "temperature": 0.7,
-                "max_tokens": 5000  # Augmenté pour les histoires longues
+                "max_tokens": 5000
             }
             
             print(f"Envoi de la requête à: {self.chat_endpoint}")
@@ -110,7 +110,7 @@ Le récit DOIT se terminer bien, et la morale DOIT être positive et explicite.
                 self.chat_endpoint,
                 headers=headers,
                 json=payload,
-                timeout=90  # Timeout plus long pour les histoires
+                timeout=130
             )
             
             print(f"Réponse HTTP: {response.status_code}")
@@ -159,7 +159,7 @@ Le récit DOIT se terminer bien, et la morale DOIT être positive et explicite.
             print(f"Toutes les réponses ont été sauvegardées dans {output_file}")
             return {
                 "success": True,
-                "message": f"{len(all_responses)} réponses sauvegardées dans {output_file}",
+                "message": f"{len(all_responses)} réponses sauvegardées dans {output_file}", 
                 "output_file": output_file
             }
             
@@ -169,7 +169,6 @@ Le récit DOIT se terminer bien, et la morale DOIT être positive et explicite.
             return {"success": False, "error": "Erreur de décodage JSON"}
         except Exception as e:
             return {"success": False, "error": f"Erreur: {str(e)}"}
-
 
 
 # Instance globale du client

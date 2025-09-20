@@ -91,7 +91,7 @@ def home():
             # Sauvegarder la réponse
             saved_demande = save_demandes(prompt, age, langue, pages)
             # Rediriger vers la page de visualisation avec l'ID de la réponse
-            ai_response = lm_client.generate_response(prompt)
+            ai_response = lm_client.generate_response(prompt, age, langue, pages)
             print(ai_response)
             save_response(saved_demande["id"], prompt, ai_response)
             return redirect(url_for('show_demande', demande_id=saved_demande["id"]))
