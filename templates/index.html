@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartoon Prompt</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+
+<body>
+  <div class="decoration star1">★</div>
+  <div class="decoration star2">★</div>
+  <div class="decoration cloud">☁️</div>
+  <div class="decoration heart">❤️</div>
+
+  <div class="container">
+    <div class="cartoon-box">
+      <h1>Enter Your Prompt</h1>
+
+      <form method="POST" action="/">
+        <!-- Champ Âge -->
+        <div class="input-container">
+          <input type="number" name="age" placeholder="Entrez votre âge" min="0" required value="{{ age }}" />
+        </div>
+
+        <!-- Champ Langue -->
+        <div class="input-container">
+          <input type="text" name="langue" placeholder="Entrez la langue" required value="{{ langue }}" />
+        </div>
+
+        <!-- Champ Nombre de pages -->
+        <div class="input-container">
+          <input type="number" name="pages" placeholder="Entrez le nombre de pages" min="1" required
+            value="{{ pages }}" />
+        </div>
+
+        <!-- Champ texte pour le prompt -->
+        <div class="input-container">
+          <input type="text" name="prompt" placeholder="Type your prompt here..." value="{{ prompt }}" autofocus />
+        </div>
+
+        <button type="submit">Submit</button>
+      </form>
+
+      {% if age and langue and pages and prompt %}
+      <div class="result">
+        <p>Âge : <strong>{{ age }}</strong></p>
+        <p>Langue : <strong>{{ langue }}</strong></p>
+        <p>Nombre de pages : <strong>{{ pages }}</strong></p>
+        <p>Prompt : <strong>{{ prompt }}</strong></p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</body>
+
+</html>
