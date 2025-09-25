@@ -3,7 +3,9 @@ import json
 import os
 from datetime import datetime
 
-DEFAULT_PAGES = int(os.getenv("STORY_PAGES", "8"))
+DEFAULT_PAGES =10
+DEFAULT_AGE=10
+LM_MODEL="qwen/qwen3-8b"
 
 
 class LMStudioClient:
@@ -13,9 +15,9 @@ class LMStudioClient:
     
     def build_messages(self, payload: dict) -> list:
         """
-        Construit les messages 'system' + 'user' pour une histoire structurée
+        Builds 'system' + 'user' messages for a structured story
         """
-        lang = payload.get("language", "fr").strip()
+        lang = payload.get("language", "en").strip()
         age = payload.get("audience_age", None)
         style = payload.get("style", None)
         length = payload.get("length", payload.get("lenght", None))
@@ -24,73 +26,85 @@ class LMStudioClient:
         
         constraints = []
         if age:
-            constraints.append(f"Public cible: enfants ~{age} ans.")
+            constraints.append(f"Target audience: children ~{age} years old.")
         if style:
-            constraints.append(f"Style souhaité: {style}.")
+            constraints.append(f"Desired style: {style}.")
         if length:
-            constraints.append(f"Longueur indicative: {length}.")
+            constraints.append(f"Indicative length: {length}.")
         
         constraints += [
-            "Structure: un titre global; une histoire découpée en plusieurs pages; une morale optimiste distincte à la fin.",
-            "Fin: l'histoire doit se terminer bien (happy end) avec une morale positive.",
-            "Langue: répondre strictement dans la langue demandée.",
-            "Sécurité: contenu adapté à des enfants; pas de violence, pas de thèmes inappropriés.",
+            "Structure: a global title; a story divided into multiple pages; a distinct optimistic moral at the end.",
+            "Ending: the story must end well (happy ending) with a positive moral.",
+            "Language: respond strictly in the requested language.",
+            "Safety: content suitable for children; no violence, no inappropriate themes.",
         ]
 
         schema_instruction = f"""
-FORMAT DE SORTIE OBLIGATOIRE (JSON UNIQUEMENT, AUCUNE AUTRE SORTIE) :
-{{
-  "title": "Titre clair et bienveillant",
-  "language": "{lang}",
-  "age_range": "{str(age) + ' ans' if age else 'enfants'}",
-  "pages": [
-    {{"page": 1, "text": "2 à 4 phrases courtes pour la page 1."}},
-    {{"page": 2, "text": "2 à 4 phrases courtes pour la page 2."}}
-    // ... jusqu'à {pages} pages
-  ],
-  "moral": "Une phrase unique, optimiste et adaptée aux enfants."
-}}
-RÈGLES DE SORTIE : renvoyer UNIQUEMENT ce JSON, sans markdown, sans code fence, sans commentaire.
-Chaque page doit contenir 2 à 4 phrases courtes maximum.
-Le récit DOIT se terminer bien, et la morale DOIT être positive et explicite.
-"""
+    GENERATE A COMPLETE STORY FOR {age}-YEAR-OLD CHILDREN IN {lang}.
+
+    THEME: {prompt_text.strip()}
+
+    INSPIRATION:
+    - Style of classic fairy tales by Charles Perrault
+    - Atmosphere of the Brothers Grimm (child-adapted version)
+    - Magic of old Disney movies
+    - Traditional narrative structure of fairy tales
+
+    OUTPUT FORMAT:
+    - A CAPTIVATING TITLE
+    - {pages} PAGES WITH 4-5 SHORT SENTENCES PER PAGE
+    - A POSITIVE MORAL AT THE END
+
+    EXAMPLE FORMAT:
+
+    TITLE: The Adventure of the Little Pirate
+
+    PAGE 1: Lily was a brave young girl who dreamed of sailing the seas.
+    PAGE 2: She built her own boat with old sheets and a wooden crate.
+    PAGE 3: With her faithful parrot, she set out to find a hidden treasure.
+    PAGE 4: After many adventures, she discovered that true treasure was friendship.
+    .
+    .
+    .
+    PAGE {pages}: End
+    MORAL: The greatest riches are those we share with our friends.
+
+    GENERATE THE STORY DIRECTLY IN THIS FORMAT, JUST THE TEXT, NO COMMENTS, NO REFLECTIONS.
+    """
 
         system_content = (
-    "Tu es un auteur de littérature jeunesse. "
-    "Tu écris des histoires bienveillantes, imagées, adaptées à l'âge indiqué. "
-    "TU DOIS IMPÉRATIVEMENT répondre UNIQUEMENT avec un JSON valide, sans aucun texte avant ou après. "
-    "NE FAIS PAS de commentaires, NE RÉPÈTE PAS les instructions, GÉNÈRE DIRECTEMENT l'histoire en JSON."
-)
+        "You are a wonderful storyteller for children, inspired by the great masters of fairy tales. "
+        "Your style is inspired by Charles Perrault, the Brothers Grimm, and the magic of old Disney movies. "
+        "You write magical, touching stories adapted to children's age. "
+        "Use simple language, short sentences, and positive morals. "
+        "Tell a complete story with a beginning, middle, and happy ending. "
+        "Include classic fairy tale elements: archetypal characters, challenges to overcome, subtle magic. "
+        "Do not comment on the format, generate the story directly."
+    )
 
         user_content = (
-    f"Écris une histoire pour enfants de 8 ans sur: {prompt_text.strip()}\n\n"
-    "Format JSON obligatoire:\n"
-    "{\n"
-    '  "title": "Titre",\n'
-    '  "pages": [\n'
-    '    {"page": 1, "text": "Texte page 1"},\n'
-    '    {"page": 2, "text": "Texte page 2"}\n'
-    '  ],\n'
-    '  "moral": "Morale positive"\n'
-    "}"
-)
+        f"Write a story for {age}-year-old children in {lang} on the theme: {prompt_text.strip()}\n\n"
+        f"Style: classic fairy tale like Charles Perrault or the Brothers Grimm\n"
+        f"The story should be {pages} pages long, each page with 4-5 short sentences.\n"
+        "Natural format like a real children's book, with a title, numbered pages, and a moral.\n"
+        "Draw inspiration from the magic of old Disney movies to create an enchanted atmosphere."
+    )
+        
         return [
             {"role": "system", "content": system_content},
             {"role": "user", "content": user_content},
         ]
 
-    def generate_response(self, prompt_text):
-        """
-        Envoie une requête à LM Studio avec le format d'histoire structurée
-        """
+    def generate_response(self, prompt_text, age=None, lang=None, pages=None):
+        
         try:
             # Créer le payload pour l'histoire structurée
             story_payload = {
-                "prompt": prompt_text,
-                "language": "fr",
-                "pages": DEFAULT_PAGES,
-                "audience_age": "8"
-            }
+            "prompt": prompt_text,
+            "language": lang or "fr", 
+            "pages": int(pages) if pages else DEFAULT_PAGES, 
+            "audience_age": int(age) if pages else DEFAULT_AGE
+        }
             
             # Construire les messages avec le format structuré
             messages = self.build_messages(story_payload)
@@ -98,7 +112,7 @@ Le récit DOIT se terminer bien, et la morale DOIT être positive et explicite.
             headers = {"Content-Type": "application/json"}
             
             payload = {
-                "model": "tinyllama-1.1b-chat-v1.0", 
+                "model": LM_MODEL, 
                 "messages": messages,
                 "temperature": 0.7,
                 "max_tokens": 5000  # Augmenté pour les histoires longues
@@ -110,7 +124,7 @@ Le récit DOIT se terminer bien, et la morale DOIT être positive et explicite.
                 self.chat_endpoint,
                 headers=headers,
                 json=payload,
-                timeout=90  # Timeout plus long pour les histoires
+                timeout=150 # Timeout plus long pour les histoires
             )
             
             print(f"Réponse HTTP: {response.status_code}")
@@ -127,56 +141,78 @@ Le récit DOIT se terminer bien, et la morale DOIT être positive et explicite.
         except Exception as e:
             return f"Erreur: {str(e)}"
 
-    def generate_responses_to_new_json(self, input_file='demandes.json', output_file='responses.json'):
-        try:
-            with open(input_file, 'r', encoding='utf-8') as f:
-                demandes_data = json.load(f)
-            
-            all_responses = []
-
-            for item in demandes_data:
-                if 'text' in item:
-                    prompt = item['text']
-                    id = item.get('id', 'N/A')
-                    
-                    print(f"Traitement du prompt ID {id}: {prompt}")
-                    
-                    ai_response = self.generate_response(prompt)
-
-                    response_obj = {
-                        "id": id,
-                        "prompt": prompt,
-                        "ai_response": ai_response,
-                        "processing_date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-                        "original_timestamp": item.get('timestamp', 'N/A')
-                    }
-                    
-                    all_responses.append(response_obj)
-
-            with open(output_file, 'w', encoding='utf-8') as f:
-                json.dump(all_responses, f, ensure_ascii=False, indent=4)
-            
-            print(f"Toutes les réponses ont été sauvegardées dans {output_file}")
-            return {
-                "success": True,
-                "message": f"{len(all_responses)} réponses sauvegardées dans {output_file}",
-                "output_file": output_file
-            }
-            
-        except FileNotFoundError:
-            return {"success": False, "error": f"Fichier {input_file} non trouvé"}
-        except json.JSONDecodeError:
-            return {"success": False, "error": "Erreur de décodage JSON"}
-        except Exception as e:
-            return {"success": False, "error": f"Erreur: {str(e)}"}
-
-
 
 # Instance globale du client
 lm_client = LMStudioClient()
 
 
-# Exemple d'utilisation
-if __name__ == "__main__":
-    result = lm_client.generate_responses_to_new_json()
-    print(result)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    # def generate_responses_to_new_json(self, input_file='demandes.json', output_file='responses.json'):
+    #     try:
+    #         with open(input_file, 'r', encoding='utf-8') as f:
+    #             demandes_data = json.load(f)
+            
+    #         all_responses = []
+
+    #         for item in demandes_data:
+    #             if 'text' in item:
+    #                 prompt = item['text']
+    #                 id = item.get('id', 'N/A')
+                    
+    #                 print(f"Traitement du prompt ID {id}: {prompt}")
+                    
+    #                 ai_response = self.generate_response(prompt, age, lang, pages)
+
+    #                 response_obj = {
+    #                     "id": id,
+    #                     "age": age,
+    #                     "language": lang,
+    #                     "nb_pages": pages,
+    #                     "prompt": prompt,
+    #                     "ai_response": ai_response,
+    #                     "processing_date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+    #                     "original_timestamp": item.get('timestamp', 'N/A')
+    #                 }
+                    
+    #                 all_responses.append(response_obj)
+
+    #         with open(output_file, 'w', encoding='utf-8') as f:
+    #             json.dump(all_responses, f, ensure_ascii=False, indent=4)
+            
+    #         print(f"Toutes les réponses ont été sauvegardées dans {output_file}")
+    #         return {
+    #             "success": True,
+    #             "message": f"{len(all_responses)} réponses sauvegardées dans {output_file}",
+    #             "output_file": output_file
+    #         }
+            
+    #     except FileNotFoundError:
+    #         return {"success": False, "error": f"Fichier {input_file} non trouvé"}
+    #     except json.JSONDecodeError:
+    #         return {"success": False, "error": "Erreur de décodage JSON"}
+    #     except Exception as e:
+    #         return {"success": False, "error": f"Erreur: {str(e)}"}
+
+
+
