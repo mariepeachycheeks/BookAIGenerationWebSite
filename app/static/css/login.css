@@ -1,0 +1,148 @@
+:root {
+	--bg: #ffb3b3;
+	--accent: linear-gradient(135deg, #ff6b6b, #ff8787);
+	--muted: #ffd1d1;
+	--text: #fff5f5;
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html,
+body {
+	height: 100%;
+	font-family: 'Inter', sans-serif;
+}
+
+body.page-login {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: radial-gradient(circle at top left, #ff8787, transparent),
+		radial-gradient(circle at bottom right, #ff8787, transparent),
+		var(--bg);
+	color: var(--text);
+}
+
+.login-panel {
+	width: 100%;
+	max-width: 380px;
+	padding: 40px 28px;
+	background: rgba(255, 255, 255, 0.06);
+	border-radius: 16px;
+	backdrop-filter: blur(10px);
+	box-shadow: 0 8px 30px rgba(255, 107, 107, 0.7);
+	text-align: center;
+}
+
+.logo {
+	width: 60px;
+	height: 60px;
+	margin: 0 auto 16px;
+	border-radius: 14px;
+	background: var(--accent);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 700;
+	font-size: 22px;
+	color: #ffb3b3;
+	box-shadow: 0 6px 16px rgba(255, 107, 107, 0.8);
+}
+
+h1 {
+	font-size: 22px;
+	margin-bottom: 6px;
+}
+
+.lead {
+	font-size: 14px;
+	color: var(--muted);
+	margin-bottom: 20px;
+}
+
+.error {
+	background: #ffb3b3;
+	border: 1px solid #ff8787;
+	color: #fff;
+	font-size: 14px;
+	padding: 10px;
+	border-radius: 8px;
+	margin-bottom: 16px;
+	text-align: center;
+}
+
+.field {
+	position: relative;
+	margin-bottom: 14px;
+}
+
+input[type="text"],
+input[type="password"] {
+	width: 100%;
+	padding: 12px 14px;
+	border-radius: 10px;
+	border: 1px solid rgba(255, 107, 107, 0.4);
+	background: rgba(255, 255, 255, 0.08);
+	color: var(--text);
+	font-size: 15px;
+	outline: none;
+	transition: 0.2s ease;
+}
+
+input:focus {
+	border-color: #ffb3b3;
+	box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.5);
+}
+
+.toggle {
+	position: absolute;
+	right: 10px;
+	top: 50%;
+	transform: translateY(-50%);
+	background: transparent;
+	border: none;
+	cursor: pointer;
+	font-size: 16px;
+	color: var(--muted);
+}
+
+.btn {
+	width: 100%;
+	padding: 12px;
+	border: none;
+	border-radius: 12px;
+	font-weight: 600;
+	font-size: 15px;
+	background-image: var(--accent);
+	color: white;
+	cursor: pointer;
+	transition: transform .1s ease;
+	margin-top: 8px;
+}
+
+.btn:hover {
+	transform: translateY(-1px);
+}
+
+.btn:active {
+	transform: translateY(1px);
+}
+
+.foot {
+	margin-top: 14px;
+	font-size: 13px;
+	color: var(--muted);
+}
+
+.foot a {
+	color: #ffb3b3;
+	text-decoration: none;
+}
+
+.foot a:hover {
+	text-decoration: underline;
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Connexion</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+
+<body class="page-login">
+	<main class="login-panel">
+		<div class="logo">Fairytailes</div>
+		<h1>Connexion</h1>
+		<p class="lead">Accédez à votre espace sécurisé</p>
+
+		{% if error %}
+		<div class="error">{{ error }}</div>
+		{% endif %}
+
+		<form id="loginForm" action="{{ url_for('auth.login') }}" method="POST" novalidate>
+			<div class="field">
+				<input id="username" name="username" type="text" required placeholder="Nom d'utilisateur"
+					autocomplete="username">
+			</div>
+
+			<div class="field">
+				<input id="password" name="password" type="password" required placeholder="Mot de passe"
+					autocomplete="current-password">
+				<button type="button" id="togglePwd" class="toggle">👁️</button>
+			</div>
+
+			<button class="btn" type="submit">Se connecter</button>
+			<p class="foot">Pas encore de compte ? <a href="#">S'inscrire</a></p>
+		</form>
+	</main>
+
+	<script>
+		const pwd = document.getElementById('password');
+		const toggle = document.getElementById('togglePwd');
+		toggle.addEventListener('click', () => {
+			const type = pwd.type === 'password' ? 'text' : 'password';
+			pwd.type = type;
+			toggle.textContent = type === 'password' ? '👁️' : '🙈';
+		});
+	</script>
+</body>
+
+</html>
