@@ -2,9 +2,14 @@ import requests
 import json
 import os
 from datetime import datetime
+from affinage import lm_filter
+from vecteurs import StyleVec
+
+systeme_style = StyleVec()
+# systeme_style.initial_style_vec() 
 
 DEFAULT_PAGES =10
-DEFAULT_AGE=10
+DEFAULT_AGE=6
 LM_MODEL="qwen/qwen3-8b"
 
 
@@ -19,91 +24,97 @@ class LMStudioClient:
         """
         lang = payload.get("language", "en").strip()
         age = payload.get("audience_age", None)
-        style = payload.get("style", None)
-        length = payload.get("length", payload.get("lenght", None))
         pages = int(payload.get("pages", DEFAULT_PAGES))
         prompt_text = payload.get("prompt", "")
         
+        
+        # style_payload = {"prompt": prompt_text}
+        # detected_styles = systeme_style.chercher_style(prompt_text)
+        
+        if not systeme_style.style_vec:  # Check if style vectors are initialized
+            systeme_style.initial_style_vec()
+        
+        style_payload = {"prompt": prompt_text}
+        detected_styles = systeme_style.chercher_style(prompt_text)
+        
+        with open('ListeDesPrompt_final.json', 'r', encoding='utf-8') as f:
+            styles_data = json.load(f)
+        
+        
+        system_prompt = "You are a storyteller for children and teens"
+
+
+
+        if detected_styles and detected_styles[0] not in ["error_http", "error_exception"]:
+            style_names = []
+            style_prompts = []
+        
+        
+            for i, style in enumerate(detected_styles[:2]):
+                try:
+                    style_id = int(style)
+                    
+                    selected_style = next((item for item in styles_data if item["id"] == style_id), None)
+                    if selected_style:
+                        style_names.append(selected_style['name'])
+                        style_prompts.append(selected_style['system_prompt'])
+                        print(f"Style utilisé: {selected_style['name']} (ID: {style_id})")
+                except (ValueError, IndexError):
+                    continue
+            
+            
+            if len(style_prompts) == 2:
+                system_prompt = f"You are a storyteller who combines 2 styles'{style_names[0]}' and '{style_names[1]}'. "
+                system_prompt += f"{style_prompts[0]} {style_prompts[1]}"
+            elif len(style_prompts) == 1:
+                system_prompt = style_prompts[0]
+        
+
+
+
+
+
         constraints = []
         if age:
             constraints.append(f"Target audience: children ~{age} years old.")
-        if style:
-            constraints.append(f"Desired style: {style}.")
-        if length:
-            constraints.append(f"Indicative length: {length}.")
-        
+        if lang:
+            constraints.append(f"Language: write the story in {lang}.")
+        if pages:
+            constraints.append(f"Length: {pages} pages with 4-5 sentences per page.")
+                        
         constraints += [
             "Structure: a global title; a story divided into multiple pages; a distinct optimistic moral at the end.",
             "Ending: the story must end well (happy ending) with a positive moral.",
             "Language: respond strictly in the requested language.",
-            "Safety: content suitable for children; no violence, no inappropriate themes.",
+            "Story quality: create a logical and engaging story with elements of mild suspense or mystery that are age-appropriate.",
+            "Suspense: include a little suspicion or mystery that gets resolved positively by the end.",
+            # "Safety: content suitable for children; no violence, no inappropriate themes.",
         ]
 
-        schema_instruction = f"""
-    GENERATE A COMPLETE STORY FOR {age}-YEAR-OLD CHILDREN IN {lang}.
-
-    THEME: {prompt_text.strip()}
-
-    INSPIRATION:
-    - Style of classic fairy tales by Charles Perrault
-    - Atmosphere of the Brothers Grimm (child-adapted version)
-    - Magic of old Disney movies
-    - Traditional narrative structure of fairy tales
-
-    OUTPUT FORMAT:
-    - A CAPTIVATING TITLE
-    - {pages} PAGES WITH 4-5 SHORT SENTENCES PER PAGE
-    - A POSITIVE MORAL AT THE END
-
-    EXAMPLE FORMAT:
-
-    TITLE: The Adventure of the Little Pirate
-
-    PAGE 1: Lily was a brave young girl who dreamed of sailing the seas.
-    PAGE 2: She built her own boat with old sheets and a wooden crate.
-    PAGE 3: With her faithful parrot, she set out to find a hidden treasure.
-    PAGE 4: After many adventures, she discovered that true treasure was friendship.
-    .
-    .
-    .
-    PAGE {pages}: End
-    MORAL: The greatest riches are those we share with our friends.
-
-    GENERATE THE STORY DIRECTLY IN THIS FORMAT, JUST THE TEXT, NO COMMENTS, NO REFLECTIONS.
-    """
-
-        system_content = (
-        "You are a wonderful storyteller for children, inspired by the great masters of fairy tales. "
-        "Your style is inspired by Charles Perrault, the Brothers Grimm, and the magic of old Disney movies. "
-        "You write magical, touching stories adapted to children's age. "
-        "Use simple language, short sentences, and positive morals. "
-        "Tell a complete story with a beginning, middle, and happy ending. "
-        "Include classic fairy tale elements: archetypal characters, challenges to overcome, subtle magic. "
-        "Do not comment on the format, generate the story directly."
-    )
+        constraints_text = "\n".join([f"- {constraint}" for constraint in constraints])
 
         user_content = (
-        f"Write a story for {age}-year-old children in {lang} on the theme: {prompt_text.strip()}\n\n"
-        f"Style: classic fairy tale like Charles Perrault or the Brothers Grimm\n"
-        f"The story should be {pages} pages long, each page with 4-5 short sentences.\n"
-        "Natural format like a real children's book, with a title, numbered pages, and a moral.\n"
-        "Draw inspiration from the magic of old Disney movies to create an enchanted atmosphere."
-    )
-        
+            f"/no_think"
+            f"Write a story for {age}-year-old children in {lang} on the theme: {prompt_text.strip()}\n\n"
+            f"REQUIREMENTS:\n{constraints_text}\n\n"
+            f"The story should be {pages} pages long, each page with 4-5 short sentences.\n"
+            "Natural format like a real book, with a title, numbered pages, and a moral.\n"
+            )
+            
         return [
-            {"role": "system", "content": system_content},
+            {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_content},
         ]
 
     def generate_response(self, prompt_text, age=None, lang=None, pages=None):
         
         try:
-            # Créer le payload pour l'histoire structurée
+            
             story_payload = {
             "prompt": prompt_text,
             "language": lang or "fr", 
             "pages": int(pages) if pages else DEFAULT_PAGES, 
-            "audience_age": int(age) if pages else DEFAULT_AGE
+            "audience_age": int(age) if age else DEFAULT_AGE
         }
             
             # Construire les messages avec le format structuré

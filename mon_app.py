@@ -4,6 +4,11 @@ import os
 from datetime import datetime
 from lm_studio_client import lm_client
 from affinage import lm_filter  
+from vecteurs import StyleVec
+
+systeme_style = StyleVec()
+# systeme_style.initial_style_vec() 
+
 
 app = Flask(__name__)
 
@@ -51,7 +56,7 @@ def load_responses():
     return []
 
 
-def save_response(demande_id, ai_response_text):
+def save_response(demande_id, ai_response_text, detected_styles=None):
    
     responses = load_responses()
 
@@ -78,6 +83,7 @@ def save_response(demande_id, ai_response_text):
         "nb_pages": nb_pages,
         "demande": prompt,
         "ai_response": ai_response_text,
+        "detected_styles": detected_styles or [],  
         "processing_date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "original_timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     }
@@ -101,20 +107,24 @@ def home():
         pages = request.form.get('pages', '').strip()
         
         if prompt and age and lang and pages:
+            if not systeme_style.style_vec:
+                systeme_style.initial_style_vec()
             
 
-            style_payload = {"prompt": prompt}
-            detected_styles = lm_filter.build_prompt_filtered(style_payload)
-
+            #style_payload = {"prompt": prompt}
+           # detected_styles = lm_filter.build_prompt_filtered(style_payload)
+            detected_styles = systeme_style.chercher_style(prompt)
+            
             saved_demande = save_demandes(prompt, age, lang, pages)
             
-            # Générer la réponse avec tous les paramètres
-            ai_response = lm_client.generate_response(prompt, age, lang, pages)
+            
+            
 
-            #ai_response = f"STYLES DETECTED: {', '.join(detected_styles)}"
+            #ai_response = f"STYLES DETECTED: {', '.join(map(str, detected_styles))}"
+            ai_response = lm_client.generate_response(prompt, age, lang, pages)
             
             # Sauvegarder la réponse
-            save_response(saved_demande["id"], ai_response)
+            save_response(saved_demande["id"], ai_response, detected_styles)
             
             return redirect(url_for('show_demande', demande_id=saved_demande["id"]))
         
@@ -183,11 +193,48 @@ def show_demande(demande_id):
         else:
             return "Demande non trouvée", 404
 
-    except Exception as e: 
+    except Exception as e:  
             print(f"Erreur dans show_demande: {e}")  
             return "Erreur interne du serveur", 500  
       
+@app.route('/test_styles')
+def test_styles():
+    """Route pour tester la détection de styles"""
+    test_prompts = [
+        "histoire de pirate qui cherche un trésor",
+        "aventure spatiale avec des robots", 
+        "histoire d'amitié entre un enfant et son chien",
+        "conte de fées avec une princesse et un dragon"
+    ]
     
+    results = []
+    for prompt in test_prompts:
+        try:
+            detected_styles = lm_filter.build_prompt_filtered({"prompt": prompt})
+            results.append({
+                "prompt": prompt,
+                "styles": detected_styles,
+                "status": "success"
+            })
+        except Exception as e:
+            results.append({
+                "prompt": prompt,
+                "styles": ["error"],
+                "status": f"error: {e}"
+            })
+    
+    # Affichez les résultats dans une page simple
+    html = "<h1>Test Détection de Styles</h1>"
+    for result in results:
+        html += f"""
+        <div style='border: 1px solid #ccc; margin: 10px; padding: 10px;'>
+            <h3>Prompt: {result['prompt']}</h3>
+            <p>Styles détectés: {result['styles']}</p>
+            <p>Status: {result['status']}</p>
+        </div>
+        """
+    html += "<a href='/'>Retour à l'accueil</a>"
+    return html
 
 if __name__ == '__main__':
     app.run(debug=True)
