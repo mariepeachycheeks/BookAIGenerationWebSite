@@ -1,7 +1,8 @@
-from flask import Blueprint, render_template
+from flask import Blueprint, render_template, url_for
 from app.models import Story
 from app import db
 from app.services.lm_studio_client import lm_client
+import os
 
 bp = Blueprint('stories', __name__)
 
@@ -32,6 +33,61 @@ def list_stories():
     """Liste toutes les stories"""
     stories = Story.query.order_by(Story.created_at.desc()).all()
     return render_template('stories/list.html', stories=stories)
+
+@bp.route('/story/<int:story_id>')
+def view_story(story_id):
+    """Affiche l'histoire en format livre avec pages"""
+    story = Story.query.get_or_404(story_id)
+
+    # Diviser le texte de l'histoire en pages
+    if story.ai_response:
+        # Supposons qu'on divise par paragraphes ou par nombre de caractères
+        text = story.ai_response
+        # Division simple : environ 500 caractères par page
+        chars_per_page = 500
+        pages_list = []
+
+        # Si nb_pages est défini, on utilise ça
+        if hasattr(story, 'nb_pages') and story.nb_pages:
+            num_pages = int(story.nb_pages)
+            chars_per_page = len(text) // num_pages if num_pages > 0 else 500
+
+        page_num = 1
+        start = 0
+        while start < len(text):
+            end = start + chars_per_page
+            # Essayer de couper à la fin d'une phrase
+            if end < len(text):
+                # Chercher le dernier point
+                last_period = text[start:end].rfind('.')
+                if last_period > chars_per_page // 2:  # Au moins à mi-page
+                    end = start + last_period + 1
+
+            page_text = text[start:end].strip()
+
+            # Vérifier si un fichier audio existe pour cette page
+            audio_path = f"output_audio/story_{story_id}/page_{page_num}.wav"
+            audio_url = None
+            if os.path.exists(os.path.join('app/static', audio_path)):
+                audio_url = url_for('static', filename=audio_path)
+
+            pages_list.append({
+                'page': page_num,
+                'text': page_text,
+                'audio_url': audio_url
+            })
+
+            page_num += 1
+            start = end
+    else:
+        # Pas de réponse IA, juste afficher la demande
+        pages_list = [{
+            'page': 1,
+            'text': story.text,
+            'audio_url': None
+        }]
+
+    return render_template('stories/story.html', stories=pages_list, story=story)
 
 @bp.route('/generer_reponses')
 def generer_reponses():

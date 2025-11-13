@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Histoires - Fairytailes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .stories-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #ff69b4;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .story-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 3px solid #ffb6c1;
+        }
+
+        .story-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+        }
+
+        .story-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #ffb6c1;
+        }
+
+        .story-id {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ff69b4;
+        }
+
+        .story-date {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .story-text {
+            font-size: 1rem;
+            color: #333;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+            max-height: 100px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .story-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-badge {
+            background: #f0f8ff;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #555;
+            border: 1px solid #ddd;
+        }
+
+        .story-status {
+            margin-bottom: 1rem;
+        }
+
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .status-complete {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+
+        .story-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(240, 147, 251, 0.4);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 15px;
+            border: 3px dashed #ffb6c1;
+        }
+
+        .empty-state h2 {
+            color: #ff69b4;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state p {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .back-home {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .back-home a {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .back-home a:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="stories-container">
+        <h1 class="page-title">📚 Mes Histoires</h1>
+
+        {% if stories %}
+        <div class="stories-grid">
+            {% for story in stories %}
+            <div class="story-card">
+                <div class="story-header">
+                    <span class="story-id">#{{ story.id }}</span>
+                    <span class="story-date">{{ story.timestamp or story.created_at.strftime('%d/%m/%Y %H:%M') if story.created_at else 'Date inconnue' }}</span>
+                </div>
+
+                <div class="story-text">
+                    {{ story.text }}
+                </div>
+
+                {% if story.age or story.language or story.nb_pages %}
+                <div class="story-meta">
+                    {% if story.age %}
+                    <span class="meta-badge">🎂 {{ story.age }} ans</span>
+                    {% endif %}
+                    {% if story.language %}
+                    <span class="meta-badge">🌍 {{ story.language }}</span>
+                    {% endif %}
+                    {% if story.nb_pages %}
+                    <span class="meta-badge">📄 {{ story.nb_pages }} pages</span>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                <div class="story-status">
+                    {% if story.ai_response %}
+                    <span class="status-badge status-complete">✅ Histoire générée</span>
+                    {% else %}
+                    <span class="status-badge status-pending">⏳ En attente de génération</span>
+                    {% endif %}
+                </div>
+
+                <div class="story-actions">
+                    <a href="{{ url_for('stories.show_demande', demande_id=story.id) }}" class="btn btn-primary">
+                        📖 Lire
+                    </a>
+                    {% if story.ai_response %}
+                    <a href="{{ url_for('stories.view_story', story_id=story.id) }}" class="btn btn-secondary">
+                        📕 Livre
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h2>Aucune histoire pour le moment</h2>
+            <p>Créez votre première histoire magique !</p>
+            <a href="{{ url_for('main.home') }}" class="btn btn-primary">
+                ✨ Créer une histoire
+            </a>
+        </div>
+        {% endif %}
+
+        <div class="back-home">
+            <a href="{{ url_for('main.home') }}">🏠 Retour à l'accueil</a>
+        </div>
+    </div>
+</body>
+</html>

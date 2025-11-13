@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page {{ first_page }} - Livre d'Histoires</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/book.css') }}"
+    />
+  </head>
+  <body>
+    <div class="book"></div>
+    <div class="book-wrapper">
+      <div class="book-container">
+        <div
+          class="page {% if not next_page_exists %}single{% endif %}"
+          id="page-{{ first_page }}"
+        >
+          <div class="page-number">Page {{ first_page }}</div>
+          <img
+            src="{{ url_for('static', filename='images/cute_image.jpg') }}"
+            alt="Image page {{ first_page }}"
+            class="page-image"
+            onerror="this.style.display='none'"
+          />
+          <div class="page-text">{{ text_first_page }}</div>
+        </div>
+
+        {% if next_page_exists %}
+        <div class="page" id="page-{{ second_page }}">
+          <div class="page-number">Page {{ second_page }}</div>
+          <img
+            src="{{ url_for('static', filename='images/cute_image.jpg') }}"
+            alt="Image page {{ first_page }}"
+            class="page-image"
+            onerror="this.style.display='none'"
+          />
+          <div class="page-text">{{ text_second_page }}</div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="controls">
+      {% if first_page > 1 %}
+      <a
+        href="{{ url_for('get_story_page', page_id=first_page-2) }}"
+        class="btn"
+      >
+        ← Précédent
+      </a>
+      {% else %}
+      <span class="btn disabled">← Précédent</span>
+      {% endif %}
+
+      <span class="page-indicator">
+        Page {{ first_page }}{% if next_page_exists %} - {{ second_page }}{%
+        endif %}
+      </span>
+
+      {% if not is_last_page%}
+      <a
+        href="{{ url_for('get_story_page', page_id=second_page+1 if next_page_exists else first_page+2) }}"
+        class="btn"
+      >
+        Suivant →
+      </a>
+      {% else %}
+      <span class="btn disabled">Suivant →</span>
+      {% endif %}
+    </div>
+</div>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const rightPage = document.getElementById("page-{{ second_page }}");
+      const nextBtn  = document.querySelector(".controls .btn:last-child"); 
+      const prevBtn  = document.querySelector(".controls .btn:first-child"); 
+      
+      nextBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      rightPage.classList.add("flipped");
+      setTimeout(() => {
+      window.location.href = this.href;
+      }, 1000); 
+      
+    });
+
+      prevBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        rightPage.classList.remove("flipped");
+      });
+    });
+
+      
+      document.addEventListener("DOMContentLoaded", function () {
+        const images = document.querySelectorAll(".page-image");
+        images.forEach((img) => {
+          img.addEventListener("error", function () {
+            this.style.display = "none";
+            // Ajouter un message si l'image est manquante
+            const message = document.createElement("p");
+            message.textContent = "Image non disponible";
+            message.style.textAlign = "center";
+            message.style.color = "#999";
+            message.style.fontStyle = "italic";
+            this.parentNode.insertBefore(message, this.nextSibling);
+          });
+        });
+
+        document.addEventListener("keydown", function (e) {
+          const previousBtn = document.querySelector(".btn:not(.disabled)");
+          const nextBtn = document.querySelectorAll(".btn:not(.disabled)")[1];
+
+          if (e.key === "ArrowLeft" && previousBtn) {
+            previousBtn.click();
+          } else if (e.key === "ArrowRight" && nextBtn) {
+            nextBtn.click();
+          }
+        });
+
+        // Animation de transition entre les pages
+        const links = document.querySelectorAll("a.btn:not(.disabled)");
+        links.forEach((link) => {
+          link.addEventListener("click", function (e) {
+            e.preventDefault();
+            const targetUrl = this.href;
+
+            // Animation de fondu
+            document.body.style.opacity = "0.7";
+            document.body.style.transition = "opacity 0.3s ease";
+
+            setTimeout(() => {
+              window.location.href = targetUrl;
+            }, 300);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,233 @@
+/* ===== Global background ===== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Comic Sans MS", "Segoe UI", sans-serif;
+    min-height: 100vh;
+    background:  #0b1a38 ;
+    /* subtle stars */
+    background-image:
+      radial-gradient(white 1px, transparent 1px),
+      radial-gradient(white 1px, transparent 1px);
+    background-size: 100px 100px, 150px 150px;
+    background-position: 0 0, 50px 50px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  
+  /* ===== Book area ===== */
+  .book-wrapper {
+    /* 20px more than the book: 2 pages (360*2) + 20px  */
+    
+    width: 780px;           /* 2*360 + 20 */
+    min-height: 524px;      /* 504 + 20 */
+    background: #e7e2d8;
+    padding: 20px;          /* just a little space inside */
+    border-radius: 30px;
+    box-shadow:
+       0 30px 40px rgba(0,0,0,0.35),
+       inset 0 3px 8px rgba(255,255,255,0.6);
+    margin-bottom: 1rem;
+    position: relative;
+    perspective: 2000px;
+  }
+  
+  
+  /* the actual two pages side by side */
+  .book-container {
+    position: relative;
+    transform-style: preserve-3d;
+    display: flex;
+    perspective: 1500 px;
+    justify-content: center;
+    align-items: stretch;
+    gap: 0;
+  }
+  
+  /* vertical shadow = book spine */
+  .book-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 50px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center,
+               rgba(0, 0, 0, 0.25) 0%,
+               rgba(0, 0, 0, 0) 70%);
+ 
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  /* ===== Page ===== */
+  .page {
+    display: none;
+    position: relative;
+    width: 360px;
+    min-height: 504px;
+    background: #fff;
+    color: #333;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    box-shadow:
+    0 0 0 2px #ddd,                /* thin outer border */
+    5px 5px 15px rgba(0,0,0,0.3),  /* outer drop shadow */
+    inset 4px 0 6px rgba(0,0,0,0.15),   /* stronger on left */
+    inset -4px 0 6px rgba(0,0,0,0.15);  /* stronger on right */
+    background: linear-gradient(to right,
+            rgba(0,0,0,0.05) 0%,
+            #fff 3%,
+            #fff 90%,
+            rgba(0,0,0,0.05) 100%);
+    padding: 2rem;
+    z-index: 1;
+    backface-visibility: hidden;       /* hide the back side when turned */
+    /* outer corners rounded, inner corners square */
+    border-radius: 20px;
+    transition: transform 2s ease;
+  }
+  
+  
+  .page.left {
+    transform-origin: right center;
+}
+
+.page.right {
+    transform-origin: left center;
+}
+
+.page.left.flipped {
+    transform: rotateY(180deg);
+}
+
+.page.right.flipped {
+    transform: rotateY(-180deg); /* flip in the opposite direction */
+}
+
+
+  /* left page: square right edge (spine) */
+  .page:first-child {
+   
+    transform-origin: left center;  /* hinge on the left like a real page */
+    transition: transform 1s ease;  /* smooth animation */
+  }
+  
+  /* right page: square left edge (spine) */
+  .page:last-child {
+  
+    transform-origin: left center;  
+    transform: rotateY(0deg);
+  }
+
+  .page:last-child.flipped {
+    transform: rotateY(-180deg);
+    transition: transform 1s ease;
+ }
+
+  /* when only one page is visible at the end of the story
+     keep it on the LEFT side */
+  .page.single {
+    width: 360px;
+    margin-right: 360px;  /* reserve space as if right page exists */
+  }
+  
+  /* Page number badge */
+  .page-number {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: #ffd54f;
+    color: #333;
+    font-weight: bold;
+    padding: 0.4rem 0.8rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+  
+  .page-text {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+  
+  .page-image {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    margin-top: 2rem;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+  }
+  
+  .controls {
+    margin-top: 1 rem;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem; 
+  }
+  
+
+    .btn {
+    background: linear-gradient(135deg, #82b1ff, #b388ff);
+    animation: pulseGlow 2.5s infinite;
+    color: white;
+    text-decoration: none;
+    padding: 1rem 2.2rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    box-shadow: 0 8px 20px rgba(130, 177, 255, 0.5);
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .btn:hover {
+    background: linear-gradient(135deg, #448aff, #9575cd);
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 10px 25px rgba(130, 177, 255, 0.6);
+  }
+  
+  .btn:active {
+    transform: scale(0.97);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+  
+  .btn.disabled {
+    background: #cfd8dc;
+    color: #9e9e9e;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+  }
+  
+  .btn.playing {
+    background: linear-gradient(135deg, #ff8a80, #ff5252); 
+    box-shadow: 0 0 25px rgba(255, 82, 82, 0.6);
+  }
+  
+  .page-indicator {
+    font-weight: 700;
+    color: #fff8e1;
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    transform: scale(1);
+    transition: all 0.3s ease;
+  }
+  
+  
+  
