@@ -1,45 +1,42 @@
 <!DOCTYPE html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Réponse Sauvegardée</title>
-    <link
-      rel="stylesheet"
-      href="{{ url_for('static', filename='css/style.css') }}"
-    />
-    <link
-      rel="stylesheet"
-      href="{{ url_for('static', filename='css/response.css') }}"
-    />
-  </head>
-  <body>
-    <div class="decoration star1">★</div>
-    <div class="decoration star2">★</div>
-    <div class="decoration cloud">☁️</div>
-    <div class="decoration heart">❤️</div>
 
-    <div class="container">
-      <div class="cartoon-box">
-        <div class="success-icon">✅</div>
-        <h1>Réponse Sauvegardée!</h1>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Réponse Sauvegardée</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/response.css') }}" />
+</head>
 
-        <div class="response-container">
-          <p class="response-text">"{{ response.text }}"</p>
-          <div class="response-meta">
-            <p>
-              ID: #{{ response.id }} | Sauvegardé le: {{ response.timestamp }}
-            </p>
-          </div>
-        </div>
+<body>
+  <div class="decoration star1">★</div>
+  <div class="decoration star2">★</div>
+  <div class="decoration cloud">☁️</div>
+  <div class="decoration heart">❤️</div>
 
-        <div class="action-links">
-          <a href="{{ url_for('home') }}" class="action-link">
-            ↩️ Nouvelle réponse
-          </a>
-          <a href="/" class="action-link secondary"> 🏠 Retour à l'accueil </a>
+  <div class="container">
+    <div class="cartoon-box">
+      <div class="success-icon">✅</div>
+      <h1>Réponse Sauvegardée!</h1>
+
+      <div class="response-container">
+        <p class="response-text">"{{ response.text }}"</p>
+        <div class="response-meta">
+          <p>
+            ID: #{{ response.id }} | Sauvegardé le: {{ response.timestamp }}
+          </p>
         </div>
       </div>
+
+      <div class="action-links">
+        <a href="{{ url_for('home') }}" class="action-link">
+          ↩️ Nouvelle réponse
+        </a>
+        <a href="/" class="action-link secondary"> 🏠 Retour à l'accueil </a>
+      </div>
     </div>
-  </body>
+  </div>
+</body>
+
 </html>
