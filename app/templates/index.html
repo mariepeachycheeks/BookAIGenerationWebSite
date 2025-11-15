@@ -17,24 +17,66 @@
 
     <div class="container">
       <div class="cartoon-box">
-        <h1>Enter Your Prompt</h1>
+        <h1>✨ Créer une Histoire Magique</h1>
 
         <form method="POST" action="/">
-          <div class="input-container">
-            <input
-              type="text"
-              name="prompt"
-              placeholder="Type your prompt here..."
-              value="{{ prompt }}"
-              autofocus
-            />
+          <!-- Paramètres de personnalisation -->
+          <div class="parameters-grid">
+            <div class="input-group">
+              <label for="age">👶 Âge</label>
+              <input
+                type="number"
+                id="age"
+                name="age"
+                placeholder="Ex: 8"
+                min="3"
+                max="18"
+                value="{{ age }}"
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="language">🌍 Langue</label>
+              <select id="language" name="language">
+                <option value="fr" {% if language == 'fr' %}selected{% endif %}>Français</option>
+                <option value="en" {% if language == 'en' %}selected{% endif %}>English</option>
+                <option value="es" {% if language == 'es' %}selected{% endif %}>Español</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label for="pages">📖 Pages</label>
+              <input
+                type="number"
+                id="pages"
+                name="pages"
+                placeholder="Ex: 5"
+                min="1"
+                max="20"
+                value="{{ pages or '10' }}"
+              />
+            </div>
           </div>
-          <button type="submit">Submit</button>
+
+          <!-- Prompt principal -->
+          <div class="input-container">
+            <label for="prompt">💭 Votre histoire</label>
+            <textarea
+              id="prompt"
+              name="prompt"
+              placeholder="Raconte une histoire sur un dragon magique qui protège un village..."
+              rows="4"
+              required
+              autofocus
+            >{{ prompt }}</textarea>
+          </div>
+
+          <button type="submit">🎨 Générer l'histoire</button>
         </form>
 
         {% if prompt %}
         <div class="result">
-          <p>Vous avez saisi: <strong>{{ prompt }}</strong></p>
+          <p>✅ Histoire générée pour: <strong>{{ prompt }}</strong></p>
         </div>
         {% endif %}
       </div>

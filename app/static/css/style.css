@@ -17,7 +17,7 @@ body {
 .container {
     position: relative;
     width: 100%;
-    max-width: 500px;
+    max-width: 700px;
     padding: 20px;
 }
 
@@ -53,24 +53,70 @@ h1 {
     text-shadow: 2px 2px 0 #ffd166;
 }
 
-.input-container {
-    position: relative;
+.parameters-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
     margin-bottom: 25px;
 }
 
-input {
-    width: 100%;
-    padding: 15px;
-    border: 3px solid #ffd166;
-    border-radius: 12px;
-    font-size: 18px;
-    outline: none;
-    transition: all 0.3s;
+.input-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
 }
 
-input:focus {
+.input-group label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #ff6b6b;
+    margin-bottom: 8px;
+}
+
+.input-container {
+    position: relative;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.input-container label {
+    font-size: 16px;
+    font-weight: bold;
+    color: #ff6b6b;
+    margin-bottom: 10px;
+    display: block;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 3px solid #ffd166;
+    border-radius: 12px;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+input:focus, select:focus, textarea:focus {
     border-color: #06d6a0;
     box-shadow: 0 0 0 3px rgba(6, 214, 160, 0.3);
+}
+
+/* Style pour les inputs number */
+input[type="number"] {
+    text-align: center;
+}
+
+/* Style pour le select */
+select {
+    cursor: pointer;
+    background-color: white;
 }
 
 button {
@@ -187,7 +233,14 @@ button:active {
         font-size: 24px;
     }
 
+    .parameters-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
     input,
+    select,
+    textarea,
     button {
         padding: 12px;
         font-size: 16px;
