@@ -4,6 +4,7 @@ Utilise Coqui TTS pour générer de l'audio à partir de texte
 """
 import os
 from datetime import datetime
+from flask import url_for
 
 # Imports optionnels pour TTS
 try:
@@ -162,6 +163,10 @@ class TTSService:
             text = page_data['text']
 
             output_file = f"{output_dir}/page_{page_num}.wav"
+             #for page in story:    
+            page_data['audio_url'] = url_for('static', filename = f"/output_audio/story_{story_id}/page_{page_num}.wav")
+            #print(page['page'], page['audio_url'])
+
 
             try:
                 self.generate_audio(

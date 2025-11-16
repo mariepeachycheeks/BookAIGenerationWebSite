@@ -14,7 +14,11 @@ document.addEventListener("DOMContentLoaded", () => {
     let playAudioPagesCount = 2; // How many pages we read
     let isFirstRun = true;
     let audioWasPaused = false;
+    let currentPageAudioStoped = 0;
     let timestampAudioPause = 0;
+    let totalPages = pages.length;
+    let lastPage = totalPages-1;
+    console.log("total pages is " + totalPages);
     //let currentPagePlaying = currentPage;
 
     // Populate page data
@@ -29,6 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
         {
             text = textEl.textContent;
         }
+       
 
         if (audioEl)
         {
@@ -40,40 +45,77 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
     }) 
+    
+    
+    const lastPageContent = pages[lastPage];
+    const textElLastPage = lastPageContent.querySelector(".page-text");
+    const audioElLastPage = lastPageContent.querySelector(".audio_page");
+
+    const textEmpty = !textElLastPage || !textElLastPage.textContent.trim();
+    const audioEmpty = !audioElLastPage || !audioElLastPage.textContent.trim();
+    if (textEmpty && audioEmpty) {
+        lastPage = totalPages - 2;
+    } 
+    
+
     // Set left/right classes
     pages.forEach((page, i) => page.classList.add((i + 1) % 2 ? 'left' : 'right'));
 
-    // Add audio end event listener
-    /*audioEl.addEventListener("ended", function(){
-        //audioEl.currentTime = 0;
-        if(playAudioPagesCount == 2 && currentPage && currentPage % 2 == 0){
-            isPlaying = false;
-
-            audioBtn.textContent = "🎧 Play Audiobook";
-            audioBtn.classList.remove("playing");
-        }
-        else{
-            //currentPage = currentPage + 1;
-            //updateBook();
-        }
-   });*/
 
     // Audio helpers
-    function playAudio(currentPage) {
+    function playAudio(currentPage, timestamp = 0) {
         const audioSrc = pageData[currentPage]?.audio;
-        if (!audioSrc) return;
-    
+
+       
         audioEl.src = audioSrc;
+        audioEl.currentTime = timestamp;
         audioEl.play();
+        if (!audioSrc)
+        {  
+            isPlaying = false;
+            audioBtn.textContent = "🎧 Play Audiobook";
+            audioBtn.classList.remove("playing");
+            return;
+        }
     }
     function pauseAudio(currentPage) {
-        audioEl.src = pageData[currentPage]?.audio;
-        if (!audioEl.src) return;
+        if (!audioEl.src) {  
+            isPlaying = false;
+            audioBtn.textContent = "🎧 Play Audiobook";
+            audioBtn.classList.remove("playing");
+            return;}
         audioEl.pause();
+        timestampAudioPause = audioEl.currentTime;
+        console.log("current time pause is " + timestampAudioPause);
+    }
+
+    function audioHandler(){
+        if (currentPagePlaying === currentPage){
+            console.log("i am in audiohandler and cp is" + currentPagePlaying);
+
+            currentPagePlaying++;
+            
+            currentPageAudioStoped = currentPagePlaying; 
+           
+            console.log("Changed page at which stopped to " + currentPageAudioStoped);
+            playAudio(currentPagePlaying);
+            if (currentPagePlaying >= lastPage){
+                isPlaying = false;
+                audioBtn.textContent = "🎧 Play Audiobook";
+                audioBtn.classList.remove("playing");
+            }
+        }
+        
+
+        else{
+            goNext();
+            console.log("i am in audiohandler i turn the page and cp is" + currentPagePlaying);
+            
+        }
     }
 
     // Update UI
-    function updateBook() {
+    function updateBook(currentPagePlaying = currentPage, timestamp = 0.0) {
         pages.forEach((page, i) => {
             page.style.display = (i === currentPage || i === currentPage + 1) ? "block" : "none";
         });
@@ -82,42 +124,20 @@ document.addEventListener("DOMContentLoaded", () => {
         prevBtn.disabled = currentPage === 0;
         nextBtn.disabled = currentPage >= pages.length - 2;
 
-        
-        
-        function audioHandler(){
-            if (currentPagePlaying === currentPage){
-                console.log("i am in audiohandler and cp is" + currentPage);
-                currentPagePlaying++;
-                playAudio(currentPagePlaying);
-            }
-
-            else{
-                goNext();
-                console.log("i am in audiohandler i turn the page and cp is" + currentPage);
-                //currentPagePlaying = currentPage;
-                //playAudio(currentPagePlaying);
-            }
-        }
         if (isPlaying){
-            currentPagePlaying = currentPage;
             console.log("current page is" + currentPage);
             console.log("current page playing is" + currentPagePlaying);
-            playAudio(currentPagePlaying);   
-            //audioEl.onended = null;
-            audioEl.addEventListener("ended",audioHandler) ;            
+            playAudio(currentPagePlaying, timestamp);  
+            currentPageAudioStoped = currentPagePlaying; 
+            console.log("Changed page at which stopped to " + currentPageAudioStoped);
+            audioEl.addEventListener("ended",audioHandler) ;      
+            
         }
-       // }
+
 
         }
         
-       // if(!isFirstRun){
-        //playAudio();
-        // }
-        
-        // isFirstRun = false;
-    
-
-    // Next/Prev page
+     
     function goNext() {
         if (currentPage < pages.length - 2) {
             pages[currentPage + 1].classList.add('flipped');
@@ -156,43 +176,24 @@ document.addEventListener("DOMContentLoaded", () => {
                 isFirstRun=false;
             }
             if (audioWasPaused){
-                if (currentPage%2==1){currentPage--;}
                 audioWasPaused = false;
-                updateBook();
+                currentPagePlaying = currentPageAudioStoped;
+                currentPageAudioStoped.currentTime = timestampAudioPause;
+                updateBook(currentPageAudioStoped, timestampAudioPause);
+                console.log("Page at which will be played again " + currentPagePlaying);
             }
 
 
         } else {
             audioBtn.textContent = "🎧 Play Audiobook";
-            audioBtn.classList.remove("playing");
+            audioBtn.classList.remove("playing");  
             pauseAudio(currentPagePlaying);
             audioWasPaused = true;
             console.log("audioWasPaused " + audioWasPaused);
+            console.log("Page at which stopped " + currentPageAudioStoped);
             //updateBook();
         }
     });
-
-    function playingAudioBook(){
-        audioBtn.addEventListener("click", () => {
-            isPlaying = !isPlaying;
-           
-        });
-        if (isPlaying) {
-            
-            playAudio();
-            audioBtn.textContent = "⏹ Stop Audiobook";
-            audioBtn.classList.add("playing");
-            // audioEl.onended = () => {
-            //     if (pairAudioIndex <= currentPage + 1 && pairAudioIndex < pageData.length) {
-            //         playPairAudio();
-            //     }
-            // };
-        } else {
-            pauseAudio();
-            audioBtn.textContent = "🎧 Play Audiobook";
-            audioBtn.classList.remove("playing");
-        }
-    }
    
     // Initialize
     updateBook();

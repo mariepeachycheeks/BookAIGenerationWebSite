@@ -2,6 +2,8 @@
 .venv/
 venv/
 env/
+venv_new/
+venv_new/**/*.*
 
 # Python compiled files
 __pycache__/
@@ -21,3 +23,5 @@ instance/
 # OS files
 .DS_Store
 Thumbs.db
+
+static/output_audio

@@ -136,7 +136,7 @@ class LMStudioClient:
                 self.chat_endpoint,
                 headers=headers,
                 json=payload,
-                timeout=150 # Timeout plus long pour les histoires
+                timeout=500 # Timeout plus long pour les histoires
             )
             
             print(f"Réponse HTTP: {response.status_code}")

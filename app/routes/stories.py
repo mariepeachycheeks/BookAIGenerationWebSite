@@ -3,6 +3,11 @@ from app.models import Story
 from app import db
 from app.services.lm_studio_client import lm_client
 import os
+from app.services.changeJson import changeJson
+#from app.services.tts_service import generate_story_audio
+from TTS.api import TTS as TTSModel
+from app.services.tts_service import TTSService
+from app.services.voice import generate_audio
 
 bp = Blueprint('stories', __name__)
 
@@ -39,11 +44,32 @@ def view_story(story_id):
     """Affiche l'histoire en format livre avec pages"""
     story = Story.query.get_or_404(story_id)
 
+    
     # Diviser le texte de l'histoire en pages
     if story.ai_response:
         # Supposons qu'on divise par paragraphes ou par nombre de caractères
         text = story.ai_response
-        # Division simple : environ 500 caractères par page
+        print(text)
+        story = changeJson(text)
+        print ('I print now changed text')
+        print(text)
+        tts_service = TTSService()
+
+        directory_path = f"static/output_audio/story_{story_id}"
+      
+        if not(os.path.exists(directory_path)):
+            os.makedirs(directory_path, exist_ok=True)
+            #speaker = tts_service.change_format_to_wav("app/static/input_audio/audio_test_fr.m4a")
+        tts_service.generate_story_audio(story_id, story, language ="fr-fr", speaker_wav="app/static/voices_input/voice_fr.wav")
+        #message pour yassine - il faut sauvegarder cette nouvelle version de storydans la base de donnée sinon il faut recreer audio a chaque fois
+        print("❤️‍🔥i print story with an audio")
+        print(story)
+       
+    return render_template('stories/story.html', stories=story)
+
+
+   
+"""    # Division simple : environ 500 caractères par page
         chars_per_page = 500
         pages_list = []
 
@@ -87,7 +113,9 @@ def view_story(story_id):
             'audio_url': None
         }]
 
-    return render_template('stories/story.html', stories=pages_list, story=story)
+    return render_template('stories/story.html', stories=pages_list, story=story)*/"""
+
+
 
 @bp.route('/generer_reponses')
 def generer_reponses():
