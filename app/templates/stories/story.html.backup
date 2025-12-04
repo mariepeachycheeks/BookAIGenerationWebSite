@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Livre d'Histoires</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/book.css') }}"
+    />
+  </head>
+  <body>
+    <div class="top-controls">
+      <a href="{{ url_for('main.home') }}" class="btn btn-secondary">✨ New Story</a>
+      <a href="{{ url_for('stories.list_stories') }}" class="btn btn-secondary">📚 Story History</a>
+    </div>
+
+    <div class="controls">
+      <button id="audioBookBtn" class="btn">🎧 Play Audiobook</button>
+    </div>
+
+    <div class="book">
+      <div class="book-wrapper">
+        <div class="book-container">
+          {% for item in stories %}
+
+          <div class="page" id="page-{{ item.page }}">
+            <div class="page-number">Page {{ item.page }}</div>
+            <img
+              src="{{ url_for('static', filename='images/cute_image.jpg') }}"
+              alt="Image page {{ item.page }}"
+              class="page-image"
+              onerror="this.style.display='none'"
+            />
+            <div class="page-text">{{ item.text }}</div>
+            <div class="audio_page">{{ item.audio_url }}</div>
+          </div>
+          {% endfor %} {% if stories|length is odd %}
+          <div class="page" data-index="{{ stories|length }}">
+            <div class="page-text"></div>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="prevBtn" class="btn">← Previous</button>
+      <span id="pageIndicator" class="page-indicator">Page 1</span>
+      <button id="nextBtn" class="btn">Next →</button>
+    </div>
+
+    <audio id="storyAudio" preload="auto"></audio>
+    <script src="{{ url_for('static', filename='js/story.js') }}"></script>
+  </body>
+</html>

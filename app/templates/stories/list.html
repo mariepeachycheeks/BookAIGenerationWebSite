@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,7 +18,7 @@
             font-size: 2.5rem;
             color: #ff69b4;
             margin-bottom: 2rem;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
         }
 
         .stories-grid {
@@ -31,14 +32,14 @@
             background: white;
             border-radius: 15px;
             padding: 1.5rem;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             border: 3px solid #ffb6c1;
         }
 
         .story-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
         }
 
         .story-header {
@@ -149,6 +150,24 @@
             box-shadow: 0 4px 8px rgba(240, 147, 251, 0.4);
         }
 
+        .btn-disabled {
+            background: #e0e0e0;
+            color: #9e9e9e;
+            cursor: not-allowed;
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .btn-disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
         .empty-state {
             text-align: center;
             padding: 4rem 2rem;
@@ -188,6 +207,7 @@
         }
     </style>
 </head>
+
 <body>
     <div class="stories-container">
         <h1 class="page-title">📚 Mes Histoires</h1>
@@ -198,7 +218,8 @@
             <div class="story-card">
                 <div class="story-header">
                     <span class="story-id">#{{ story.id }}</span>
-                    <span class="story-date">{{ story.timestamp or story.created_at.strftime('%d/%m/%Y %H:%M') if story.created_at else 'Date inconnue' }}</span>
+                    <span class="story-date">{{ story.timestamp or story.created_at.strftime('%d/%m/%Y %H:%M') if
+                        story.created_at else 'Date inconnue' }}</span>
                 </div>
 
                 <div class="story-text">
@@ -221,20 +242,19 @@
 
                 <div class="story-status">
                     {% if story.ai_response %}
-                    <span class="status-badge status-complete">✅ Histoire générée</span>
+                    <span class="status-badge status-complete"> Histoire générée</span>
                     {% else %}
                     <span class="status-badge status-pending">⏳ En attente de génération</span>
                     {% endif %}
                 </div>
 
                 <div class="story-actions">
-                    <a href="{{ url_for('stories.show_demande', demande_id=story.id) }}" class="btn btn-primary">
-                        📖 Lire
-                    </a>
                     {% if story.ai_response %}
-                    <a href="{{ url_for('stories.view_story', story_id=story.id) }}" class="btn btn-secondary">
-                        📕 Livre
+                    <a href="{{ url_for('stories.view_story', story_id=story.id) }}" class="btn btn-primary">
+                        Lire le livre
                     </a>
+                    {% else %}
+                    <span class="btn btn-disabled">⏳ En cours de génération</span>
                     {% endif %}
                 </div>
             </div>
@@ -255,4 +275,5 @@
         </div>
     </div>
 </body>
+
 </html>

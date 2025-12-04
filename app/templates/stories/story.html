@@ -10,6 +10,11 @@
     />
   </head>
   <body>
+    <div class="top-controls">
+      <a href="{{ url_for('main.home') }}" class="btn btn-secondary">✨ New Story</a>
+      <a href="{{ url_for('stories.list_stories') }}" class="btn btn-secondary">📚 Story History</a>
+    </div>
+
     <div class="controls">
       <button id="audioBookBtn" class="btn">🎧 Play Audiobook</button>
     </div>
@@ -20,7 +25,6 @@
           {% for item in stories %}
 
           <div class="page" id="page-{{ item.page }}">
-            <div class="page-number">Page {{ item.page }}</div>
             <img
               src="{{ url_for('static', filename='images/cute_image.jpg') }}"
               alt="Image page {{ item.page }}"

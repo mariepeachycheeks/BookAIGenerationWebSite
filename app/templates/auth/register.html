@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - Fairytailes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body class="page-login">
+    <main class="login-panel">
+        <div class="logo">✨</div>
+        <h1>Inscription</h1>
+        <p class="lead">Rejoignez la magie de Fairytailes</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash-message flash-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+        <form method="POST" action="{{ url_for('auth.register') }}" novalidate>
+            <div class="field">
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="👤 Nom d'utilisateur"
+                    required
+                    minlength="3"
+                    maxlength="80"
+                    autocomplete="username"
+                >
+            </div>
+
+            <div class="field">
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="📧 Email"
+                    required
+                    autocomplete="email"
+                >
+            </div>
+
+            <div class="field">
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="🔒 Mot de passe (min 6 caractères)"
+                    required
+                    minlength="6"
+                    autocomplete="new-password"
+                >
+                <button type="button" id="togglePwd" class="toggle">👁️</button>
+            </div>
+
+            <div class="field">
+                <input
+                    type="password"
+                    id="confirm_password"
+                    name="confirm_password"
+                    placeholder="🔒 Confirmer le mot de passe"
+                    required
+                    minlength="6"
+                    autocomplete="new-password"
+                >
+                <button type="button" id="toggleConfirmPwd" class="toggle">👁️</button>
+            </div>
+
+            <button type="submit" class="btn">S'inscrire</button>
+            <p class="foot">Vous avez déjà un compte ? <a href="{{ url_for('auth.login') }}">Se connecter</a></p>
+        </form>
+    </main>
+
+    <script>
+        // Toggle password visibility for main password
+        const pwd = document.getElementById('password');
+        const toggle = document.getElementById('togglePwd');
+        toggle.addEventListener('click', () => {
+            const type = pwd.type === 'password' ? 'text' : 'password';
+            pwd.type = type;
+            toggle.textContent = type === 'password' ? '👁️' : '🙈';
+        });
+
+        // Toggle password visibility for confirm password
+        const confirmPwd = document.getElementById('confirm_password');
+        const toggleConfirm = document.getElementById('toggleConfirmPwd');
+        toggleConfirm.addEventListener('click', () => {
+            const type = confirmPwd.type === 'password' ? 'text' : 'password';
+            confirmPwd.type = type;
+            toggleConfirm.textContent = type === 'password' ? '👁️' : '🙈';
+        });
+
+        // Real-time password matching validation
+        confirmPwd.addEventListener('input', () => {
+            if (confirmPwd.value && pwd.value !== confirmPwd.value) {
+                confirmPwd.setCustomValidity('Les mots de passe ne correspondent pas');
+            } else {
+                confirmPwd.setCustomValidity('');
+            }
+        });
+    </script>
+</body>
+</html>

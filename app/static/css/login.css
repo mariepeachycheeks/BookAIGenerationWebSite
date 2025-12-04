@@ -1,8 +1,13 @@
 :root {
-	--bg: #ffb3b3;
-	--accent: linear-gradient(135deg, #ff6b6b, #ff8787);
-	--muted: #ffd1d1;
-	--text: #fff5f5;
+	--bg-start: #667eea;
+	--bg-end: #764ba2;
+	--accent-1: #f093fb;
+	--accent-2: #f5576c;
+	--muted: #e0d4f7;
+	--text: #ffffff;
+	--input-bg: rgba(255, 255, 255, 0.1);
+	--input-border: rgba(255, 255, 255, 0.3);
+	--input-focus: rgba(255, 255, 255, 0.5);
 }
 
 * {
@@ -14,54 +19,125 @@
 html,
 body {
 	height: 100%;
-	font-family: 'Inter', sans-serif;
+	font-family: 'Segoe UI', 'Inter', -apple-system, sans-serif;
 }
 
 body.page-login {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	background: radial-gradient(circle at top left, #ff8787, transparent),
-		radial-gradient(circle at bottom right, #ff8787, transparent),
-		var(--bg);
+	background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
 	color: var(--text);
+	position: relative;
+	overflow: hidden;
+}
+
+/* Animated background elements */
+body.page-login::before {
+	content: '';
+	position: absolute;
+	width: 500px;
+	height: 500px;
+	background: radial-gradient(circle, rgba(240, 147, 251, 0.3), transparent);
+	border-radius: 50%;
+	top: -250px;
+	right: -250px;
+	animation: float 8s ease-in-out infinite;
+}
+
+body.page-login::after {
+	content: '';
+	position: absolute;
+	width: 400px;
+	height: 400px;
+	background: radial-gradient(circle, rgba(245, 87, 108, 0.3), transparent);
+	border-radius: 50%;
+	bottom: -200px;
+	left: -200px;
+	animation: float 10s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+	0%, 100% {
+		transform: translate(0, 0) scale(1);
+	}
+	50% {
+		transform: translate(30px, 30px) scale(1.1);
+	}
 }
 
 .login-panel {
 	width: 100%;
-	max-width: 380px;
-	padding: 40px 28px;
-	background: rgba(255, 255, 255, 0.06);
-	border-radius: 16px;
-	backdrop-filter: blur(10px);
-	box-shadow: 0 8px 30px rgba(255, 107, 107, 0.7);
+	max-width: 420px;
+	padding: 45px 35px;
+	background: rgba(255, 255, 255, 0.1);
+	border-radius: 24px;
+	backdrop-filter: blur(20px);
+	box-shadow:
+		0 8px 32px rgba(31, 38, 135, 0.37),
+		0 0 1px rgba(255, 255, 255, 0.5) inset;
+	border: 1px solid rgba(255, 255, 255, 0.18);
 	text-align: center;
+	position: relative;
+	z-index: 10;
+	animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+	from {
+		opacity: 0;
+		transform: translateY(-30px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
 }
 
 .logo {
-	width: 60px;
-	height: 60px;
-	margin: 0 auto 16px;
-	border-radius: 14px;
-	background: var(--accent);
+	width: 80px;
+	height: 80px;
+	margin: 0 auto 20px;
+	border-radius: 20px;
+	background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	font-weight: 700;
-	font-size: 22px;
-	color: #ffb3b3;
-	box-shadow: 0 6px 16px rgba(255, 107, 107, 0.8);
+	font-size: 36px;
+	color: white;
+	box-shadow:
+		0 10px 25px rgba(240, 147, 251, 0.5),
+		0 0 20px rgba(245, 87, 108, 0.3);
+	animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+	0%, 100% {
+		transform: scale(1);
+		box-shadow: 0 10px 25px rgba(240, 147, 251, 0.5);
+	}
+	50% {
+		transform: scale(1.05);
+		box-shadow: 0 15px 35px rgba(240, 147, 251, 0.7);
+	}
 }
 
 h1 {
-	font-size: 22px;
-	margin-bottom: 6px;
+	font-size: 28px;
+	margin-bottom: 8px;
+	font-weight: 700;
+	background: linear-gradient(135deg, #ffffff, var(--muted));
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
 }
 
 .lead {
-	font-size: 14px;
+	font-size: 15px;
 	color: var(--muted);
-	margin-bottom: 20px;
+	margin-bottom: 28px;
+	font-weight: 400;
 }
 
 .error {
@@ -81,21 +157,33 @@ h1 {
 }
 
 input[type="text"],
-input[type="password"] {
+input[type="password"],
+input[type="email"] {
 	width: 100%;
-	padding: 12px 14px;
-	border-radius: 10px;
-	border: 1px solid rgba(255, 107, 107, 0.4);
-	background: rgba(255, 255, 255, 0.08);
+	padding: 14px 16px;
+	border-radius: 12px;
+	border: 2px solid var(--input-border);
+	background: var(--input-bg);
 	color: var(--text);
 	font-size: 15px;
 	outline: none;
-	transition: 0.2s ease;
+	transition: all 0.3s ease;
+	font-weight: 400;
+}
+
+input::placeholder {
+	color: rgba(255, 255, 255, 0.5);
 }
 
 input:focus {
-	border-color: #ffb3b3;
-	box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.5);
+	border-color: var(--input-focus);
+	background: rgba(255, 255, 255, 0.15);
+	box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1);
+	transform: translateY(-2px);
+}
+
+input:hover {
+	border-color: rgba(255, 255, 255, 0.4);
 }
 
 .toggle {
@@ -112,24 +200,44 @@ input:focus {
 
 .btn {
 	width: 100%;
-	padding: 12px;
+	padding: 15px;
 	border: none;
 	border-radius: 12px;
-	font-weight: 600;
-	font-size: 15px;
-	background-image: var(--accent);
+	font-weight: 700;
+	font-size: 16px;
+	background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
 	color: white;
 	cursor: pointer;
-	transition: transform .1s ease;
-	margin-top: 8px;
+	transition: all 0.3s ease;
+	margin-top: 12px;
+	box-shadow: 0 6px 20px rgba(240, 147, 251, 0.4);
+	position: relative;
+	overflow: hidden;
+}
+
+.btn::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+	transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+	left: 100%;
 }
 
 .btn:hover {
-	transform: translateY(-1px);
+	transform: translateY(-3px);
+	box-shadow: 0 10px 30px rgba(240, 147, 251, 0.6);
 }
 
 .btn:active {
-	transform: translateY(1px);
+	transform: translateY(-1px);
+	box-shadow: 0 5px 15px rgba(240, 147, 251, 0.4);
 }
 
 .foot {
@@ -145,4 +253,32 @@ input:focus {
 
 .foot a:hover {
 	text-decoration: underline;
+}
+
+/* Flash messages */
+.flash-message {
+	padding: 12px 16px;
+	border-radius: 10px;
+	margin-bottom: 16px;
+	font-size: 14px;
+	text-align: center;
+	font-weight: 500;
+}
+
+.flash-success {
+	background: rgba(76, 175, 80, 0.2);
+	border: 1px solid rgba(76, 175, 80, 0.6);
+	color: #c8e6c9;
+}
+
+.flash-error {
+	background: rgba(244, 67, 54, 0.2);
+	border: 1px solid rgba(244, 67, 54, 0.6);
+	color: #ffcdd2;
+}
+
+.flash-info {
+	background: rgba(33, 150, 243, 0.2);
+	border: 1px solid rgba(33, 150, 243, 0.6);
+	color: #bbdefb;
 }

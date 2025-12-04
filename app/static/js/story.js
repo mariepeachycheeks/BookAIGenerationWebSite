@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let pageData = [];
     let isPlaying = false;
     let currentPage = 0;
+    let currentPagePlaying = 0;  // IMPORTANT: Variable manquante
     let playAudioPagesCount = 2; // How many pages we read
     let isFirstRun = true;
     let audioWasPaused = false;
@@ -19,7 +20,6 @@ document.addEventListener("DOMContentLoaded", () => {
     let totalPages = pages.length;
     let lastPage = totalPages-1;
     console.log("total pages is " + totalPages);
-    //let currentPagePlaying = currentPage;
 
     // Populate page data
     pages.forEach(function(page){

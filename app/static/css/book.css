@@ -164,6 +164,17 @@ body {
     box-shadow: 0 6px 12px rgba(0,0,0,0.15);
   }
   
+  /* Top navigation controls */
+  .top-controls {
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+  }
+
   .controls {
     margin-top: 1 rem;
     margin-bottom: 1rem;
@@ -171,7 +182,7 @@ body {
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    gap: 1.5rem; 
+    gap: 1.5rem;
   }
   
 
@@ -228,9 +239,36 @@ body {
     transform: scale(1);
     transition: all 0.3s ease;
   }
-  
+
+  /* Secondary button style for navigation */
+  .btn-secondary {
+    background: linear-gradient(135deg, #4caf50, #66bb6a);
+    box-shadow: 0 6px 15px rgba(76, 175, 80, 0.4);
+    font-size: 1rem;
+    padding: 0.8rem 1.8rem;
+    animation: none;
+  }
+
+  .btn-secondary:hover {
+    background: linear-gradient(135deg, #388e3c, #4caf50);
+    box-shadow: 0 8px 20px rgba(76, 175, 80, 0.5);
+  }
+
   .audio_page {
     display: none;
+  }
+
+  /* Responsive design for mobile */
+  @media (max-width: 768px) {
+    .top-controls {
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      max-width: 250px;
+    }
   }
 
   

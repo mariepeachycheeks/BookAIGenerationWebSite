@@ -35,14 +35,29 @@ def show_demande(demande_id):
 
 @bp.route('/stories')
 def list_stories():
-    """Liste toutes les stories"""
-    stories = Story.query.order_by(Story.created_at.desc()).all()
-    return render_template('stories/list.html', stories=stories)
+    """Liste toutes les stories de l'utilisateur connecté"""
+    from flask_login import login_required, current_user
+
+    # Si l'utilisateur n'est pas connecté, rediriger vers login
+    if not current_user.is_authenticated:
+        from flask import redirect, url_for
+        return redirect(url_for('auth.login'))
+
+    # Récupérer uniquement les stories de l'utilisateur connecté
+    stories = Story.query.filter_by(user_id=current_user.id).order_by(Story.created_at.desc()).all()
+    return render_template('stories/list.html', stories=stories, user=current_user)
 
 @bp.route('/story/<int:story_id>')
 def view_story(story_id):
     """Affiche l'histoire en format livre avec pages"""
+    from flask_login import current_user
+    from flask import abort
+
     story = Story.query.get_or_404(story_id)
+
+    # Vérifier que l'utilisateur est le propriétaire de cette histoire
+    if current_user.is_authenticated and story.user_id != current_user.id:
+        abort(403)  # Interdit
 
     
     # Diviser le texte de l'histoire en pages
