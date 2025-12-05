@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎙️ Voice Recorder</title>
+    <link rel="stylesheet" href="static/css/recorder.css" />
+  </head>
+  <body>
+    <h2>🎧 Record Your Audio</h2>
+    <section class="voiceover-section">
+      <h3 class="instruction">Please read this text aloud:</h3>
+      <p class="read_text">
+        I want to be the voiceover for the audiobook for my beloved kid ❤️
+      </p>
+    </section>
+
+    <div class="controls">
+      <button id="startBtn" class="btn">Start Recording</button>
+
+      <button id="stopBtn" class="btn" disabled>Stop Recording</button>
+
+      <button id="confirmBtn" class="btn" disabled>✅ Confirm & Save</button>
+
+      <button id="redoBtn" class="btn" disabled>🔁 Re-record</button>
+    </div>
+
+    <audio id="audioPreview" controls style="display: none"></audio>
+
+    <span id="successMessage"
+      >Successfuly updloaded, you have a beautiful voice 🧸</span
+    >
+
+    <script src="static/js/audio_recorder.js"></script>
+  </body>
+</html>
