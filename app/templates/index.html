@@ -13,8 +13,12 @@
   <div id="loading-overlay" class="loading-overlay">
     <div class="loading-content">
       <div class="loading-spinner"></div>
-      <h2 class="loading-title">✨ Création de votre histoire magique...</h2>
+      <h2 class="loading-title">Création de votre histoire magique...</h2>
       <p class="loading-text">Notre IA travaille sur votre conte personnalisé</p>
+      <div id="detected-styles" class="detected-styles" style="display: none;">
+        <p class="styles-label">Styles détectés :</p>
+        <div id="styles-container" class="styles-badges"></div>
+      </div>
       <div class="loading-dots">
         <span></span>
         <span></span>
@@ -25,16 +29,16 @@
 
   <div class="decoration star1">★</div>
   <div class="decoration star2">★</div>
-  <div class="decoration cloud">☁️</div>
-  <div class="decoration heart">❤️</div>
+  <div class="decoration cloud">☁</div>
+  <div class="decoration heart">♥</div>
 
   <div class="container">
     <div class="user-header">
       {% if user %}
-      <span class="welcome-text">👤 Bienvenue, <strong>{{ user.username }}</strong></span>
+      <span class="welcome-text">Bienvenue, <strong>{{ user.username }}</strong></span>
       <div class="header-actions">
-        <a href="{{ url_for('stories.list_stories') }}" class="btn-link"> Mes histoires</a>
-        <a href="{{ url_for('auth.logout') }}" class="btn-logout"> Déconnexion</a>
+        <a href="{{ url_for('stories.list_stories') }}" class="btn-link">Mes histoires</a>
+        <a href="{{ url_for('auth.logout') }}" class="btn-logout">Déconnexion</a>
       </div>
       {% endif %}
     </div>
@@ -48,18 +52,18 @@
       {% endif %}
       {% endwith %}
 
-      <h1>✨ Créer une Histoire Magique</h1>
+      <h1>Créer une Histoire Magique</h1>
 
       <form method="POST" action="/" id="story-form">
         <!-- Paramètres de personnalisation -->
         <div class="parameters-grid">
           <div class="input-group">
-            <label for="age">👶 Âge</label>
+            <label for="age">Âge</label>
             <input type="number" id="age" name="age" placeholder="Ex: 8 ans" min="3" max="18" value="{{ age }}" />
           </div>
 
           <div class="input-group">
-            <label for="language">🌍 Langue</label>
+            <label for="language">Langue</label>
             <select id="language" name="language">
               <option value="fr" {% if language=='fr' %}selected{% endif %}>Français</option>
               <option value="en" {% if language=='en' %}selected{% endif %}>English</option>
@@ -68,7 +72,7 @@
           </div>
 
           <div class="input-group">
-            <label for="pages">📖 Pages</label>
+            <label for="pages">Pages</label>
             <input type="number" id="pages" name="pages" placeholder="Ex: 5" min="1" max="6"
               value="{{ pages or '5' }}" />
           </div>
@@ -76,7 +80,7 @@
 
         <!-- Prompt principal -->
         <div class="input-container">
-          <label for="prompt">💭 Votre histoire</label>
+          <label for="prompt">Votre histoire</label>
           <textarea id="prompt" name="prompt"
             placeholder="Raconte une histoire sur un dragon magique qui protège un village..." rows="4" required
             autofocus>{{ prompt }}</textarea>
@@ -87,7 +91,7 @@
 
       {% if prompt %}
       <div class="result">
-        <p>✅ Histoire générée pour: <strong>{{ prompt }}</strong></p>
+        <p>Histoire générée pour: <strong>{{ prompt }}</strong></p>
       </div>
       {% endif %}
     </div>
@@ -95,9 +99,65 @@
 
   <script>
     // Afficher l'écran de chargement quand le formulaire est soumis
-    document.getElementById('story-form').addEventListener('submit', function() {
-      document.getElementById('loading-overlay').style.display = 'flex';
+    document.getElementById('story-form').addEventListener('submit', function(e) {
+      const loadingOverlay = document.getElementById('loading-overlay');
+      const detectedStylesDiv = document.getElementById('detected-styles');
+      const stylesContainer = document.getElementById('styles-container');
+
+      loadingOverlay.style.display = 'flex';
+
+      // Simuler la détection des styles après un court délai
+      setTimeout(function() {
+        // Récupérer les styles depuis le localStorage ou via estimation
+        const prompt = document.getElementById('prompt').value;
+
+        // Estimation simple basée sur des mots-clés (sera remplacé par la vraie détection côté serveur)
+        const styles = estimateStyles(prompt);
+
+        if (styles.length > 0) {
+          stylesContainer.innerHTML = '';
+          styles.forEach(function(style) {
+            const badge = document.createElement('span');
+            badge.className = 'style-badge';
+            badge.textContent = style;
+            stylesContainer.appendChild(badge);
+          });
+          detectedStylesDiv.style.display = 'block';
+        }
+      }, 500);
     });
+
+    // Fonction d'estimation simple des styles basée sur des mots-clés
+    function estimateStyles(prompt) {
+      const styles = [];
+      const lowerPrompt = prompt.toLowerCase();
+
+      // Mots-clés pour différents styles
+      const styleKeywords = {
+        'Aventure': ['aventure', 'exploration', 'voyage', 'quête', 'découverte'],
+        'Fantaisie': ['magie', 'dragon', 'fée', 'sorcier', 'magique', 'enchant'],
+        'Amitié': ['ami', 'copain', 'ensemble', 'entraide', 'équipe'],
+        'Nature': ['forêt', 'animal', 'arbre', 'jardin', 'nature', 'fleur'],
+        'Courage': ['brave', 'courage', 'héros', 'protège', 'défend'],
+        'Mystère': ['mystère', 'secret', 'énigme', 'cache', 'découvre'],
+        'Science': ['science', 'robot', 'espace', 'invention', 'technologie'],
+        'Humour': ['drôle', 'rire', 'amusant', 'rigolo', 'blague']
+      };
+
+      for (const [style, keywords] of Object.entries(styleKeywords)) {
+        for (const keyword of keywords) {
+          if (lowerPrompt.includes(keyword)) {
+            if (!styles.includes(style)) {
+              styles.push(style);
+            }
+            break;
+          }
+        }
+        if (styles.length >= 2) break;
+      }
+
+      return styles;
+    }
 
     // Empêcher l'utilisateur de taper plus de 6 pages
     document.getElementById('pages').addEventListener('input', function() {

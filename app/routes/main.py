@@ -25,6 +25,10 @@ def home():
                 pages=int(pages) if pages else 10
             )
 
+            # Récupérer les styles détectés
+            detected_styles = getattr(lm_client, 'last_detected_styles', [])
+            styles_str = ', '.join(detected_styles) if detected_styles else None
+
             # Créer une nouvelle story liée à l'utilisateur connecté
             new_story = Story(
                 text=prompt,
@@ -32,17 +36,18 @@ def home():
                 user_id=current_user.id,  # Lier à l'utilisateur connecté
                 age=age if age else None,
                 language=language,
-                nb_pages=int(pages) if pages else 10
+                nb_pages=int(pages) if pages else 10,
+                detected_styles=styles_str  # Sauvegarder les styles détectés
             )
 
             db.session.add(new_story)
             db.session.commit()
 
-            flash('Histoire générée avec succès ! 📖', 'success')
+            flash('Histoire générée avec succès !', 'success')
 
             # Redirection vers le format livre (story.html)
             return redirect(url_for('stories.view_story', story_id=new_story.id))
         else:
-            flash('Veuillez entrer un prompt ⚠️', 'error')
+            flash('Veuillez entrer un prompt', 'error')
 
     return render_template('index.html', user=current_user)

@@ -490,13 +490,71 @@ button[type="submit"]:active {
 .loading-text {
 	font-size: 15px;
 	color: var(--muted);
-	margin-bottom: 25px;
+	margin-bottom: 15px;
+}
+
+.detected-styles {
+	margin: 20px 0;
+	animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.styles-label {
+	font-size: 14px;
+	color: var(--muted);
+	margin-bottom: 12px;
+	font-weight: 600;
+}
+
+.styles-badges {
+	display: flex;
+	justify-content: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.style-badge {
+	background: linear-gradient(135deg, rgba(240, 147, 251, 0.3), rgba(245, 87, 108, 0.3));
+	color: white;
+	padding: 8px 16px;
+	border-radius: 20px;
+	font-size: 13px;
+	font-weight: 600;
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	backdrop-filter: blur(10px);
+	animation: popIn 0.4s ease-out;
+	letter-spacing: 0.5px;
+}
+
+@keyframes popIn {
+	0% {
+		opacity: 0;
+		transform: scale(0.8);
+	}
+	50% {
+		transform: scale(1.05);
+	}
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
 }
 
 .loading-dots {
 	display: flex;
 	justify-content: center;
 	gap: 8px;
+	margin-top: 15px;
 }
 
 .loading-dots span {

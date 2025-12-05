@@ -18,25 +18,23 @@ document.addEventListener("DOMContentLoaded", () => {
     let currentPageAudioStoped = 0;
     let timestampAudioPause = 0;
     let totalPages = pages.length;
-    let lastPage = totalPages-1;
+    let lastPage = totalPages - 1;
     console.log("total pages is " + totalPages);
 
     // Populate page data
-    pages.forEach(function(page){
-        let textEl =  page.querySelector(".page-text");
+    pages.forEach(function (page) {
+        let textEl = page.querySelector(".page-text");
         let audioEl = page.querySelector(".audio_page");
 
         let text = "";
         let audio = "";
 
-        if (textEl)
-        {
+        if (textEl) {
             text = textEl.textContent;
         }
-       
 
-        if (audioEl)
-        {
+
+        if (audioEl) {
             audio = audioEl.textContent.trim();
         }
         pageData.push({
@@ -44,9 +42,9 @@ document.addEventListener("DOMContentLoaded", () => {
             audio: audio
         });
 
-    }) 
-    
-    
+    })
+
+
     const lastPageContent = pages[lastPage];
     const textElLastPage = lastPageContent.querySelector(".page-text");
     const audioElLastPage = lastPageContent.querySelector(".audio_page");
@@ -55,8 +53,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const audioEmpty = !audioElLastPage || !audioElLastPage.textContent.trim();
     if (textEmpty && audioEmpty) {
         lastPage = totalPages - 2;
-    } 
-    
+    }
+
 
     // Set left/right classes
     pages.forEach((page, i) => page.classList.add((i + 1) % 2 ? 'left' : 'right'));
@@ -66,12 +64,11 @@ document.addEventListener("DOMContentLoaded", () => {
     function playAudio(currentPage, timestamp = 0) {
         const audioSrc = pageData[currentPage]?.audio;
 
-       
+
         audioEl.src = audioSrc;
         audioEl.currentTime = timestamp;
         audioEl.play();
-        if (!audioSrc)
-        {  
+        if (!audioSrc) {
             isPlaying = false;
             audioBtn.textContent = "🎧 Play Audiobook";
             audioBtn.classList.remove("playing");
@@ -79,38 +76,39 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
     function pauseAudio(currentPage) {
-        if (!audioEl.src) {  
+        if (!audioEl.src) {
             isPlaying = false;
             audioBtn.textContent = "🎧 Play Audiobook";
             audioBtn.classList.remove("playing");
-            return;}
+            return;
+        }
         audioEl.pause();
         timestampAudioPause = audioEl.currentTime;
         console.log("current time pause is " + timestampAudioPause);
     }
 
-    function audioHandler(){
-        if (currentPagePlaying === currentPage){
+    function audioHandler() {
+        if (currentPagePlaying === currentPage) {
             console.log("i am in audiohandler and cp is" + currentPagePlaying);
 
             currentPagePlaying++;
-            
-            currentPageAudioStoped = currentPagePlaying; 
-           
+
+            currentPageAudioStoped = currentPagePlaying;
+
             console.log("Changed page at which stopped to " + currentPageAudioStoped);
             playAudio(currentPagePlaying);
-            if (currentPagePlaying >= lastPage){
+            if (currentPagePlaying >= lastPage) {
                 isPlaying = false;
                 audioBtn.textContent = "🎧 Play Audiobook";
                 audioBtn.classList.remove("playing");
             }
         }
-        
 
-        else{
+
+        else {
             goNext();
             console.log("i am in audiohandler i turn the page and cp is" + currentPagePlaying);
-            
+
         }
     }
 
@@ -124,26 +122,27 @@ document.addEventListener("DOMContentLoaded", () => {
         prevBtn.disabled = currentPage === 0;
         nextBtn.disabled = currentPage >= pages.length - 2;
 
-        if (isPlaying){
+        if (isPlaying) {
             console.log("current page is" + currentPage);
             console.log("current page playing is" + currentPagePlaying);
-            playAudio(currentPagePlaying, timestamp);  
-            currentPageAudioStoped = currentPagePlaying; 
+            playAudio(currentPagePlaying, timestamp);
+            currentPageAudioStoped = currentPagePlaying;
             console.log("Changed page at which stopped to " + currentPageAudioStoped);
-            audioEl.addEventListener("ended",audioHandler) ;      
-            
+            audioEl.addEventListener("ended", audioHandler);
+
         }
 
 
-        }
-        
-     
+    }
+
+
     function goNext() {
         if (currentPage < pages.length - 2) {
             pages[currentPage + 1].classList.add('flipped');
             setTimeout(() => {
                 pages[currentPage + 1].classList.remove('flipped');
                 currentPage += 2;
+                currentPagePlaying = currentPage;
                 updateBook();
             }, 1000);
         }
@@ -156,6 +155,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 pages[currentPage].classList.remove('flipped');
                 pages[currentPage + 1]?.classList.remove('flipped');
                 currentPage -= 2;
+                currentPagePlaying = currentPage;
                 updateBook();
             }, 1000);
         }
@@ -170,12 +170,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (isPlaying) {
             audioBtn.textContent = "⏹ Stop Audiobook";
             audioBtn.classList.add("playing");
-            if (isFirstRun){
+            if (isFirstRun) {
                 currentPagePlaying = 0;
                 updateBook();
-                isFirstRun=false;
+                isFirstRun = false;
             }
-            if (audioWasPaused){
+            if (audioWasPaused) {
                 audioWasPaused = false;
                 currentPagePlaying = currentPageAudioStoped;
                 currentPageAudioStoped.currentTime = timestampAudioPause;
@@ -186,7 +186,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } else {
             audioBtn.textContent = "🎧 Play Audiobook";
-            audioBtn.classList.remove("playing");  
+            audioBtn.classList.remove("playing");
             pauseAudio(currentPagePlaying);
             audioWasPaused = true;
             console.log("audioWasPaused " + audioWasPaused);
@@ -194,7 +194,7 @@ document.addEventListener("DOMContentLoaded", () => {
             //updateBook();
         }
     });
-   
+
     // Initialize
     updateBook();
 

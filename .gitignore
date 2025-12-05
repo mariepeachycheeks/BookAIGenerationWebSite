@@ -25,3 +25,5 @@ instance/
 Thumbs.db
 
 static/output_audio
+
+ComfyUI_Models
