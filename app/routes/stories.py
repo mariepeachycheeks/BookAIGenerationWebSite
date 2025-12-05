@@ -8,6 +8,8 @@ from app.services.changeJson import changeJson
 from TTS.api import TTS as TTSModel
 from app.services.tts_service import TTSService
 from app.services.voice import generate_audio
+from datetime import datetime
+import uuid
 
 bp = Blueprint('stories', __name__)
 
@@ -146,3 +148,91 @@ def generer_reponses():
     db.session.commit()
 
     return f"Succès: {count} réponses générées"
+
+@bp.route('/voice_recorder')
+def voice_recorder():
+    """Serve the voice recorder page"""
+    return render_template('voice_recorder.html')
+
+from flask import Blueprint, render_template, url_for, request, jsonify
+from app.models import Story
+from app import db
+from app.services.lm_studio_client import lm_client
+import os
+from app.services.changeJson import changeJson
+from TTS.api import TTS as TTSModel
+from app.services.tts_service import TTSService
+from app.services.voice import generate_audio
+from datetime import datetime
+import uuid
+
+bp = Blueprint('stories', __name__)
+
+# ... (your existing routes here) ...
+
+@bp.route('/voice_recorder')
+def voice_recorder():
+    return render_template('voice_recorder.html')
+
+@bp.route('/upload_audio', methods=['POST'])
+def upload_audio():
+    try:
+        # Check if audio file is in request
+        if 'audio' not in request.files:
+            return jsonify({'success': False, 'error': 'No audio file provided'}), 400
+        
+        audio_file = request.files['audio']
+        
+        if audio_file.filename == '':
+            return jsonify({'success': False, 'error': 'Empty filename'}), 400
+        
+        # Generate unique filename
+        timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+        unique_id = str(uuid.uuid4())[:8]
+        filename = f"voice_{timestamp}_{unique_id}.wav"
+        
+        # Define upload folder (absolute path)
+        upload_folder = 'app/static/input_audio'
+        os.makedirs(upload_folder, exist_ok=True)
+        
+        # Save file
+        file_path = os.path.join(upload_folder, filename)
+        audio_file.save(file_path)
+        
+        print(f"✅ Audio saved successfully: {file_path}")
+        
+        # Store relative path for web access
+        relative_path = f"input_audio/{filename}"
+        
+        # Optional: Save to database if you have a UserVoice model
+        # Uncomment and modify if you want to track uploads in DB
+        """
+        from flask_login import current_user
+        user_voice = UserVoice(
+            user_id=current_user.id,
+            filename=filename,
+            file_path=relative_path,
+            created_at=datetime.utcnow()
+        )
+        db.session.add(user_voice)
+        db.session.commit()
+        voice_id = user_voice.id
+        """
+        
+        # Return success response
+        return jsonify({
+            'success': True,
+            'message': 'Audio uploaded successfully! 🎉',
+            'filename': filename,
+            'file_url': url_for('static', filename=relative_path),
+            'file_path': file_path
+            # 'voice_id': voice_id  # Uncomment if using database
+        }), 200
+        
+    except Exception as e:
+        # db.session.rollback()  # Uncomment if using database
+        print(f"❌ Error uploading audio: {e}")
+        return jsonify({
+            'success': False,
+            'error': f'Upload failed: {str(e)}'
+        }), 500

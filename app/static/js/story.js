@@ -195,10 +195,21 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
    
-    // Initialize
     updateBook();
 
+    const music = document.getElementById('backgroundMusic');
+    const muteBtn = document.getElementById('megaphoneBtn');
+    
+    music.volume = 0.3;
+    
 
+    muteBtn.addEventListener('click', () => {
+        if (music.paused) {
+            music.play();
+        }
+        music.muted = !music.muted;
+        muteBtn.textContent = music.muted ? '🔇' : '🔈';
+    });
 
 });
 
