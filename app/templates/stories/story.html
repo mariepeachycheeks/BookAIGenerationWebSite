@@ -11,8 +11,15 @@
   </head>
   <body>
     <div class="top-controls">
-      <a href="{{ url_for('main.home') }}" class="btn btn-secondary">✨ New Story</a>
-      <a href="{{ url_for('stories.list_stories') }}" class="btn btn-secondary">📚 Story History</a>
+      <button id="megaphoneBtn" class="megaphone-btn" title="Mute/Unmute music">
+        🔈
+      </button>
+      <a href="{{ url_for('main.home') }}" class="btn btn-secondary"
+        >✨ New Story</a
+      >
+      <a href="{{ url_for('stories.list_stories') }}" class="btn btn-secondary"
+        >📚 Story History</a
+      >
     </div>
 
     <div class="controls">
@@ -50,5 +57,10 @@
 
     <audio id="storyAudio" preload="auto"></audio>
     <script src="{{ url_for('static', filename='js/story.js') }}"></script>
+
+    <audio id="backgroundMusic" autoplay loop>
+      <source src="celestial-melody-18337.mp3" type="audio/mpeg" />
+      Your browser does not support the audio element.
+    </audio>
   </body>
 </html>
