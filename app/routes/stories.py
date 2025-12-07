@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, url_for, redirect, flash, abort
+from flask import Blueprint, render_template, url_for, request, jsonify, redirect, abort
 from flask_login import login_required, current_user
 from app.models import Story
 from app import db
@@ -12,6 +12,8 @@ from app.services.changeJson import changeJson
 from TTS.api import TTS as TTSModel
 from app.services.tts_service import TTSService
 from app.services.voice import generate_audio
+from datetime import datetime
+import uuid
 
 bp = Blueprint('stories', __name__)
 
@@ -352,3 +354,55 @@ def generer_reponses():
     db.session.commit()
 
     return f"Succès: {count} réponses générées"
+
+
+@bp.route('/voice_recorder')
+def voice_recorder():
+    return render_template('voice_recorder.html')
+
+@bp.route('/upload_audio', methods=['POST'])
+def upload_audio():
+    try:
+        # Check if audio file is in request
+        if 'audio' not in request.files:
+            return jsonify({'success': False, 'error': 'No audio file provided'}), 400
+        
+        audio_file = request.files['audio']
+        
+        if audio_file.filename == '':
+            return jsonify({'success': False, 'error': 'Empty filename'}), 400
+        
+        # Generate unique filename
+        timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+        unique_id = str(uuid.uuid4())[:8]
+        filename = f"voice_{timestamp}_{unique_id}.wav"
+        
+        # Define upload folder (absolute path)
+        upload_folder = 'app/static/voice_input'
+        os.makedirs(upload_folder, exist_ok=True)
+        
+        # Save file
+        file_path = os.path.join(upload_folder, filename)
+        audio_file.save(file_path)
+        
+        print(f"✅ Audio saved successfully: {file_path}")
+        
+        # Store relative path for web access
+        relative_path = f"input_audio/{filename}"
+        
+        
+        # Return success response
+        return jsonify({
+            'success': True,
+            'message': 'Audio uploaded successfully! 🎉',
+            'filename': filename,
+            'file_url': url_for('static', filename=relative_path),
+            'file_path': file_path
+        }), 200
+        
+    except Exception as e:
+        print(f"❌ Error uploading audio: {e}")
+        return jsonify({
+            'success': False,
+            'error': f'Upload failed: {str(e)}'
+        }), 500

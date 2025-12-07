@@ -376,5 +376,31 @@ body {
     }
   }
 
-  
+  .megaphone-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: white;
+    border: 2px solid #333;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    z-index: 1000;
+}
+
+.megaphone-btn:hover {
+    background: #f0f0f0;
+    transform: scale(1.1);
+}
+
+.megaphone-btn.muted {
+    background: #ffcccc;
+    border-color: #ff0000;
+}
   

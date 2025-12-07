@@ -198,7 +198,30 @@ document.addEventListener("DOMContentLoaded", () => {
     // Initialize
     updateBook();
 
+    const backgroundMusic = document.getElementById('backgroundMusic');
+    const megaphoneBtn = document.querySelector('.megaphone-btn');
 
+    // Set initial volume to 30%
+    backgroundMusic.volume = 0.3;
+
+    backgroundMusic.play().catch(err => {
+        console.log('Autoplay blocked, waiting for user interaction');
+        // Audio will start on first button click
+    });
+    // Toggle mute on button click
+    megaphoneBtn.addEventListener('click', function() {
+        if (backgroundMusic.volume > 0) {
+            // Mute
+            backgroundMusic.volume = 0;
+            megaphoneBtn.classList.add('muted');
+            megaphoneBtn.textContent = '🔇';
+        } else {
+            // Unmute
+            backgroundMusic.volume = 0.3;
+            megaphoneBtn.classList.remove('muted');
+            megaphoneBtn.textContent = '🔊';
+        }
+});
 
 });
 

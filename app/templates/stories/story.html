@@ -10,13 +10,20 @@
     />
   </head>
   <body>
+    <button id="megaphoneBtn" class="megaphone-btn">🔊</button>
     <div class="top-controls">
-      <a href="{{ url_for('main.home') }}" class="btn btn-new-story">New Story</a>
-      <a href="{{ url_for('stories.list_stories') }}" class="btn btn-history">Story History</a>
+      <a href="{{ url_for('main.home') }}" class="btn btn-new-story"
+        >New Story</a
+      >
+      <a href="{{ url_for('stories.list_stories') }}" class="btn btn-history"
+        >Story History</a
+      >
     </div>
 
     <div class="controls">
-      <button id="audioBookBtn" class="btn btn-audiobook">Play Audiobook</button>
+      <button id="audioBookBtn" class="btn btn-audiobook">
+        Play Audiobook
+      </button>
     </div>
 
     <div class="book">
@@ -24,7 +31,11 @@
         <div class="book-container">
           {% for item in stories %}
 
-          <div class="page" id="page-{{ item.page }}" data-page-type="{{ 'title' if item.page == 1 else ('moral' if 'moral' in item.text.lower() or 'morale' in item.text.lower() else 'normal') }}">
+          <div
+            class="page"
+            id="page-{{ item.page }}"
+            data-page-type="{{ 'title' if item.page == 1 else ('moral' if 'moral' in item.text.lower() or 'morale' in item.text.lower() else 'normal') }}"
+          >
             {% if item.image_url %}
             <img
               src="{{ item.image_url }}"
@@ -32,17 +43,13 @@
               class="page-image"
               onerror="this.style.display='none'"
             />
-            {% endif %}
-
-            {% if item.page == 1 %}
-              {# Page titre #}
-              <div class="page-title">{{ item.text }}</div>
-            {% elif 'moral' in item.text.lower() or 'morale' in item.text.lower() %}
-              {# Page morale #}
-              <div class="page-moral">{{ item.text }}</div>
-            {% else %}
-              {# Page normale #}
-              <div class="page-text">{{ item.text }}</div>
+            {% endif %} {% if item.page == 1 %} {# Page titre #}
+            <div class="page-title">{{ item.text }}</div>
+            {% elif 'moral' in item.text.lower() or 'morale' in
+            item.text.lower() %} {# Page morale #}
+            <div class="page-moral">{{ item.text }}</div>
+            {% else %} {# Page normale #}
+            <div class="page-text">{{ item.text }}</div>
             {% endif %}
 
             <div class="audio_page">{{ item.audio_url }}</div>
@@ -63,5 +70,12 @@
 
     <audio id="storyAudio" preload="auto"></audio>
     <script src="{{ url_for('static', filename='js/story.js') }}"></script>
+    <audio id="backgroundMusic" autoplay loop>
+      <source
+        src="{{ url_for('static', filename='celestial-melody-18337.mp3') }}"
+        type="audio/mpeg"
+      />
+      Your browser does not support the audio element.
+    </audio>
   </body>
 </html>
