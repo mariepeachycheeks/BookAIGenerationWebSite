@@ -136,6 +136,9 @@ def view_story(story_id):
 @login_required
 def generate_images(story_id):
     """Génère les images pour une histoire via ComfyUI"""
+    import requests
+    import time
+
     story = Story.query.get_or_404(story_id)
 
     # Vérifier que l'utilisateur est le propriétaire
@@ -167,21 +170,81 @@ def generate_images(story_id):
     with open(prompts_path, 'w', encoding='utf-8') as f:
         json.dump([prompts_data], f, indent=2, ensure_ascii=False)
 
-    # Lancer le script ComfyUI
+    # Lancer le script run-mac.command qui gère tout
     script_path = os.path.join(os.path.dirname(__file__), '..', '..', 'Comfy', 'run-mac.command')
 
     try:
-        # Lancer en arrière-plan
-        subprocess.Popen(['bash', script_path],
-                        stdout=subprocess.PIPE,
-                        stderr=subprocess.PIPE,
-                        start_new_session=True)
-
-        flash('Génération des images lancée ! Cela peut prendre plusieurs minutes.', 'success')
+        # Lancer le script complet en arrière-plan
+        process = subprocess.Popen(
+            ['bash', script_path],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            start_new_session=True,
+            cwd=os.path.join(os.path.dirname(__file__), '..', '..', 'Comfy')
+        )
     except Exception as e:
-        flash(f'Erreur lors du lancement de ComfyUI : {str(e)}', 'error')
+        flash(f'Erreur lors du lancement : {str(e)}', 'error')
+        return redirect(url_for('stories.view_story', story_id=story_id))
 
-    return redirect(url_for('stories.view_story', story_id=story_id))
+    # Rediriger vers la page de progression
+    return render_template('stories/generating_images.html', story_id=story_id)
+
+@bp.route('/story/<int:story_id>/check-images')
+@login_required
+def check_images(story_id):
+    """Vérifie le statut de génération des images"""
+    import requests
+    from flask import jsonify
+
+    story = Story.query.get_or_404(story_id)
+
+    # Vérifier que l'utilisateur est le propriétaire
+    if story.user_id != current_user.id:
+        abort(403)
+
+    # Vérifier si ComfyUI est lancé
+    comfy_running = False
+    for port in [8000, 8188]:
+        try:
+            response = requests.get(f"http://127.0.0.1:{port}/system_stats", timeout=1)
+            if response.ok:
+                comfy_running = True
+                break
+        except:
+            continue
+
+    if not comfy_running:
+        return jsonify({
+            'status': 'comfy_not_running',
+            'images_found': 0,
+            'total_pages': len(changeJson(story.ai_response))
+        })
+
+    # Compter les images générées
+    comfy_output_dir = os.path.expanduser("~/Documents/ComfyUI/output")
+    story_prefix = f"Story_{story_id}_"
+    pages_list = changeJson(story.ai_response)
+    total_pages = len(pages_list)
+    images_found = 0
+
+    if os.path.exists(comfy_output_dir):
+        for i in range(1, total_pages + 1):
+            for filename in os.listdir(comfy_output_dir):
+                if filename.startswith(story_prefix) and f"Img{i}_" in filename and filename.lower().endswith(('.png', '.jpg', '.jpeg')):
+                    images_found += 1
+                    break
+
+    # Déterminer le statut
+    if images_found >= total_pages:
+        status = 'complete'
+    else:
+        status = 'generating'
+
+    return jsonify({
+        'status': status,
+        'images_found': images_found,
+        'total_pages': total_pages
+    })
 
 
 

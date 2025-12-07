@@ -1,19 +1,19 @@
 [
   {
-    "Personnage": "Story_52",
+    "Personnage": "Story_57",
     "POSITIVE": "children's storybook illustration, colorful, friendly, magical",
     "NEGATIVE": "scary, dark, violent, inappropriate",
-    "POSITIVE_Img1": "Titre : L’Aventure de Kiki et le Dragon Lumineux, children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
+    "POSITIVE_Img1": "Title: L'Étoile Magique de Lila, children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
     "NEGATIVE_Img1": "ngtvH, ngtv, ngtvB",
-    "POSITIVE_Img2": "Kiki était un petit garçon très curieux, qui aimait explorer la forêt. Un jour, il entendit des bruits étranges venant d’un monticule recouvert de mousse. Il s’approcha, le cœur battant, mais ne vit qu’un tas de feuilles. Malgré cela, Kiki sentit une présence mystérieuse., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
+    "POSITIVE_Img2": "Lila était une petite fille courageuse qui aimait les histoires. Un jour, elle trouva un petit livre bleu dans la forêt. Le livre disait : « Seuls les courageux peuvent trouver l’étoile magique ». Lila sourit et décida de partir à la recherche de cette étoile. Elle emporta son sac, sa couverture et une bouteille d’eau., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
     "NEGATIVE_Img2": "ngtvH, ngtv, ngtvB",
-    "POSITIVE_Img3": "Le lendemain, Kiki revint avec une lampe de poche. Il avança prudemment vers le monticule, en gardant les mains derrière le dos. Soudain, une lumière bleue apparut et révéla un dragon miniature, tout timide, qui le regardait avec des yeux brillants., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
+    "POSITIVE_Img3": "Dans la forêt, Lila rencontra un loup blanc qui semblait triste. Il lui raconta qu’il avait été transformé en loup par une sorcière méchante. Lila ne peur pas et lui demanda de l’aider à trouver l’étoile. Le loup blanc, touché, lui offrit un cadeau magique : une pierre qui brille dans le noir. « Avec cette pierre, tu trouveras l’étoile », dit-il., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
     "NEGATIVE_Img3": "ngtvH, ngtv, ngtvB",
-    "POSITIVE_Img4": "Le dragon s’appelait Zéphyr. Il était perdu et ne savait pas comment retrouver son royaume. Kiki, ému, décida d’aider le dragon à retrouver son chemin. Ensemble, ils partirent vers la forêt enchantée, où les arbres chantaient et les fleurs dansaient., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
+    "POSITIVE_Img4": "Lila continua son chemin et trouva une grotte cachée. À l’intérieur, elle vit des étoiles qui dansaient sur les murs. Mais une voix méchante apparut : « Pourquoi es-tu ici, petite fille ? » Lila s’agenouilla et dit : « Je cherche l’étoile magique pour aider mon royaume. » La voix s’arrêta et disparaît, laissant place à un rayon d’étoile brillante., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
     "NEGATIVE_Img4": "ngtvH, ngtv, ngtvB",
-    "POSITIVE_Img5": "Ils rencontrèrent un ruisseau qui leur demanda de répondre à une énigme. Kiki, malgré sa peur, osa parler et trouva la bonne réponse : « L’eau coule toujours vers le ciel. » Le ruisseau sourit et leur permit de traverser., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
+    "POSITIVE_Img5": "Lila ramena l’étoile magique à son village. Les gens étaient émerveillés et la reçurent comme une héroïne. La sorcière, en voyant l’étoile, admit sa faute et demanda pardon. Lila partagea son pouvoir avec tous les enfants, et la forêt devint un lieu de bonheur., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
     "NEGATIVE_Img5": "ngtvH, ngtv, ngtvB",
-    "POSITIVE_Img6": "Plus loin, un rocher gardien les interrogea sur leur courage. Kiki osa dire qu’il voulait aider un ami, même s'il avait peur. Le rocher hocha la tête et leur ouvrit le passage vers un magnifique jardin doré, où Zéphyr retrouva son royaume., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
+    "POSITIVE_Img6": "Moral: La gentillesse et le courage peuvent changer un monde, même pour les plus petits., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
     "NEGATIVE_Img6": "ngtvH, ngtv, ngtvB"
   }
 ]
