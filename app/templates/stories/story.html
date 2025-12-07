@@ -25,12 +25,21 @@
           {% for item in stories %}
 
           <div class="page" id="page-{{ item.page }}">
+            {% if item.image_url %}
+            <img
+              src="{{ item.image_url }}"
+              alt="Image page {{ item.page }}"
+              class="page-image"
+              onerror="this.style.display='none'"
+            />
+            {% else %}
             <img
               src="{{ url_for('static', filename='images/cute_image.jpg') }}"
               alt="Image page {{ item.page }}"
               class="page-image"
               onerror="this.style.display='none'"
             />
+            {% endif %}
             <div class="page-text">{{ item.text }}</div>
             <div class="audio_page">{{ item.audio_url }}</div>
           </div>

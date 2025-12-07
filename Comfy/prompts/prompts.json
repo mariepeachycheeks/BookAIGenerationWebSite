@@ -1,0 +1,19 @@
+[
+  {
+    "Personnage": "Story_52",
+    "POSITIVE": "children's storybook illustration, colorful, friendly, magical",
+    "NEGATIVE": "scary, dark, violent, inappropriate",
+    "POSITIVE_Img1": "Titre : L’Aventure de Kiki et le Dragon Lumineux, children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
+    "NEGATIVE_Img1": "ngtvH, ngtv, ngtvB",
+    "POSITIVE_Img2": "Kiki était un petit garçon très curieux, qui aimait explorer la forêt. Un jour, il entendit des bruits étranges venant d’un monticule recouvert de mousse. Il s’approcha, le cœur battant, mais ne vit qu’un tas de feuilles. Malgré cela, Kiki sentit une présence mystérieuse., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
+    "NEGATIVE_Img2": "ngtvH, ngtv, ngtvB",
+    "POSITIVE_Img3": "Le lendemain, Kiki revint avec une lampe de poche. Il avança prudemment vers le monticule, en gardant les mains derrière le dos. Soudain, une lumière bleue apparut et révéla un dragon miniature, tout timide, qui le regardait avec des yeux brillants., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
+    "NEGATIVE_Img3": "ngtvH, ngtv, ngtvB",
+    "POSITIVE_Img4": "Le dragon s’appelait Zéphyr. Il était perdu et ne savait pas comment retrouver son royaume. Kiki, ému, décida d’aider le dragon à retrouver son chemin. Ensemble, ils partirent vers la forêt enchantée, où les arbres chantaient et les fleurs dansaient., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
+    "NEGATIVE_Img4": "ngtvH, ngtv, ngtvB",
+    "POSITIVE_Img5": "Ils rencontrèrent un ruisseau qui leur demanda de répondre à une énigme. Kiki, malgré sa peur, osa parler et trouva la bonne réponse : « L’eau coule toujours vers le ciel. » Le ruisseau sourit et leur permit de traverser., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
+    "NEGATIVE_Img5": "ngtvH, ngtv, ngtvB",
+    "POSITIVE_Img6": "Plus loin, un rocher gardien les interrogea sur leur courage. Kiki osa dire qu’il voulait aider un ami, même s'il avait peur. Le rocher hocha la tête et leur ouvrit le passage vers un magnifique jardin doré, où Zéphyr retrouva son royaume., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
+    "NEGATIVE_Img6": "ngtvH, ngtv, ngtvB"
+  }
+]

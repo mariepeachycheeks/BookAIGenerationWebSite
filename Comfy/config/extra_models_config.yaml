@@ -1,0 +1,16 @@
+base_path:
+  - "./models"
+
+checkpoints:
+  - "./models/checkpoints"
+
+loras:
+  - "./models/lora"
+
+upscale_models:
+  - "./models/upscale_models"
+
+vae:
+  - "./models/vae"
+clip:
+  - "./models/clip"

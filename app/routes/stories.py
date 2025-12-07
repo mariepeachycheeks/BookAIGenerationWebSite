@@ -1,8 +1,12 @@
-from flask import Blueprint, render_template, url_for
+from flask import Blueprint, render_template, url_for, redirect, flash, abort
+from flask_login import login_required, current_user
 from app.models import Story
 from app import db
 from app.services.lm_studio_client import lm_client
 import os
+import subprocess
+import json
+import shutil
 from app.services.changeJson import changeJson
 #from app.services.tts_service import generate_story_audio
 from TTS.api import TTS as TTSModel
@@ -99,10 +103,88 @@ def view_story(story_id):
             else:
                 page['audio_url'] = None
 
+        # Chercher les images générées par ComfyUI
+        comfy_output_dir = os.path.expanduser("~/Documents/ComfyUI/output")
+        story_prefix = f"Story_{story_id}_"
+
+        for i, page in enumerate(pages_list, start=1):
+            page['image_url'] = None
+
+            # Chercher l'image correspondant à cette page
+            if os.path.exists(comfy_output_dir):
+                for filename in os.listdir(comfy_output_dir):
+                    # Chercher les fichiers qui correspondent à Story_{id}_*_Img{i}_*
+                    if filename.startswith(story_prefix) and f"Img{i}_" in filename and filename.lower().endswith(('.png', '.jpg', '.jpeg')):
+                        # Copier l'image dans le dossier static pour la servir
+                        static_images_dir = os.path.join('app', 'static', 'images', 'generated', f'story_{story_id}')
+                        os.makedirs(static_images_dir, exist_ok=True)
+
+                        source_path = os.path.join(comfy_output_dir, filename)
+                        dest_filename = f"page_{i}.png"
+                        dest_path = os.path.join(static_images_dir, dest_filename)
+
+                        # Copier uniquement si le fichier n'existe pas ou est plus récent
+                        if not os.path.exists(dest_path) or os.path.getmtime(source_path) > os.path.getmtime(dest_path):
+                            shutil.copy2(source_path, dest_path)
+
+                        page['image_url'] = url_for('static', filename=f'images/generated/story_{story_id}/page_{i}.png')
+                        break
+
     return render_template('stories/story.html', stories=pages_list)
 
+@bp.route('/story/<int:story_id>/generate-images')
+@login_required
+def generate_images(story_id):
+    """Génère les images pour une histoire via ComfyUI"""
+    story = Story.query.get_or_404(story_id)
 
-   
+    # Vérifier que l'utilisateur est le propriétaire
+    if story.user_id != current_user.id:
+        abort(403)
+
+    if not story.ai_response:
+        flash('L\'histoire doit être générée avant de créer les images', 'error')
+        return redirect(url_for('stories.list_stories'))
+
+    # Créer le fichier de prompts pour ComfyUI
+    pages_list = changeJson(story.ai_response)
+
+    # Construire les prompts pour chaque page
+    prompts_data = {
+        "Personnage": f"Story_{story_id}",
+        "POSITIVE": "children's storybook illustration, colorful, friendly, magical",
+        "NEGATIVE": "scary, dark, violent, inappropriate"
+    }
+
+    # Ajouter les prompts pour chaque page (jusqu'à 6 pages max)
+    for i, page in enumerate(pages_list[:6], start=1):
+        page_text = page.get('text', '')
+        prompts_data[f"POSITIVE_Img{i}"] = f"{page_text}, children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1"
+        prompts_data[f"NEGATIVE_Img{i}"] = "ngtvH, ngtv, ngtvB"
+
+    # Sauvegarder le fichier de prompts
+    prompts_path = os.path.join(os.path.dirname(__file__), '..', '..', 'Comfy', 'prompts', 'prompts.json')
+    with open(prompts_path, 'w', encoding='utf-8') as f:
+        json.dump([prompts_data], f, indent=2, ensure_ascii=False)
+
+    # Lancer le script ComfyUI
+    script_path = os.path.join(os.path.dirname(__file__), '..', '..', 'Comfy', 'run-mac.command')
+
+    try:
+        # Lancer en arrière-plan
+        subprocess.Popen(['bash', script_path],
+                        stdout=subprocess.PIPE,
+                        stderr=subprocess.PIPE,
+                        start_new_session=True)
+
+        flash('Génération des images lancée ! Cela peut prendre plusieurs minutes.', 'success')
+    except Exception as e:
+        flash(f'Erreur lors du lancement de ComfyUI : {str(e)}', 'error')
+
+    return redirect(url_for('stories.view_story', story_id=story_id))
+
+
+
 """    # Division simple : environ 500 caractères par page
         chars_per_page = 500
         pages_list = []
