@@ -76,6 +76,12 @@ def view_story(story_id):
 
     # Diviser le texte de l'histoire en pages
     if story.ai_response:
+        # Vérifier si l'histoire contient un message d'erreur
+        if story.ai_response.startswith("Erreur"):
+            # Si c'est une erreur, afficher un message clair
+            flash('Une erreur s\'est produite lors de la génération de l\'histoire. Veuillez réessayer.', 'error')
+            return redirect(url_for('stories.list_stories'))
+
         # Supposons qu'on divise par paragraphes ou par nombre de caractères
         text = story.ai_response
         print(text)
@@ -89,10 +95,17 @@ def view_story(story_id):
         if not(os.path.exists(directory_path)):
             os.makedirs(directory_path, exist_ok=True)
             #speaker = tts_service.change_format_to_wav("app/static/input_audio/audio_test_fr.m4a")
-        tts_service.generate_story_audio(story_id, pages_list, language ="fr-fr", speaker_wav="app/static/voices_input/voice_fr.wav")
-        #message pour yassine - il faut sauvegarder cette nouvelle version de storydans la base de donnée sinon il faut recreer audio a chaque fois
-        print("❤️‍🔥i print story with an audio")
-        print(pages_list)
+
+        try:
+            tts_service.generate_story_audio(story_id, pages_list, language ="fr-fr", speaker_wav="app/static/voices_input/voice_fr.wav")
+            #message pour yassine - il faut sauvegarder cette nouvelle version de storydans la base de donnée sinon il faut recreer audio a chaque fois
+            print("❤️‍🔥i print story with an audio")
+            print(pages_list)
+        except Exception as e:
+            print(f"⚠️ Erreur lors de la génération audio: {e}")
+            # Continuer sans audio en cas d'erreur
+            for page in pages_list:
+                page['audio_url'] = None
 
         # Ajouter les URLs audio aux pages
         for page in pages_list:
@@ -156,7 +169,7 @@ def generate_images(story_id):
     prompts_data = {
         "Personnage": f"Story_{story_id}",
         "POSITIVE": "children's storybook illustration, colorful, friendly, magical",
-        "NEGATIVE": "scary, dark, violent, inappropriate"
+        "NEGATIVE": "ngtvH, ngtv, ngtvB, nudity, scary, dark, violent, inappropriate"
     }
 
     # Ajouter les prompts pour chaque page (jusqu'à 6 pages max)
@@ -245,6 +258,35 @@ def check_images(story_id):
         'images_found': images_found,
         'total_pages': total_pages
     })
+
+@bp.route('/story/<int:story_id>/check-status')
+@login_required
+def check_story_status(story_id):
+    """Vérifie le statut de génération de l'histoire"""
+    from flask import jsonify
+
+    story = Story.query.get_or_404(story_id)
+
+    # Vérifier que l'utilisateur est le propriétaire
+    if story.user_id != current_user.id:
+        abort(403)
+
+    # Vérifier si l'histoire est générée
+    if story.ai_response:
+        # Vérifier si c'est une erreur
+        if story.ai_response.startswith("Erreur"):
+            return jsonify({
+                'status': 'error',
+                'message': story.ai_response
+            })
+        else:
+            return jsonify({
+                'status': 'complete'
+            })
+    else:
+        return jsonify({
+            'status': 'generating'
+        })
 
 
 

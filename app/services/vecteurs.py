@@ -39,19 +39,31 @@ class StyleVec:
             self.style_vec[style_id] = vecteurs[i]
 
     def chercher_style(self, user_prompt, top_k=2):
-        model = self._load_model()
-        if not self.style_vec:
-            self.initial_style_vec()
-    
-        prompt_vec = model.encode([user_prompt])
-        styles_proches = {}
-        for style_id, style_vec in self.style_vec.items():
-            proche = cosine_similarity(prompt_vec, [ style_vec])[0][0]
-            styles_proches[style_id] = proche
+        try:
+            model = self._load_model()
+            if not self.style_vec:
+                self.initial_style_vec()
 
-        
-        styles_proches_tries = sorted(styles_proches.items(), 
-                        key=lambda x: x[1], 
-                        reverse=True)[:top_k]
-        
-        return [style_id for style_id, score in styles_proches_tries]
+            prompt_vec = model.encode([user_prompt])
+            print(f"DEBUG: prompt_vec shape = {prompt_vec.shape}")
+
+            styles_proches = {}
+            for style_id, style_vec in self.style_vec.items():
+                print(f"DEBUG: style_vec shape = {style_vec.shape}")
+                reshaped_vec = style_vec.reshape(1, -1)
+                print(f"DEBUG: reshaped_vec shape = {reshaped_vec.shape}")
+                proche = cosine_similarity(prompt_vec, reshaped_vec)[0][0]
+                styles_proches[style_id] = proche
+
+
+            styles_proches_tries = sorted(styles_proches.items(),
+                            key=lambda x: x[1],
+                            reverse=True)[:top_k]
+
+            return [style_id for style_id, score in styles_proches_tries]
+        except Exception as e:
+            print(f"ERREUR dans chercher_style: {type(e).__name__}: {str(e)}")
+            import traceback
+            traceback.print_exc()
+            # Retourner des styles par défaut en cas d'erreur
+            return [1, 2]  # fairy tale et adventure par défaut
