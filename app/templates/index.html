@@ -168,6 +168,40 @@
         this.value = 1;
       }
     });
+
+    // Empêcher la saisie de lettres dans le champ âge
+    document.getElementById('age').addEventListener('keypress', function(e) {
+      // Autoriser seulement les chiffres (0-9) et les touches de contrôle
+      if (!/^\d$/.test(e.key) && e.key !== 'Backspace' && e.key !== 'Delete' && e.key !== 'Tab' && e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') {
+        e.preventDefault();
+      }
+    });
+
+    // Valider et limiter l'âge lors de la saisie
+    document.getElementById('age').addEventListener('input', function() {
+      // Supprimer tout caractère non-numérique
+      this.value = this.value.replace(/[^\d]/g, '');
+
+      const age = parseInt(this.value);
+      if (age > 18) {
+        this.value = 18;
+      }
+      if (age < 3 && this.value.length > 0) {
+        this.value = 3;
+      }
+    });
+
+    // Empêcher le copier-coller de texte non numérique dans le champ âge
+    document.getElementById('age').addEventListener('paste', function(e) {
+      e.preventDefault();
+      const pastedText = (e.clipboardData || window.clipboardData).getData('text');
+      const numericOnly = pastedText.replace(/[^\d]/g, '');
+      if (numericOnly) {
+        this.value = numericOnly;
+        // Déclencher l'événement input pour appliquer les limites
+        this.dispatchEvent(new Event('input'));
+      }
+    });
   </script>
 </body>
 

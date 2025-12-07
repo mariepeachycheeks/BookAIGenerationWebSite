@@ -53,14 +53,36 @@ def home():
         pages = request.form.get('pages', '10').strip()
 
         if prompt:
+            # Valider et nettoyer l'âge
+            validated_age = None
+            if age:
+                try:
+                    age_int = int(age)
+                    # Limiter l'âge entre 3 et 18
+                    if 3 <= age_int <= 18:
+                        validated_age = age_int
+                    else:
+                        validated_age = max(3, min(18, age_int))  # Forcer dans la plage
+                except (ValueError, TypeError):
+                    validated_age = None
+
+            # Valider et nettoyer le nombre de pages
+            validated_pages = 10
+            if pages:
+                try:
+                    pages_int = int(pages)
+                    validated_pages = max(1, min(6, pages_int))  # Entre 1 et 6
+                except (ValueError, TypeError):
+                    validated_pages = 10
+
             # Créer une nouvelle story SANS ai_response (sera généré en arrière-plan)
             new_story = Story(
                 text=prompt,
                 ai_response=None,  # Sera rempli par le thread
                 user_id=current_user.id,
-                age=age if age else None,
+                age=validated_age,
                 language=language,
-                nb_pages=int(pages) if pages else 10,
+                nb_pages=validated_pages,
                 detected_styles=None  # Sera rempli par le thread
             )
 
@@ -71,7 +93,7 @@ def home():
             from flask import current_app
             thread = threading.Thread(
                 target=generate_story_async,
-                args=(current_app._get_current_object(), new_story.id, prompt, age, language, pages)
+                args=(current_app._get_current_object(), new_story.id, prompt, validated_age, language, validated_pages)
             )
             thread.daemon = True
             thread.start()

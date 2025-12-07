@@ -11,12 +11,12 @@
   </head>
   <body>
     <div class="top-controls">
-      <a href="{{ url_for('main.home') }}" class="btn btn-secondary">✨ New Story</a>
-      <a href="{{ url_for('stories.list_stories') }}" class="btn btn-secondary">📚 Story History</a>
+      <a href="{{ url_for('main.home') }}" class="btn btn-new-story">New Story</a>
+      <a href="{{ url_for('stories.list_stories') }}" class="btn btn-history">Story History</a>
     </div>
 
     <div class="controls">
-      <button id="audioBookBtn" class="btn">🎧 Play Audiobook</button>
+      <button id="audioBookBtn" class="btn btn-audiobook">Play Audiobook</button>
     </div>
 
     <div class="book">
@@ -24,7 +24,7 @@
         <div class="book-container">
           {% for item in stories %}
 
-          <div class="page" id="page-{{ item.page }}">
+          <div class="page" id="page-{{ item.page }}" data-page-type="{{ 'title' if item.page == 1 else ('moral' if 'moral' in item.text.lower() or 'morale' in item.text.lower() else 'normal') }}">
             {% if item.image_url %}
             <img
               src="{{ item.image_url }}"
@@ -32,15 +32,19 @@
               class="page-image"
               onerror="this.style.display='none'"
             />
-            {% else %}
-            <img
-              src="{{ url_for('static', filename='images/cute_image.jpg') }}"
-              alt="Image page {{ item.page }}"
-              class="page-image"
-              onerror="this.style.display='none'"
-            />
             {% endif %}
-            <div class="page-text">{{ item.text }}</div>
+
+            {% if item.page == 1 %}
+              {# Page titre #}
+              <div class="page-title">{{ item.text }}</div>
+            {% elif 'moral' in item.text.lower() or 'morale' in item.text.lower() %}
+              {# Page morale #}
+              <div class="page-moral">{{ item.text }}</div>
+            {% else %}
+              {# Page normale #}
+              <div class="page-text">{{ item.text }}</div>
+            {% endif %}
+
             <div class="audio_page">{{ item.audio_url }}</div>
           </div>
           {% endfor %} {% if stories|length is odd %}

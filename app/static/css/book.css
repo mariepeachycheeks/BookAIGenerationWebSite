@@ -152,8 +152,59 @@ body {
   
   .page-text {
     margin-top: 1rem;
-    font-size: 1.1rem;
-    line-height: 1.6;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #2c3e50;
+    font-family: "Georgia", "Times New Roman", serif;
+    text-align: justify;
+    text-indent: 2rem;
+    letter-spacing: 0.3px;
+    word-spacing: 0.1rem;
+  }
+
+  /* Première ligne sans indentation */
+  .page-text::first-line {
+    text-indent: 0;
+    font-weight: 500;
+  }
+
+  /* Style pour le titre (page 1) */
+  .page-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 900;
+    line-height: 1.3;
+    margin-top: 5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    font-family: "Georgia", "Times New Roman", serif;
+    letter-spacing: 1px;
+  }
+
+  /* Style pour la morale (dernière page) */
+  .page-moral {
+    margin-top: 3rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, rgba(255, 105, 180, 0.1), rgba(102, 126, 234, 0.1));
+    border-left: 5px solid #667eea;
+    border-radius: 12px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.8;
+    color: #333;
+    text-align: center;
+    font-style: italic;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+
+  .page-moral::before {
+    content: "✨";
+    display: block;
+    font-size: 2rem;
+    margin-bottom: 1rem;
   }
   
   .page-image {
@@ -223,11 +274,6 @@ body {
     transform: none;
   }
   
-  .btn.playing {
-    background: linear-gradient(135deg, #ff8a80, #ff5252); 
-    box-shadow: 0 0 25px rgba(255, 82, 82, 0.6);
-  }
-  
   .page-indicator {
     font-weight: 700;
     color: #fff8e1;
@@ -240,18 +286,76 @@ body {
     transition: all 0.3s ease;
   }
 
-  /* Secondary button style for navigation */
-  .btn-secondary {
-    background: linear-gradient(135deg, #4caf50, #66bb6a);
-    box-shadow: 0 6px 15px rgba(76, 175, 80, 0.4);
+  /* New Story button - Purple gradient */
+  .btn-new-story {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    box-shadow: 0 6px 15px rgba(102, 126, 234, 0.4);
     font-size: 1rem;
-    padding: 0.8rem 1.8rem;
+    padding: 0.9rem 2rem;
     animation: none;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-size: 0.95rem;
   }
 
-  .btn-secondary:hover {
-    background: linear-gradient(135deg, #388e3c, #4caf50);
-    box-shadow: 0 8px 20px rgba(76, 175, 80, 0.5);
+  .btn-new-story:hover {
+    background: linear-gradient(135deg, #5568d3, #6a3f8f);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.5);
+    transform: translateY(-3px);
+  }
+
+  /* Story History button - Pink gradient */
+  .btn-history {
+    background: linear-gradient(135deg, #ff69b4, #ff1493);
+    box-shadow: 0 6px 15px rgba(255, 105, 180, 0.4);
+    font-size: 1rem;
+    padding: 0.9rem 2rem;
+    animation: none;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+  }
+
+  .btn-history:hover {
+    background: linear-gradient(135deg, #e85aa0, #e01280);
+    box-shadow: 0 8px 20px rgba(255, 105, 180, 0.5);
+    transform: translateY(-3px);
+  }
+
+  /* Audiobook button - Green/Teal gradient */
+  .btn-audiobook {
+    background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+    box-shadow: 0 8px 20px rgba(58, 123, 213, 0.4);
+    font-size: 1rem;
+    padding: 1rem 2.5rem;
+    animation: none;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-size: 1rem;
+  }
+
+  .btn-audiobook:hover {
+    background: linear-gradient(135deg, #00b8e6, #2d5fb3);
+    box-shadow: 0 10px 25px rgba(58, 123, 213, 0.5);
+    transform: translateY(-3px);
+  }
+
+  .btn-audiobook.playing {
+    background: linear-gradient(135deg, #ff8a80, #ff5252);
+    box-shadow: 0 0 25px rgba(255, 82, 82, 0.6);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      box-shadow: 0 0 25px rgba(255, 82, 82, 0.6);
+    }
+    50% {
+      box-shadow: 0 0 35px rgba(255, 82, 82, 0.8);
+    }
   }
 
   .audio_page {
@@ -265,9 +369,10 @@ body {
       gap: 0.8rem;
     }
 
-    .btn-secondary {
+    .btn-new-story,
+    .btn-history {
       width: 100%;
-      max-width: 250px;
+      max-width: 280px;
     }
   }
 

@@ -1,19 +1,19 @@
 [
   {
-    "Personnage": "Story_57",
+    "Personnage": "Story_64",
     "POSITIVE": "children's storybook illustration, colorful, friendly, magical",
-    "NEGATIVE": "scary, dark, violent, inappropriate",
-    "POSITIVE_Img1": "Title: L'Étoile Magique de Lila, children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
+    "NEGATIVE": "ngtvH, ngtv, ngtvB, nudity, scary, dark, violent, inappropriate",
+    "POSITIVE_Img1": "Title: La Bonne Étoile du Désert, children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
     "NEGATIVE_Img1": "ngtvH, ngtv, ngtvB",
-    "POSITIVE_Img2": "Lila était une petite fille courageuse qui aimait les histoires. Un jour, elle trouva un petit livre bleu dans la forêt. Le livre disait : « Seuls les courageux peuvent trouver l’étoile magique ». Lila sourit et décida de partir à la recherche de cette étoile. Elle emporta son sac, sa couverture et une bouteille d’eau., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
+    "POSITIVE_Img2": "Un jour, un petit commercant nommé Sami décida de partir en voyage au désert. Il voulait trouver des trésors pour son village. Ses parents lui dirent de bien se tenir, mais Sami était très courageux., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
     "NEGATIVE_Img2": "ngtvH, ngtv, ngtvB",
-    "POSITIVE_Img3": "Dans la forêt, Lila rencontra un loup blanc qui semblait triste. Il lui raconta qu’il avait été transformé en loup par une sorcière méchante. Lila ne peur pas et lui demanda de l’aider à trouver l’étoile. Le loup blanc, touché, lui offrit un cadeau magique : une pierre qui brille dans le noir. « Avec cette pierre, tu trouveras l’étoile », dit-il., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
+    "POSITIVE_Img3": "Dans le désert, Sami marcha et marcha. Il vit une étoile brillante qui le guidait. L’étoile semblait sourire, comme si elle voulait l’aider à trouver quelque chose de spécial., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
     "NEGATIVE_Img3": "ngtvH, ngtv, ngtvB",
-    "POSITIVE_Img4": "Lila continua son chemin et trouva une grotte cachée. À l’intérieur, elle vit des étoiles qui dansaient sur les murs. Mais une voix méchante apparut : « Pourquoi es-tu ici, petite fille ? » Lila s’agenouilla et dit : « Je cherche l’étoile magique pour aider mon royaume. » La voix s’arrêta et disparaît, laissant place à un rayon d’étoile brillante., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
+    "POSITIVE_Img4": "Sami suivit l’étoile et trouva une grotte cachée. À l’intérieur, il y avait un coffre rempli de fruits et de beaux tissus. Il pensait que c’était un trésor, mais en fait, c’était une surprise de la nature., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
     "NEGATIVE_Img4": "ngtvH, ngtv, ngtvB",
-    "POSITIVE_Img5": "Lila ramena l’étoile magique à son village. Les gens étaient émerveillés et la reçurent comme une héroïne. La sorcière, en voyant l’étoile, admit sa faute et demanda pardon. Lila partagea son pouvoir avec tous les enfants, et la forêt devint un lieu de bonheur., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
+    "POSITIVE_Img5": "Sami ramena les fruits et les tissus à son village. Les enfants et les adultes se réjouirent, car ils avaient faim et avaient besoin de nouvelles couleurs. Sami apprit que le plus précieux n’était pas le trésor, mais la bienveillance., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
     "NEGATIVE_Img5": "ngtvH, ngtv, ngtvB",
-    "POSITIVE_Img6": "Moral: La gentillesse et le courage peuvent changer un monde, même pour les plus petits., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
+    "POSITIVE_Img6": "Moral: Partagez toujours ce que vous trouvez. La gentillesse et la générosité apportent plus de bonheur que les trésors., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
     "NEGATIVE_Img6": "ngtvH, ngtv, ngtvB"
   }
 ]
