@@ -9,8 +9,19 @@ import json
 import shutil
 from app.services.changeJson import changeJson
 #from app.services.tts_service import generate_story_audio
-from TTS.api import TTS as TTSModel
-from app.services.tts_service import TTSService
+try:
+    from TTS.api import TTS as TTSModel
+    TTS_AVAILABLE = True
+except ImportError:
+    TTSModel = None
+    TTS_AVAILABLE = False
+    print("⚠️ TTS module not available. Audio generation will be limited.")
+
+try:
+    from app.services.tts_service import TTSService
+except ImportError:
+    TTSService = None
+
 from app.services.voice import generate_audio
 from datetime import datetime
 import uuid

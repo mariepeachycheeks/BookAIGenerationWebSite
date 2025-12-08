@@ -1,17 +1,35 @@
-import torch
-from TTS.api import TTS as TTSModel
+try:
+    import torch
+    from TTS.api import TTS as TTSModel
+    TTS_AVAILABLE = True
+
+    original_load = torch.load
+    def patched_load(*args, **kwargs):
+        kwargs['weights_only'] = False
+        return original_load(*args, **kwargs)
+
+    torch.load = patched_load
+except ImportError:
+    TTS_AVAILABLE = False
+    TTSModel = None
+    print("⚠️ TTS module not available in voice.py")
+
 from datetime import datetime
-from pydub import AudioSegment
 
-original_load = torch.load
-def patched_load(*args, **kwargs):
-    kwargs['weights_only'] = False 
-    return original_load(*args, **kwargs)
-
-torch.load = patched_load
+try:
+    from pydub import AudioSegment
+    PYDUB_AVAILABLE = True
+except ImportError:
+    PYDUB_AVAILABLE = False
+    AudioSegment = None
+    print("⚠️ pydub not available")
 
 def change_format_to_wav (audioname):
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")    
+    if not PYDUB_AVAILABLE:
+        print("⚠️ pydub not available, cannot convert audio format")
+        return None
+
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
 
     sound = AudioSegment.from_file(audioname, format="m4a")
     output_file = f"voices_input/voices_input{timestamp}.wav"
@@ -22,9 +40,13 @@ def change_format_to_wav (audioname):
 
 
 def generate_audio (text="test text to be transitioned to audio", output_file = "static/output_audio",tts=None, voice = 'voices_input/voices_input20251002_122401.wav' ):
+    if not TTS_AVAILABLE:
+        print("⚠️ TTS not available, skipping audio generation")
+        return None
+
     if tts is None:
         tts = TTSModel("tts_models/multilingual/multi-dataset/your_tts")
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")   
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     if output_file == "static/output_audio":
         output_file = f"static/output_audio/output_{timestamp}.wav"
     tts.tts_to_file(

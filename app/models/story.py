@@ -20,7 +20,7 @@ class Story(db.Model):
     language = db.Column(db.String(10), nullable=True, default='fr')  # Langue (fr, en, es)
     nb_pages = db.Column(db.Integer, nullable=True)  # Nombre de pages
     detected_styles = db.Column(db.String(200), nullable=True)  # Styles détectés (CSV)
-    chosen_voice_id = db.Column(db.Integer, db.ForeignKey('voice_recording.id'), nullable=True)
+    chosen_voice_id = db.Column(db.Integer, db.ForeignKey('voice_recordings.id'), nullable=True)
     # Relation inverse : story.user donne l'utilisateur qui a créé cette story
     # Défini dans User avec backref='stories'
 
