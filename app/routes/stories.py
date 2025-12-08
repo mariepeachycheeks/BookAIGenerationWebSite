@@ -156,9 +156,10 @@ def view_story(story_id):
 @bp.route('/story/<int:story_id>/generate-images')
 @login_required
 def generate_images(story_id):
-    """Génère les images pour une histoire via ComfyUI"""
+    """Génère les images pour une histoire via ComfyUI en utilisant LM Studio pour les prompts"""
     import requests
     import time
+    import sys
 
     story = Story.query.get_or_404(story_id)
 
@@ -173,23 +174,55 @@ def generate_images(story_id):
     # Créer le fichier de prompts pour ComfyUI
     pages_list = changeJson(story.ai_response)
 
-    # Construire les prompts pour chaque page
-    prompts_data = {
-        "Personnage": f"Story_{story_id}",
-        "POSITIVE": "children's storybook illustration, colorful, friendly, magical",
-        "NEGATIVE": "ngtvH, ngtv, ngtvB, nudity, scary, dark, violent, inappropriate"
-    }
+    # Chemin du script de génération de prompts
+    prompts_generator_path = os.path.join(os.path.dirname(__file__), '..', '..', 'PromptsImages', 'generate_for_story.py')
+    prompts_output_path = os.path.join(os.path.dirname(__file__), '..', '..', 'Comfy', 'prompts', 'prompts.json')
 
-    # Ajouter les prompts pour chaque page (jusqu'à 6 pages max)
-    for i, page in enumerate(pages_list[:6], start=1):
-        page_text = page.get('text', '')
-        prompts_data[f"POSITIVE_Img{i}"] = f"{page_text}, children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1"
-        prompts_data[f"NEGATIVE_Img{i}"] = "ngtvH, ngtv, ngtvB"
+    # Vérifier si le script existe
+    if not os.path.exists(prompts_generator_path):
+        flash('Erreur: Script de génération de prompts introuvable', 'error')
+        return redirect(url_for('stories.list_stories'))
 
-    # Sauvegarder le fichier de prompts
-    prompts_path = os.path.join(os.path.dirname(__file__), '..', '..', 'Comfy', 'prompts', 'prompts.json')
-    with open(prompts_path, 'w', encoding='utf-8') as f:
-        json.dump([prompts_data], f, indent=2, ensure_ascii=False)
+    try:
+        # Ajouter le chemin PromptsImages au PYTHONPATH pour l'import de LMStudioClient
+        prompts_images_dir = os.path.join(os.path.dirname(__file__), '..', '..', 'PromptsImages')
+
+        # Importer le module de génération
+        sys.path.insert(0, prompts_images_dir)
+        from generate_for_story import generate_prompts_json
+
+        # Générer les prompts avec LM Studio
+        print(f"🎨 Generating AI-powered prompts for Story #{story_id}...")
+        success = generate_prompts_json(story.ai_response, story_id, prompts_output_path)
+
+        if not success:
+            # Fallback: créer les prompts manuellement si LM Studio échoue
+            print("⚠️ LM Studio generation failed, using fallback method...")
+            prompts_data = {
+                "Personnage": f"Story_{story_id}",
+                "POSITIVE": "children's storybook illustration, colorful, friendly, magical",
+                "NEGATIVE": "ngtvH, ngtv, ngtvB, nudity, scary, dark, violent, inappropriate"
+            }
+
+            # Ajouter les prompts pour chaque page (jusqu'à 6 pages max)
+            for i, page in enumerate(pages_list[:6], start=1):
+                page_text = page.get('text', '')
+                prompts_data[f"POSITIVE_Img{i}"] = f"{page_text}, children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1"
+                prompts_data[f"NEGATIVE_Img{i}"] = "ngtvH, ngtv, ngtvB"
+
+            # Sauvegarder le fichier de prompts
+            with open(prompts_output_path, 'w', encoding='utf-8') as f:
+                json.dump([prompts_data], f, indent=2, ensure_ascii=False)
+
+            flash('Prompts générés avec la méthode de secours (LM Studio non disponible)', 'warning')
+        else:
+            print(f"✅ AI-powered prompts generated successfully!")
+            flash('Prompts AI générés avec succès! Génération des images en cours...', 'success')
+
+    except Exception as e:
+        print(f"❌ Error generating prompts: {e}")
+        flash(f'Erreur lors de la génération des prompts: {str(e)}', 'error')
+        return redirect(url_for('stories.list_stories'))
 
     # Lancer le script run-mac.command qui gère tout
     script_path = os.path.join(os.path.dirname(__file__), '..', '..', 'Comfy', 'run-mac.command')
@@ -204,7 +237,7 @@ def generate_images(story_id):
             cwd=os.path.join(os.path.dirname(__file__), '..', '..', 'Comfy')
         )
     except Exception as e:
-        flash(f'Erreur lors du lancement : {str(e)}', 'error')
+        flash(f'Erreur lors du lancement de ComfyUI: {str(e)}', 'error')
         return redirect(url_for('stories.view_story', story_id=story_id))
 
     # Rediriger vers la page de progression

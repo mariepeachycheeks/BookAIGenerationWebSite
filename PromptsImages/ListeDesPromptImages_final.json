@@ -1,0 +1,21 @@
+[
+  {
+    "Personnage": "Dragon witch girl",
+    "POSITIVE": "little dragon witch, with violet hair, witch cap",
+    "NEGATIVE": "bngtvH, ngtv, ngtvB",
+
+    "POSITIVE_Img1": "a young witch with small dragon wings, wearing a purple robe and pointed hat, leaving a colorful magical village at sunrise, carrying a brown leather bag filled with scrolls and herbs, holding a small shiny mirror in her hand, surrounded by floating sparkles and soft morning light, fantasy children illustration, warm colors, detailed background lora:COOLKIDS_MERGE_V2.5:1",
+    "POSITIVE_Img2": "a little witch with dragon wings walking carefully through a mysterious enchanted forest full of tall glowing trees and fog, strange white footprints on the ground, a big white wolf hiding behind a tree, and a giant orange firebird flying above her with open wings, the atmosphere is magical and mysterious but friendly, children storybook art, soft light lora:COOLKIDS_MERGE_V2.5:1",
+    "POSITIVE_Img3": "the little witch, the white wolf, and the orange firebird walking together through an ancient forest with mossy stones and broken statues, floating skulls glowing with blue light, and big golden doors covered with runes that open by themselves, the witch looks amazed, bright fantasy colors, kids illustration style lora:COOLKIDS_MERGE_V2.5:1",
+    "POSITIVE_Img4": "nside an ancient temple filled with floating candles and glowing symbols on the walls, the little witch stands in front of a round stone table where a bright golden star floats in the air, the firebird and wolf watch beside her, warm yellow and purple light fills the scene, magical children fantasy illustration lora:COOLKIDS_MERGE_V2.5:1",
+    "POSITIVE_Img5": "the young witch with dragon wings standing in the middle of a glowing temple, holding her hand toward the floating golden star, magic light flows from her hand, the star shines and sings, the firebird and wolf look proud and peaceful, bright golden and pink colors, emotional and gentle children’s story art lora:COOLKIDS_MERGE_V2.5:1",
+    "POSITIVE_Img6": "the little witch with dragon wings flying happily in the night sky above her village, holding a glowing golden star in her hand, smiling with joy, cozy houses below with lights in the windows, many stars and a big moon in the background, peaceful and warm ending scene, fantasy children illustration lora:COOLKIDS_MERGE_V2.5:1",
+
+    "NEGATIVE_Img1": "ngtvH, ngtv, ngtvB",
+    "NEGATIVE_Img2": "ngtvH, ngtv, ngtvB",
+    "NEGATIVE_Img3": "ngtvH, ngtv, ngtvB",
+    "NEGATIVE_Img4": "ngtvH, ngtv, ngtvB",
+    "NEGATIVE_Img5": "ngtvH, ngtv, ngtvB",
+    "NEGATIVE_Img6": "ngtvH, ngtv, ngtvB"
+  }
+]

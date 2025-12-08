@@ -1,93 +1,299 @@
-# Fairytailes
+# 📚 Fairytailes - Générateur d'Histoires Illustrées pour Enfants
 
+Application web Flask qui génère automatiquement des histoires personnalisées pour enfants avec illustrations et narration audio, en utilisant l'IA.
 
+## ✨ Fonctionnalités
 
-## Getting started
+- 🎨 **Génération d'histoires** personnalisées avec IA
+- 🖼️ **Génération d'images** via ComfyUI + Stable Diffusion
+- 🎙️ **Narration audio** avec voix personnalisée (enregistrement et clonage)
+- 📖 **Interface livre interactif** avec effet de page tournée
+- 👤 **Gestion utilisateurs** (authentification, profils)
+- 💾 **Sauvegarde** et historique des histoires
+- 🌍 **Multilingue** (Français, Anglais, Espagnol)
+- 🎯 **Paramètres personnalisables** (âge, nombre de pages, style)
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## 🏗️ Architecture du Projet
 
 ```
-cd existing_repo
-git remote add origin https://forge.univ-lyon1.fr/p2309390/fairytailes.git
-git branch -M main
-git push -uf origin main
+fairytailes/
+├── app/                          # Application Flask
+│   ├── models/                   # Modèles de base de données
+│   │   ├── user.py              # Modèle utilisateur
+│   │   ├── story.py             # Modèle histoire
+│   │   └── voice_recording.py   # Modèle enregistrement vocal
+│   ├── routes/                   # Routes Flask
+│   │   ├── auth.py              # Authentification
+│   │   ├── main.py              # Page d'accueil
+│   │   └── stories.py           # Gestion des histoires
+│   ├── static/                   # Fichiers statiques
+│   │   ├── css/                 # Styles
+│   │   ├── js/                  # Scripts JavaScript
+│   │   ├── voice_input/         # Enregistrements vocaux
+│   │   └── output_audio/        # Audio générés
+│   └── templates/                # Templates Jinja2
+│       ├── auth/                # Templates auth
+│       └── stories/             # Templates histoires
+├── PromptsImages/                # Génération de prompts IA
+│   ├── LMStudioClient.py        # Client LM Studio
+│   ├── generate.py              # Script standalone
+│   └── generate_for_story.py    # Intégration Flask
+├── Comfy/                        # ComfyUI pour images
+│   ├── prompts/                 # Prompts générés
+│   │   └── prompts.json         # Fichier de prompts actif
+│   └── run-mac.command          # Script de lancement
+└── instance/                     # Base de données
+    └── fairytales.db            # SQLite database
 ```
 
-## Integrate with your tools
+## 🚀 Installation
 
-- [ ] [Set up project integrations](https://forge.univ-lyon1.fr/p2309390/fairytailes/-/settings/integrations)
+### Prérequis
 
-## Collaborate with your team
+- Python 3.8+
+- Node.js (pour certains outils)
+- [LM Studio](https://lmstudio.ai) (pour génération de prompts IA)
+- [ComfyUI](https://github.com/comfyanonymous/ComfyUI) (pour génération d'images)
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### Installation des dépendances
 
-## Test and Deploy
+```bash
+# Cloner le projet
+git clone https://forge.univ-lyon1.fr/p2309390/fairytailes.git
+cd fairytailes
 
-Use the built-in continuous integration in GitLab.
+# Créer un environnement virtuel
+python -m venv venv
+source venv/bin/activate  # Sur Windows: venv\Scripts\activate
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+# Installer les dépendances Python
+pip install -r requirements.txt
+```
 
-***
+### Configuration
 
-# Editing this README
+1. **Base de données**: Créée automatiquement au premier lancement
+2. **LM Studio**:
+   - Télécharger et installer LM Studio
+   - Charger le modèle `qwen2.5:latest`
+   - Démarrer le serveur local (port 1234)
+3. **ComfyUI**: Installer selon la documentation officielle
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+## 🎮 Utilisation
 
-## Suggestions for a good README
+### Lancer l'application
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+```bash
+# Activer l'environnement virtuel
+source venv/bin/activate
 
-## Name
-Choose a self-explaining name for your project.
+# Lancer l'application Flask
+python run.py
+```
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+L'application sera accessible sur `http://127.0.0.1:5000`
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+### Créer une histoire
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+1. **S'inscrire/Se connecter**
+2. **Configurer les paramètres**:
+   - Âge de l'enfant (3-18 ans)
+   - Langue (FR/EN/ES)
+   - Nombre de pages (1-6)
+   - Voix de narration
+3. **Écrire le prompt**: Description de l'histoire souhaitée
+4. **Générer**: L'IA crée l'histoire avec structure narrative
+5. **Générer les images**: ComfyUI + LM Studio créent les illustrations
+6. **Écouter**: Narration audio avec la voix choisie
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+## 🎨 Flux de Génération d'Images
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    Utilisateur                              │
+│              (Clique "Générer les images")                  │
+└─────────────────────┬───────────────────────────────────────┘
+                      │
+                      ▼
+┌─────────────────────────────────────────────────────────────┐
+│                Flask Route (stories.py)                     │
+│  • Récupère l'histoire depuis la base de données           │
+│  • Vérifie les permissions utilisateur                     │
+└─────────────────────┬───────────────────────────────────────┘
+                      │
+                      ▼
+┌─────────────────────────────────────────────────────────────┐
+│         PromptsImages/generate_for_story.py                 │
+│  ┌───────────────────────────────────────────────────────┐  │
+│  │ 1. Parse les pages JSON de l'histoire                │  │
+│  │ 2. Appelle LM Studio pour extraire les personnages   │  │
+│  │ 3. Génère metadata globale (style, personnage)       │  │
+│  │ 4. Pour chaque page:                                 │  │
+│  │    • Analyse le texte avec LM Studio                 │  │
+│  │    • Crée un prompt Stable Diffusion détaillé        │  │
+│  │    • Ajoute keywords artistiques                     │  │
+│  │ 5. Sauvegarde dans prompts.json                      │  │
+│  └───────────────────────────────────────────────────────┘  │
+└─────────────────────┬───────────────────────────────────────┘
+                      │
+                      ▼
+┌─────────────────────────────────────────────────────────────┐
+│              Comfy/prompts/prompts.json                     │
+│  {                                                          │
+│    "Personnage": "Story_42",                               │
+│    "POSITIVE": "children's storybook, colorful...",        │
+│    "POSITIVE_Img1": "A brave young knight...",             │
+│    "POSITIVE_Img2": "The magical forest...",               │
+│    ...                                                     │
+│  }                                                         │
+└─────────────────────┬───────────────────────────────────────┘
+                      │
+                      ▼
+┌─────────────────────────────────────────────────────────────┐
+│              Comfy/run-mac.command                          │
+│  • Lance ComfyUI                                           │
+│  • Charge le workflow de génération                        │
+│  • Lit prompts.json                                        │
+│  • Lance Stable Diffusion pour chaque page                │
+└─────────────────────┬───────────────────────────────────────┘
+                      │
+                      ▼
+┌─────────────────────────────────────────────────────────────┐
+│              Images Générées                                │
+│  • Sauvegardées dans app/static/generated_images/          │
+│  • Associées à l'histoire dans la base de données          │
+│  • Affichées dans l'interface livre                        │
+└─────────────────────────────────────────────────────────────┘
+```
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## 🔧 Composants Techniques
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### Backend (Flask)
+- **SQLAlchemy**: ORM pour la base de données
+- **Flask-Login**: Gestion des sessions utilisateur
+- **Werkzeug**: Hashage des mots de passe
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+### Frontend
+- **Vanilla JavaScript**: Interactions dynamiques
+- **CSS3**: Animations et effets (livre tournant)
+- **HTML5 Audio**: Lecture de la narration
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### IA et Génération
+- **LM Studio**: Génération de prompts descriptifs
+- **ComfyUI**: Pipeline de génération d'images
+- **Stable Diffusion**: Modèle de génération d'images
+- **Voice Cloning**: Narration personnalisée
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+### Base de Données
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+```sql
+Users
+├── id (PK)
+├── username
+├── email
+├── password_hash
+└── created_at
 
-## License
-For open source projects, say how it is licensed.
+Stories
+├── id (PK)
+├── user_id (FK → Users)
+├── text
+├── ai_response (JSON)
+├── age
+├── language
+├── nb_pages
+├── detected_styles
+└── created_at
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+VoiceRecordings
+├── id (PK)
+├── user_id (FK → Users)
+├── name
+├── filename
+├── file_path
+├── is_default
+└── created_at
+```
+
+## 📝 Configuration Avancée
+
+### Variables d'Environnement
+
+Créer un fichier `.env`:
+
+```env
+FLASK_APP=run.py
+FLASK_ENV=development
+SECRET_KEY=votre_clé_secrète
+DATABASE_URL=sqlite:///instance/fairytales.db
+LM_STUDIO_URL=http://127.0.0.1:1234/v1
+COMFYUI_PORT=8188
+```
+
+### Personnalisation des Prompts
+
+Modifier `PromptsImages/generate_for_story.py`:
+
+```python
+MODEL_NAME = "qwen2.5:latest"        # Modèle LM Studio
+DEFAULT_NEGATIVE = "ngtvH, ngtv, ngtvB"  # Prompts négatifs
+```
+
+### Styles de Génération
+
+Les styles artistiques sont définis dans:
+- `app/routes/stories.py`: Détection de styles
+- `PromptsImages/generate_for_story.py`: Application aux prompts
+
+## 🐛 Résolution de Problèmes
+
+### LM Studio ne répond pas
+```bash
+# Vérifier que l'API est accessible
+curl http://127.0.0.1:1234/v1/models
+```
+
+### Images non générées
+- Vérifier que ComfyUI est lancé
+- Vérifier les logs dans la console Flask
+- Vérifier le fichier `Comfy/prompts/prompts.json`
+
+### Audio ne fonctionne pas
+- Vérifier les permissions microphone
+- Vérifier les fichiers dans `app/static/voice_input/`
+- Vérifier les enregistrements dans la base de données
+
+## 📚 Documentation
+
+- [PromptsImages/README.md](PromptsImages/README.md) - Système de génération de prompts
+- [Comfy/README.md](Comfy/README.md) - Configuration ComfyUI (si existe)
+
+## 🤝 Contribution
+
+Pour contribuer au projet:
+
+1. Fork le projet
+2. Créer une branche (`git checkout -b feature/AmazingFeature`)
+3. Commit les changements (`git commit -m 'Add AmazingFeature'`)
+4. Push vers la branche (`git push origin feature/AmazingFeature`)
+5. Ouvrir une Pull Request
+
+## 📄 Licence
+
+Ce projet est sous licence [à définir].
+
+## 👥 Équipe
+
+Projet réalisé dans le cadre de L3 Informatique - Université Lyon 1
+
+## 🔗 Liens Utiles
+
+- [Flask Documentation](https://flask.palletsprojects.com/)
+- [SQLAlchemy Documentation](https://docs.sqlalchemy.org/)
+- [ComfyUI GitHub](https://github.com/comfyanonymous/ComfyUI)
+- [LM Studio](https://lmstudio.ai)
+- [Stable Diffusion](https://github.com/Stability-AI/stablediffusion)
+
+---
+
+**Note**: Pour toute question ou problème, créer une issue sur GitLab.
