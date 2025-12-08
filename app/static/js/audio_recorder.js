@@ -61,23 +61,39 @@ stopBtn.addEventListener("click", () => {
 
 confirmBtn.addEventListener("click", async () => {
     if (!audioBlob) return;
-  
+
+    // Récupérer le nom de la voix
+    const voiceNameInput = document.getElementById('voiceName');
+    const voiceName = voiceNameInput ? voiceNameInput.value.trim() : '';
+
     const formData = new FormData();
     formData.append("audio", audioBlob, `recording_${Date.now()}.wav`);
-  
- 
-    const response = await fetch("/upload_audio", {
-        method: "POST",
-        body: formData,
-      });
-    
-    confirmBtn.disabled = true;
-    successMessage.classList.add('show'); 
+    formData.append("voice_name", voiceName || 'Ma voix');
 
-    setTimeout(() => {
-        successMessage.classList.remove('show');
-    }, 3000);
+    try {
+        const response = await fetch("/upload_audio", {
+            method: "POST",
+            body: formData,
+        });
 
+        const result = await response.json();
+
+        if (result.success) {
+            confirmBtn.disabled = true;
+            successMessage.classList.add('show');
+
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+                // Rediriger vers la page de gestion des voix après 2 secondes
+                window.location.href = '/my_voices';
+            }, 2000);
+        } else {
+            alert('Erreur lors de l\'enregistrement : ' + result.error);
+        }
+    } catch (error) {
+        alert('Erreur de connexion au serveur');
+        console.error('Upload error:', error);
+    }
 }
 );
   

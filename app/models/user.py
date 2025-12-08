@@ -18,6 +18,9 @@ class User(UserMixin, db.Model):
     # backref='user' permet d'accéder à l'utilisateur depuis une story : story.user
     stories = db.relationship('Story', backref='user', lazy=True, cascade='all, delete-orphan')
 
+    # Relation avec les enregistrements de voix
+    voice_recordings = db.relationship('VoiceRecording', backref='user', lazy=True, cascade='all, delete-orphan')
+
     def set_password(self, password):
         """Hash le mot de passe avant de le stocker"""
         self.password_hash = generate_password_hash(password)

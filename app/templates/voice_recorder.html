@@ -1,34 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>🎙️ Voice Recorder</title>
+    <title>🎙️ Enregistrer ma voix</title>
     <link rel="stylesheet" href="static/css/recorder.css" />
   </head>
   <body>
-    <h2>🎧 Record Your Audio</h2>
+    <div class="back-link">
+      <a href="{{ url_for('stories.my_voices') }}">← Retour à mes voix</a>
+    </div>
+
+    <h2>🎧 Enregistrer ma voix</h2>
+
+    <section class="voice-name-section">
+      <label for="voiceName">Nom de la voix :</label>
+      <input
+        type="text"
+        id="voiceName"
+        placeholder="Ex: Ma voix, Voix du soir, etc."
+        maxlength="50"
+      />
+    </section>
+
     <section class="voiceover-section">
-      <h3 class="instruction">Please read this text aloud:</h3>
+      <h3 class="instruction">Lisez ce texte à voix haute :</h3>
       <p class="read_text">
-        I want to be the voiceover for the audiobook for my beloved kid ❤️
+        Je veux être la voix off pour le livre audio de mon enfant bien-aimé ❤️
       </p>
     </section>
 
     <div class="controls">
-      <button id="startBtn" class="btn">Start Recording</button>
+      <button id="startBtn" class="btn">Démarrer l'enregistrement</button>
 
-      <button id="stopBtn" class="btn" disabled>Stop Recording</button>
+      <button id="stopBtn" class="btn" disabled>Arrêter</button>
 
-      <button id="confirmBtn" class="btn" disabled>✅ Confirm & Save</button>
+      <button id="confirmBtn" class="btn" disabled>✅ Confirmer & Sauvegarder</button>
 
-      <button id="redoBtn" class="btn" disabled>🔁 Re-record</button>
+      <button id="redoBtn" class="btn" disabled>🔁 Recommencer</button>
     </div>
 
     <audio id="audioPreview" controls style="display: none"></audio>
 
     <span id="successMessage"
-      >Successfuly updloaded, you have a beautiful voice 🧸</span
+      >Voix enregistrée avec succès ! 🧸</span
     >
 
     <script src="static/js/audio_recorder.js"></script>

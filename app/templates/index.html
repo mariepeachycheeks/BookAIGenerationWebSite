@@ -78,6 +78,19 @@
           </div>
         </div>
 
+        <!-- Sélecteur de voix -->
+        <div class="voice-selector-container">
+          <label for="voiceSelect">Voix pour la narration</label>
+          <div class="voice-selector-wrapper">
+            <select id="voiceSelect" name="voice_id">
+              <option value="">Chargement...</option>
+            </select>
+            <a href="{{ url_for('stories.voice_recorder') }}" class="btn-record-voice" target="_blank">
+              + Enregistrer une nouvelle voix
+            </a>
+          </div>
+        </div>
+
         <!-- Prompt principal -->
         <div class="input-container">
           <label for="prompt">Votre histoire</label>
@@ -97,7 +110,103 @@
     </div>
   </div>
 
+  <style>
+    .voice-selector-container {
+      margin: 1.5rem 0;
+    }
+
+    .voice-selector-container label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .voice-selector-wrapper {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    #voiceSelect {
+      flex: 1;
+      min-width: 200px;
+      padding: 0.8rem;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 217, 102, 0.3);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #voiceSelect:hover {
+      border-color: rgba(255, 217, 102, 0.6);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    #voiceSelect option {
+      background: #2c2c2c;
+      color: #fff;
+    }
+
+    .btn-record-voice {
+      padding: 0.8rem 1.5rem;
+      background: linear-gradient(135deg, #ffd966, #ffb347);
+      color: #2c2c2c;
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(255, 217, 102, 0.3);
+    }
+
+    .btn-record-voice:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(255, 217, 102, 0.5);
+    }
+  </style>
+
   <script>
+    // Charger les voix de l'utilisateur
+    async function loadVoices() {
+      try {
+        const response = await fetch('/api/voices');
+        const data = await response.json();
+
+        const voiceSelect = document.getElementById('voiceSelect');
+        voiceSelect.innerHTML = '';
+
+        if (data.success && data.voices.length > 0) {
+          data.voices.forEach(voice => {
+            const option = document.createElement('option');
+            option.value = voice.id;
+            option.textContent = voice.name + (voice.is_default ? ' (Par défaut)' : '');
+            if (voice.is_default) {
+              option.selected = true;
+            }
+            voiceSelect.appendChild(option);
+          });
+        } else {
+          const option = document.createElement('option');
+          option.value = '';
+          option.textContent = 'Aucune voix enregistrée';
+          voiceSelect.appendChild(option);
+        }
+      } catch (error) {
+        console.error('Erreur lors du chargement des voix:', error);
+        const voiceSelect = document.getElementById('voiceSelect');
+        voiceSelect.innerHTML = '<option value="">Erreur de chargement</option>';
+      }
+    }
+
+    // Charger les voix au chargement de la page
+    document.addEventListener('DOMContentLoaded', loadVoices);
+
     // Afficher l'écran de chargement quand le formulaire est soumis
     document.getElementById('story-form').addEventListener('submit', function(e) {
       const loadingOverlay = document.getElementById('loading-overlay');

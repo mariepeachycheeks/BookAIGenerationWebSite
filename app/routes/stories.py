@@ -1,6 +1,6 @@
-from flask import Blueprint, render_template, url_for, request, jsonify, redirect, abort
+from flask import Blueprint, render_template, url_for, request, jsonify, redirect, abort, flash
 from flask_login import login_required, current_user
-from app.models import Story
+from app.models import Story, VoiceRecording
 from app import db
 from app.services.lm_studio_client import lm_client
 import os
@@ -357,52 +357,156 @@ def generer_reponses():
 
 
 @bp.route('/voice_recorder')
+@login_required
 def voice_recorder():
+    """Page pour enregistrer une nouvelle voix"""
     return render_template('voice_recorder.html')
 
 @bp.route('/upload_audio', methods=['POST'])
+@login_required
 def upload_audio():
+    """Enregistre un fichier audio de voix pour l'utilisateur connecté"""
     try:
-        # Check if audio file is in request
+        # Vérifier le fichier audio
         if 'audio' not in request.files:
             return jsonify({'success': False, 'error': 'No audio file provided'}), 400
-        
+
         audio_file = request.files['audio']
-        
+
         if audio_file.filename == '':
             return jsonify({'success': False, 'error': 'Empty filename'}), 400
-        
-        # Generate unique filename
+
+        # Récupérer le nom de la voix (optionnel)
+        voice_name = request.form.get('voice_name', 'Ma voix').strip()
+        if not voice_name:
+            voice_name = f"Voix {datetime.now().strftime('%d/%m/%Y %H:%M')}"
+
+        # Générer un nom de fichier unique
         timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
         unique_id = str(uuid.uuid4())[:8]
-        filename = f"voice_{timestamp}_{unique_id}.wav"
-        
-        # Define upload folder (absolute path)
+        filename = f"voice_user{current_user.id}_{timestamp}_{unique_id}.wav"
+
+        # Dossier de sauvegarde
         upload_folder = 'app/static/voice_input'
         os.makedirs(upload_folder, exist_ok=True)
-        
-        # Save file
+
+        # Sauvegarder le fichier
         file_path = os.path.join(upload_folder, filename)
         audio_file.save(file_path)
-        
+
         print(f"✅ Audio saved successfully: {file_path}")
-        
-        # Store relative path for web access
-        relative_path = f"input_audio/{filename}"
-        
-        
-        # Return success response
+
+        # Chemin relatif pour l'accès web
+        relative_path = f"voice_input/{filename}"
+
+        # Créer l'enregistrement dans la base de données
+        voice_recording = VoiceRecording(
+            user_id=current_user.id,
+            name=voice_name,
+            filename=filename,
+            file_path=file_path
+        )
+
+        # Si c'est la première voix de l'utilisateur, la définir par défaut
+        if len(current_user.voice_recordings) == 0:
+            voice_recording.is_default = True
+
+        db.session.add(voice_recording)
+        db.session.commit()
+
+        print(f"✅ Voice recording saved to database: {voice_recording.id}")
+
+        # Retourner la réponse de succès
         return jsonify({
             'success': True,
-            'message': 'Audio uploaded successfully! 🎉',
+            'message': 'Voix enregistrée avec succès! 🎉',
+            'voice_id': voice_recording.id,
+            'voice_name': voice_name,
             'filename': filename,
             'file_url': url_for('static', filename=relative_path),
-            'file_path': file_path
+            'is_default': voice_recording.is_default
         }), 200
-        
+
     except Exception as e:
         print(f"❌ Error uploading audio: {e}")
+        db.session.rollback()
         return jsonify({
             'success': False,
             'error': f'Upload failed: {str(e)}'
         }), 500
+
+
+@bp.route('/my_voices')
+@login_required
+def my_voices():
+    """Page pour gérer les voix enregistrées de l'utilisateur"""
+    voices = VoiceRecording.query.filter_by(user_id=current_user.id).order_by(VoiceRecording.created_at.desc()).all()
+    return render_template('my_voices.html', voices=voices)
+
+
+@bp.route('/api/voices')
+@login_required
+def get_voices():
+    """API pour récupérer les voix de l'utilisateur (pour le sélecteur)"""
+    voices = VoiceRecording.query.filter_by(user_id=current_user.id).order_by(VoiceRecording.is_default.desc(), VoiceRecording.created_at.desc()).all()
+
+    voices_data = [{
+        'id': voice.id,
+        'name': voice.name,
+        'filename': voice.filename,
+        'is_default': voice.is_default,
+        'created_at': voice.created_at.strftime('%d/%m/%Y %H:%M')
+    } for voice in voices]
+
+    return jsonify({
+        'success': True,
+        'voices': voices_data
+    })
+
+
+@bp.route('/voice/<int:voice_id>/set_default', methods=['POST'])
+@login_required
+def set_default_voice(voice_id):
+    """Définit une voix comme voix par défaut"""
+    voice = VoiceRecording.query.get_or_404(voice_id)
+
+    # Vérifier que la voix appartient à l'utilisateur
+    if voice.user_id != current_user.id:
+        abort(403)
+
+    # Retirer le statut par défaut de toutes les autres voix
+    VoiceRecording.query.filter_by(user_id=current_user.id).update({'is_default': False})
+
+    # Définir cette voix comme par défaut
+    voice.is_default = True
+    db.session.commit()
+
+    flash(f'Voix "{voice.name}" définie comme voix par défaut', 'success')
+    return redirect(url_for('stories.my_voices'))
+
+
+@bp.route('/voice/<int:voice_id>/delete', methods=['POST'])
+@login_required
+def delete_voice(voice_id):
+    """Supprime une voix enregistrée"""
+    voice = VoiceRecording.query.get_or_404(voice_id)
+
+    # Vérifier que la voix appartient à l'utilisateur
+    if voice.user_id != current_user.id:
+        abort(403)
+
+    # Supprimer le fichier audio
+    try:
+        if os.path.exists(voice.file_path):
+            os.remove(voice.file_path)
+            print(f"✅ Audio file deleted: {voice.file_path}")
+    except Exception as e:
+        print(f"⚠️ Could not delete audio file: {e}")
+
+    # Supprimer de la base de données
+    voice_name = voice.name
+    db.session.delete(voice)
+    db.session.commit()
+
+    flash(f'Voix "{voice_name}" supprimée avec succès', 'success')
+    return redirect(url_for('stories.my_voices'))
