@@ -198,12 +198,18 @@ def generate_images(story_id):
         # Ajouter le chemin PromptsImages au PYTHONPATH pour l'import de LMStudioClient
         prompts_images_dir = os.path.join(os.path.dirname(__file__), '..', '..', 'PromptsImages')
 
+        print(f"📁 PromptsImages directory: {prompts_images_dir}")
+        print(f"📄 Story response type: {type(story.ai_response)}")
+        print(f"📝 Story response preview: {story.ai_response[:200] if story.ai_response else 'None'}...")
+
         # Importer le module de génération
         sys.path.insert(0, prompts_images_dir)
         from generate_for_story import generate_prompts_json
 
         # Générer les prompts avec LM Studio
         print(f"🎨 Generating AI-powered prompts for Story #{story_id}...")
+        print(f"🔗 Calling LM Studio at http://127.0.0.1:1234/v1")
+
         success = generate_prompts_json(story.ai_response, story_id, prompts_output_path)
 
         if not success:
@@ -222,16 +228,20 @@ def generate_images(story_id):
                 prompts_data[f"NEGATIVE_Img{i}"] = "ngtvH, ngtv, ngtvB"
 
             # Sauvegarder le fichier de prompts
+            print(f"💾 Saving fallback prompts to: {prompts_output_path}")
             with open(prompts_output_path, 'w', encoding='utf-8') as f:
                 json.dump([prompts_data], f, indent=2, ensure_ascii=False)
 
             flash('Prompts générés avec la méthode de secours (LM Studio non disponible)', 'warning')
         else:
             print(f"✅ AI-powered prompts generated successfully!")
+            print(f"📄 Prompts saved to: {prompts_output_path}")
             flash('Prompts AI générés avec succès! Génération des images en cours...', 'success')
 
     except Exception as e:
+        import traceback
         print(f"❌ Error generating prompts: {e}")
+        print(f"🔍 Traceback: {traceback.format_exc()}")
         flash(f'Erreur lors de la génération des prompts: {str(e)}', 'error')
         return redirect(url_for('stories.list_stories'))
 

@@ -16,6 +16,8 @@ DEFAULT_NEGATIVE = "ngtvH, ngtv, ngtvB"
 # Initialize LM Studio client
 client = LMStudioClient("http://127.0.0.1:1234/v1")
 
+print(f"🤖 Using model: {MODEL_NAME}")
+
 
 def clean_text(text: str) -> str:
     """Remove <think>...</think> tags and extra whitespace"""
@@ -180,18 +182,27 @@ def generate_prompts_json(story_json: str, story_id: int, output_path: str) -> b
     Returns:
         bool: True if successful, False otherwise
     """
+    print(f"\n{'='*60}")
     print(f"🎨 Generating image prompts for Story #{story_id}...")
+    print(f"{'='*60}\n")
 
     # Parse story pages
+    print(f"📝 Parsing story JSON...")
+    print(f"   JSON type: {type(story_json)}")
+    print(f"   JSON length: {len(story_json) if story_json else 0} chars")
+
     pages = parse_story_pages(story_json)
     if not pages:
         print("❌ Error: Could not parse story pages")
         return False
 
-    print(f"📖 Found {len(pages)} pages")
+    print(f"✅ Successfully parsed {len(pages)} pages")
+    for i, page in enumerate(pages[:3], 1):  # Show first 3 pages as sample
+        text_preview = page.get('text', '')[:50]
+        print(f"   Page {i}: {text_preview}...")
 
     # Extract global metadata
-    print("🔍 Extracting global metadata...")
+    print("\n🔍 Extracting global metadata...")
     global_meta = generate_global_metadata(pages)
 
     # Extract characters
