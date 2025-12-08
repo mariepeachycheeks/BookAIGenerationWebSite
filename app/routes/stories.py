@@ -245,7 +245,19 @@ def generate_images(story_id):
         flash(f'Erreur lors de la génération des prompts: {str(e)}', 'error')
         return redirect(url_for('stories.list_stories'))
 
-    # Lancer le script run-mac.command qui gère tout
+    # Vérifier que le fichier prompts.json a bien été créé
+    if not os.path.exists(prompts_output_path):
+        print(f"❌ Error: prompts.json not found at {prompts_output_path}")
+        flash('Erreur: Le fichier prompts.json n\'a pas été créé', 'error')
+        return redirect(url_for('stories.list_stories'))
+
+    print(f"\n{'='*60}")
+    print(f"✅ prompts.json successfully created!")
+    print(f"📄 File location: {prompts_output_path}")
+    print(f"{'='*60}\n")
+
+    # Maintenant on peut lancer ComfyUI
+    print(f"🚀 Launching ComfyUI...")
     script_path = os.path.join(os.path.dirname(__file__), '..', '..', 'Comfy', 'run-mac.command')
 
     try:
@@ -257,6 +269,7 @@ def generate_images(story_id):
             start_new_session=True,
             cwd=os.path.join(os.path.dirname(__file__), '..', '..', 'Comfy')
         )
+        print(f"✅ ComfyUI process started (PID: {process.pid})")
     except Exception as e:
         flash(f'Erreur lors du lancement de ComfyUI: {str(e)}', 'error')
         return redirect(url_for('stories.view_story', story_id=story_id))
