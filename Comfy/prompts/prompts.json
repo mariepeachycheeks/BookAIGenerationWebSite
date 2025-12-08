@@ -1,19 +1,19 @@
 [
   {
-    "Personnage": "Story_64",
+    "Personnage": "Story_1",
     "POSITIVE": "children's storybook illustration, colorful, friendly, magical",
     "NEGATIVE": "ngtvH, ngtv, ngtvB, nudity, scary, dark, violent, inappropriate",
-    "POSITIVE_Img1": "Title: La Bonne Étoile du Désert, children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
+    "POSITIVE_Img1": "Title: L'Étoile de la Sorcière, children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
     "NEGATIVE_Img1": "ngtvH, ngtv, ngtvB",
-    "POSITIVE_Img2": "Un jour, un petit commercant nommé Sami décida de partir en voyage au désert. Il voulait trouver des trésors pour son village. Ses parents lui dirent de bien se tenir, mais Sami était très courageux., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
+    "POSITIVE_Img2": "Dans un village reculé, vivait une jeune sorcière nommée Lila. Elle était connue pour ses pouvoirs doux et sa gentillesse, mais personne ne savait qu’elle rêvait d’explorer les forêts enchantées. Un jour, un étrange feuillage brillant apparut près de son village. Curieuse, Lila décida d’enquêter., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
     "NEGATIVE_Img2": "ngtvH, ngtv, ngtvB",
-    "POSITIVE_Img3": "Dans le désert, Sami marcha et marcha. Il vit une étoile brillante qui le guidait. L’étoile semblait sourire, comme si elle voulait l’aider à trouver quelque chose de spécial., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
+    "POSITIVE_Img3": "Alors qu’elle se frayait un chemin à travers les bois, elle entendit des voix mystérieuses. Elles parlaient d’un trésor caché, mais aussi d’une malédiction. Lila sentit un frisson courir le long de son échine. Elle n’avait jamais entendu parler d’un tel trésor, mais l’idée de l’aider à résoudre ce mystère la poussa à avancer., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
     "NEGATIVE_Img3": "ngtvH, ngtv, ngtvB",
-    "POSITIVE_Img4": "Sami suivit l’étoile et trouva une grotte cachée. À l’intérieur, il y avait un coffre rempli de fruits et de beaux tissus. Il pensait que c’était un trésor, mais en fait, c’était une surprise de la nature., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
+    "POSITIVE_Img4": "Elle trouva une grotte lumineuse entourée d’arbres dorés. À l’intérieur, un cristal scintillant brillait de mille feux. Mais au même moment, une ombre menaçante se leva derrière elle. Lila tremblait, mais son cœur était résolu : elle ne laisserait pas la peur l’emporter., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
     "NEGATIVE_Img4": "ngtvH, ngtv, ngtvB",
-    "POSITIVE_Img5": "Sami ramena les fruits et les tissus à son village. Les enfants et les adultes se réjouirent, car ils avaient faim et avaient besoin de nouvelles couleurs. Sami apprit que le plus précieux n’était pas le trésor, mais la bienveillance., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
+    "POSITIVE_Img5": "Avec un geste ferme, Lila invoqua sa magie la plus pure. La lumière du cristal s’épanouit, chassant l’ombre. Elle comprit alors que le trésor n’était pas un objet, mais une force de bienveillance. Elle ramena le cristal au village, où il guérit les malades et apporta la paix., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
     "NEGATIVE_Img5": "ngtvH, ngtv, ngtvB",
-    "POSITIVE_Img6": "Moral: Partagez toujours ce que vous trouvez. La gentillesse et la générosité apportent plus de bonheur que les trésors., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
+    "POSITIVE_Img6": "Moral: La vraie magie réside dans le courage et la bienveillance. Même les plus petits peuvent aider à rendre le monde meilleur en croyant en eux-mêmes et en leur cœur., children's storybook art, colorful illustration, fantasy style lora:COOLKIDS_MERGE_V2.5:1",
     "NEGATIVE_Img6": "ngtvH, ngtv, ngtvB"
   }
 ]
