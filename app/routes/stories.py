@@ -97,9 +97,15 @@ def view_story(story_id):
         if not(os.path.exists(directory_path)):
             os.makedirs(directory_path, exist_ok=True)
             #speaker = tts_service.change_format_to_wav("app/static/input_audio/audio_test_fr.m4a")
-
+        speaker_wav_path = "app/static/voices_input/voice_fr.wav"
+        
+        if story.chosen_voice_id:
+            voice_recording = VoiceRecording.query.filter_by(id=story.chosen_voice_id).first()
+            
+            if voice_recording and voice_recording.file_path:
+                speaker_wav_path = voice_recording.file_path
         try:
-            tts_service.generate_story_audio(story_id, pages_list, language ="fr-fr", speaker_wav="app/static/voices_input/voice_fr.wav")
+            tts_service.generate_story_audio(story_id, pages_list, language ="fr-fr", speaker_wav=speaker_wav_path)
             #message pour yassine - il faut sauvegarder cette nouvelle version de storydans la base de donnée sinon il faut recreer audio a chaque fois
             print("❤️‍🔥i print story with an audio")
             print(pages_list)

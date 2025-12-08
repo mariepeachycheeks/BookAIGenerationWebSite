@@ -92,6 +92,120 @@ h2 {
 	}
 }
 
+/* === HEADER AVEC BOUTON RETOUR === */
+.header-section {
+	width: 100%;
+	max-width: 600px;
+	margin-bottom: 20px;
+	display: flex;
+	justify-content: flex-start;
+	position: relative;
+	z-index: 10;
+	animation: slideIn 0.5s ease-out;
+}
+
+.btn-back {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 24px;
+	background: rgba(255, 255, 255, 0.15);
+	border: 2px solid rgba(255, 255, 255, 0.3);
+	border-radius: 12px;
+	color: white;
+	text-decoration: none;
+	font-weight: 600;
+	font-size: 15px;
+	transition: all 0.3s ease;
+	backdrop-filter: blur(10px);
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-back:hover {
+	background: rgba(255, 255, 255, 0.25);
+	border-color: rgba(255, 255, 255, 0.5);
+	transform: translateX(-5px);
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn-back::before {
+	content: '←';
+	font-size: 20px;
+	font-weight: bold;
+}
+
+/* === SECTION NOM DE LA VOIX === */
+.voice-name-section {
+	width: 100%;
+	max-width: 600px;
+	padding: 25px 30px;
+	background: var(--card-bg);
+	border-radius: 20px;
+	backdrop-filter: blur(20px);
+	box-shadow:
+		0 8px 32px rgba(31, 38, 135, 0.37),
+		0 0 1px rgba(255, 255, 255, 0.5) inset;
+	border: 1px solid var(--card-border);
+	position: relative;
+	z-index: 10;
+	margin-bottom: 25px;
+	animation: slideIn 0.6s ease-out 0.05s both;
+}
+
+.voice-name-section label {
+	display: block;
+	font-size: 16px;
+	font-weight: 700;
+	color: var(--muted);
+	margin-bottom: 12px;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.voice-name-input {
+	width: 100%;
+	padding: 14px 18px;
+	background: rgba(255, 255, 255, 0.1);
+	border: 2px solid rgba(255, 255, 255, 0.2);
+	border-radius: 12px;
+	color: white;
+	font-size: 16px;
+	font-weight: 500;
+	transition: all 0.3s ease;
+	outline: none;
+}
+
+.voice-name-input::placeholder {
+	color: rgba(255, 255, 255, 0.5);
+}
+
+.voice-name-input:focus {
+	background: rgba(255, 255, 255, 0.15);
+	border-color: var(--accent-1);
+	box-shadow: 0 0 0 3px rgba(240, 147, 251, 0.2);
+	transform: translateY(-2px);
+}
+
+.voice-name-input:hover:not(:focus) {
+	background: rgba(255, 255, 255, 0.12);
+	border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Effet de validation visuelle */
+.voice-name-input:valid:not(:placeholder-shown) {
+	border-color: rgba(76, 175, 80, 0.6);
+	background: rgba(76, 175, 80, 0.1);
+}
+
+.voice-name-hint {
+	display: block;
+	margin-top: 8px;
+	font-size: 13px;
+	color: rgba(255, 255, 255, 0.6);
+	font-style: italic;
+}
+
+/* === SECTION VOICEOVER (existante) === */
 .voiceover-section {
 	width: 100%;
 	max-width: 600px;
@@ -244,6 +358,24 @@ h2 {
 @media (max-width: 640px) {
 	h2 {
 		font-size: 28px;
+	}
+	
+	.header-section {
+		margin-bottom: 15px;
+	}
+	
+	.btn-back {
+		padding: 10px 20px;
+		font-size: 14px;
+	}
+	
+	.voice-name-section {
+		padding: 20px 20px;
+	}
+	
+	.voice-name-input {
+		padding: 12px 16px;
+		font-size: 15px;
 	}
 	
 	.voiceover-section {

@@ -51,6 +51,7 @@ def home():
         age = request.form.get('age', '').strip()
         language = request.form.get('language', 'fr').strip()
         pages = request.form.get('pages', '10').strip()
+        voice_id = request.form.get('voice_id')
 
         if prompt:
             # Valider et nettoyer l'âge
@@ -83,7 +84,8 @@ def home():
                 age=validated_age,
                 language=language,
                 nb_pages=validated_pages,
-                detected_styles=None  # Sera rempli par le thread
+                detected_styles=None,  # Sera rempli par le thread
+                chosen_voice_id=int(voice_id) if voice_id else None
             )
 
             db.session.add(new_story)
