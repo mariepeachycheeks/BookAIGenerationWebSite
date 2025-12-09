@@ -8,12 +8,12 @@ STORY_FILE = "story.txt"
 OUTPUT_FILE = "generated_prompts.json"
 
 # Put EXACT model name from LM Studio (ex: "qwen2.5:latest")
-MODEL_NAME = "qwen2.5:latest"
+MODEL_NAME = "qwen/qwen2.5-vl-7b"
 
 DEFAULT_NEGATIVE = "ngtvH, ngtv, ngtvB"
 
 # Initialize our local LM Studio client
-client = LMStudioClient("http://127.0.0.1:1234/v1")
+client = LMStudioClient("http://192.168.1.184:1234/v1")
 
 
 # ------------------------------------------------------
@@ -66,10 +66,10 @@ def generate_prompt_for_page(page_text: str, page_index: int, characters: List[s
     Output format MUST be exactly 3 lines:
     
     "Personnage": <Short character visual description>
-    POSITIVE: <A very long, detailed, and descriptive paragraph describing the scene. Include lighting, colors, atmosphere, specific details of the environment, and character actions. Paint a picture with words.>
+    POSITIVE: <A very long, detailed, and descriptive paragraph describing the character face. Include lighting, colors, atmosphere, specific details of the environment, and character actions. Paint a picture with words.>
     NEGATIVE: <keywords>
 
-    Do not use simple keywords. Write full, flowery, descriptive sentences (without "I think" or "This image shows").
+    Write full, flowery, descriptive keywords (without "I think" or "This image shows").
     """
 
     user_prompt = f"""

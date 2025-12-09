@@ -11,23 +11,29 @@
             align-items: center;
             justify-content: center;
             min-height: 100vh;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            /* Fond radial violet profond comme list.html */
+            background: radial-gradient(circle at top, #6D3A8E 0%, #2D0A43 60%, #2D0A43 100%);
             overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         .generation-container {
             text-align: center;
-            background: rgba(255, 255, 255, 0.95);
+            /* Effet verre sombre */
+            background: rgba(45, 10, 67, 0.85);
             padding: 3rem;
             border-radius: 24px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
             max-width: 500px;
-            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 205, 123, 0.3);
+            backdrop-filter: blur(20px);
+            color: #fffada;
         }
 
         .generation-title {
             font-size: 2rem;
-            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            /* Dégradé Or/Crème */
+            background: linear-gradient(135deg, #ffa719 0%, #ffcd7b 50%, #fffada 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -36,33 +42,38 @@
         }
 
         .generation-text {
-            color: #666;
+            color: #fffada;
             font-size: 1.1rem;
             margin-bottom: 2rem;
             line-height: 1.6;
+            opacity: 0.9;
         }
 
         .progress-bar-container {
             width: 100%;
             height: 8px;
-            background: rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.1);
             border-radius: 10px;
             overflow: hidden;
             margin-bottom: 1rem;
+            border: 1px solid rgba(255, 205, 123, 0.2);
         }
 
         .progress-bar {
             height: 100%;
-            background: linear-gradient(90deg, #667eea, #764ba2);
+            /* Dégradé Or pour la barre */
+            background: linear-gradient(90deg, #ffa719, #ffcd7b);
             width: 0%;
             transition: width 0.5s ease;
             border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255, 167, 25, 0.5);
         }
 
         .progress-text {
-            color: #888;
+            color: #ffcd7b;
             font-size: 0.9rem;
             margin-bottom: 2rem;
+            font-weight: bold;
         }
 
         .spinner-container {
@@ -72,11 +83,12 @@
         .spinner {
             width: 60px;
             height: 60px;
-            border: 4px solid rgba(102, 126, 234, 0.2);
-            border-top: 4px solid #667eea;
+            border: 4px solid rgba(255, 205, 123, 0.1);
+            border-top: 4px solid #ffcd7b;
             border-radius: 50%;
             animation: spin 1s linear infinite;
             margin: 0 auto;
+            box-shadow: 0 0 15px rgba(255, 205, 123, 0.2);
         }
 
         @keyframes spin {
@@ -85,21 +97,23 @@
         }
 
         .status-message {
-            color: #667eea;
+            color: #ffcd7b;
             font-weight: 600;
             font-size: 1rem;
             margin-top: 1rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
         }
 
         .estimated-time {
-            color: #ff69b4;
+            color: #fffada;
             font-size: 0.9rem;
             margin-top: 0.5rem;
+            opacity: 0.7;
         }
 
         .story-prompt {
-            background: rgba(102, 126, 234, 0.1);
-            border-left: 4px solid #667eea;
+            background: rgba(109, 58, 142, 0.3);
+            border-left: 4px solid #ffa719;
             padding: 1rem;
             border-radius: 8px;
             margin-bottom: 2rem;
@@ -108,15 +122,16 @@
 
         .story-prompt-label {
             font-weight: 700;
-            color: #667eea;
+            color: #ffcd7b;
             margin-bottom: 0.5rem;
             font-size: 0.9rem;
         }
 
         .story-prompt-text {
-            color: #333;
+            color: #fffada;
             font-size: 1rem;
             line-height: 1.5;
+            font-style: italic;
         }
     </style>
 </head>
@@ -152,7 +167,6 @@
         let checkInterval;
         let progressInterval;
 
-        // Simuler la progression
         function updateProgress() {
             if (progress < 95) {
                 progress += Math.random() * 2;
@@ -161,7 +175,6 @@
             }
         }
 
-        // Vérifier si l'histoire est générée
         async function checkStory() {
             try {
                 const response = await fetch(`/story/${storyId}/check-status`);
@@ -178,7 +191,6 @@
                     clearInterval(checkInterval);
                     clearInterval(progressInterval);
 
-                    // Rediriger vers le livre après 1 seconde
                     setTimeout(() => {
                         window.location.href = `/story/${storyId}`;
                     }, 1000);
@@ -186,9 +198,8 @@
                     clearInterval(checkInterval);
                     clearInterval(progressInterval);
                     document.getElementById('statusMessage').textContent = 'Erreur lors de la génération';
-                    document.getElementById('statusMessage').style.color = '#ff1493';
+                    document.getElementById('statusMessage').style.color = '#ff6b6b'; 
 
-                    // Rediriger vers la liste après 3 secondes
                     setTimeout(() => {
                         window.location.href = '/stories';
                     }, 3000);
@@ -198,10 +209,9 @@
             }
         }
 
-        // Démarrer les vérifications
         progressInterval = setInterval(updateProgress, 500);
         checkInterval = setInterval(checkStory, 2000);
-        checkStory(); // Première vérification immédiate
+        checkStory(); 
     </script>
 </body>
 </html>

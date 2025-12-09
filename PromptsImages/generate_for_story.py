@@ -10,11 +10,11 @@ from typing import List, Dict
 from LMStudioClient import LMStudioClient
 
 # Configuration
-MODEL_NAME = "qwen2.5:latest"
+MODEL_NAME = "qwen/qwen2.5-vl-7b"
 DEFAULT_NEGATIVE = "ngtvH, ngtv, ngtvB"
 
 # Initialize LM Studio client
-client = LMStudioClient("http://127.0.0.1:1234/v1")
+client = LMStudioClient("http://192.168.1.184:1234/v1")
 
 print(f"🤖 Using model: {MODEL_NAME}")
 
@@ -27,14 +27,57 @@ def clean_text(text: str) -> str:
 
 def parse_story_pages(story_json: str) -> List[Dict]:
     """
-    Parse the story from JSON format
-    Expected format: [{"page": 1, "text": "..."}, {"page": 2, "text": "..."}, ...]
+    Parse the story content.
+    1. Tries to parse as standard JSON.
+    2. If that fails, treats it as raw text and splits by paragraphs to create pages.
     """
+    # 1. Nettoyage de base (<think> tags)
+    cleaned_content = clean_text(story_json)
+
+    # --- TENTATIVE 1 : PARSING JSON ---
     try:
-        pages_data = json.loads(story_json)
-        return pages_data
-    except json.JSONDecodeError:
-        print(" Error: Invalid JSON format")
+        # On cherche les crochets [] pour isoler le JSON
+        start_idx = cleaned_content.find('[')
+        end_idx = cleaned_content.rfind(']') + 1
+
+        if start_idx != -1 and end_idx != -1:
+            json_candidate = cleaned_content[start_idx:end_idx]
+            return json.loads(json_candidate)
+        
+        # Si pas de crochets, on essaie de parser tout le contenu (cas d'un dict unique)
+        return json.loads(cleaned_content)
+
+    except (json.JSONDecodeError, ValueError):
+        # --- TENTATIVE 2 : MODE SAUVETAGE (TEXTE BRUT) ---
+        print("⚠️ Warning: Input is not valid JSON. Switching to Raw Text parsing.")
+        
+        # On découpe le texte par paragraphes (doubles sauts de ligne)
+        # On ignore les lignes trop courtes ou vides
+        paragraphs = [
+            p.strip() for p in cleaned_content.split('\n\n') 
+            if p.strip() and len(p.strip()) > 10
+        ]
+
+        # Si le découpage par \n\n ne donne rien, on essaie par \n simple
+        if not paragraphs:
+             paragraphs = [p.strip() for p in cleaned_content.split('\n') if p.strip()]
+
+        # On reconstruit une structure de "pages" artificielle
+        pages = []
+        for i, text in enumerate(paragraphs, start=1):
+            pages.append({
+                "page": i,
+                "text": text
+            })
+            
+        if pages:
+            print(f"✅ Recovered {len(pages)} pages from raw text.")
+            return pages
+        
+        print("❌ Error: Could not parse JSON and could not extract text pages.")
+        return []
+    except Exception as e:
+        print(f"❌ Unexpected error in parsing: {e}")
         return []
 
 

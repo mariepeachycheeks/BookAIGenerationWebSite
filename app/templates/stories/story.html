@@ -8,21 +8,103 @@
       rel="stylesheet"
       href="{{ url_for('static', filename='css/book.css') }}"
     />
+    <style>
+      /* Styles ajoutés pour correspondre à list.html */
+      body {
+          /* Fond global violet */
+          background: radial-gradient(circle at top, #6D3A8E 0%, #2D0A43 60%, #2D0A43 100%);
+          min-height: 100vh;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+      
+      /* Style des boutons génériques */
+      .btn {
+          padding: 0.8rem 1.5rem;
+          border: none;
+          border-radius: 12px;
+          font-weight: 700;
+          cursor: pointer;
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          color: #2D0A43; /* Texte sombre par défaut */
+          background: linear-gradient(135deg, #ffa719 0%, #ffcd7b 100%); /* Or par défaut */
+          box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      }
+
+      .btn:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+          filter: brightness(1.1);
+      }
+
+      /* Bouton spécifique pour "New Story" ou actions principales */
+      .btn-new-story {
+          background: linear-gradient(135deg, #6D3A8E 0%, #2D0A43 100%);
+          color: #fffada;
+          border: 1px solid rgba(255, 205, 123, 0.3);
+      }
+      
+      .btn-history {
+           background: rgba(45, 10, 67, 0.6);
+           color: #fffada;
+           border: 1px solid rgba(255, 205, 123, 0.3);
+      }
+
+      .btn-audiobook {
+          background: #ffcd7b;
+          color: #2D0A43;
+          font-weight: bold;
+      }
+
+      .megaphone-btn {
+          background: rgba(255, 205, 123, 0.2);
+          border: 1px solid #ffcd7b;
+          color: #fffada;
+          border-radius: 50%;
+          width: 40px;
+          height: 40px;
+          cursor: pointer;
+          font-size: 1.2rem;
+          transition: all 0.3s;
+      }
+      .megaphone-btn:hover {
+          background: #ffcd7b;
+          transform: scale(1.1);
+      }
+
+      .page-indicator {
+          color: #fffada;
+          font-weight: bold;
+          background: rgba(45, 10, 67, 0.6);
+          padding: 5px 15px;
+          border-radius: 15px;
+          border: 1px solid rgba(255, 205, 123, 0.3);
+      }
+      
+      /* Ajustement des contrôles pour l'esthétique */
+      .top-controls, .controls {
+          padding: 10px;
+          gap: 10px;
+      }
+    </style>
   </head>
   <body>
     <button id="megaphoneBtn" class="megaphone-btn">🔊</button>
     <div class="top-controls">
       <a href="{{ url_for('main.home') }}" class="btn btn-new-story"
-        >New Story</a
+        >✨ New Story</a
       >
       <a href="{{ url_for('stories.list_stories') }}" class="btn btn-history"
-        >Story History</a
+        >📚 History</a
       >
     </div>
 
     <div class="controls">
       <button id="audioBookBtn" class="btn btn-audiobook">
-        Play Audiobook
+        🎧 Play Audiobook
       </button>
     </div>
 

@@ -8,6 +8,52 @@
       rel="stylesheet"
       href="{{ url_for('static', filename='css/book.css') }}"
     />
+    <style>
+       /* Fond global violet */
+      body {
+          background: radial-gradient(circle at top, #6D3A8E 0%, #2D0A43 60%, #2D0A43 100%);
+          min-height: 100vh;
+      }
+      
+      .btn {
+          /* Style boutons or/violet */
+          background: linear-gradient(135deg, #ffa719 0%, #ffcd7b 100%);
+          color: #2D0A43;
+          padding: 10px 20px;
+          border-radius: 12px;
+          text-decoration: none;
+          font-weight: bold;
+          box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+          transition: transform 0.2s;
+          display: inline-block;
+      }
+      .btn:hover:not(.disabled) {
+          transform: translateY(-2px);
+      }
+      
+      .btn.disabled {
+          background: #4a4a4a;
+          color: #888;
+          cursor: not-allowed;
+          opacity: 0.5;
+          box-shadow: none;
+      }
+
+      .page-indicator {
+           color: #fffada;
+           font-weight: bold;
+           background: rgba(45, 10, 67, 0.6);
+           padding: 8px 16px;
+           border-radius: 12px;
+           margin: 0 10px;
+           border: 1px solid rgba(255, 205, 123, 0.3);
+      }
+      
+      .controls {
+          margin-top: 20px;
+          text-align: center;
+      }
+    </style>
   </head>
   <body>
     <div class="book"></div>
@@ -72,15 +118,16 @@
     </div>
 </div>
 
-    <script>
+<script>
     document.addEventListener("DOMContentLoaded", function () {
       const rightPage = document.getElementById("page-{{ second_page }}");
       const nextBtn  = document.querySelector(".controls .btn:last-child"); 
       const prevBtn  = document.querySelector(".controls .btn:first-child"); 
       
       nextBtn.addEventListener("click", function (e) {
+      if(this.classList.contains('disabled')) return;
       e.preventDefault();
-      rightPage.classList.add("flipped");
+      if(rightPage) rightPage.classList.add("flipped");
       setTimeout(() => {
       window.location.href = this.href;
       }, 1000); 
@@ -88,8 +135,9 @@
     });
 
       prevBtn.addEventListener("click", function (e) {
+        if(this.classList.contains('disabled')) return;
         e.preventDefault();
-        rightPage.classList.remove("flipped");
+        if(rightPage) rightPage.classList.remove("flipped");
       });
     });
 
@@ -99,7 +147,6 @@
         images.forEach((img) => {
           img.addEventListener("error", function () {
             this.style.display = "none";
-            // Ajouter un message si l'image est manquante
             const message = document.createElement("p");
             message.textContent = "Image non disponible";
             message.style.textAlign = "center";
@@ -120,17 +167,13 @@
           }
         });
 
-        // Animation de transition entre les pages
         const links = document.querySelectorAll("a.btn:not(.disabled)");
         links.forEach((link) => {
           link.addEventListener("click", function (e) {
             e.preventDefault();
             const targetUrl = this.href;
-
-            // Animation de fondu
             document.body.style.opacity = "0.7";
             document.body.style.transition = "opacity 0.3s ease";
-
             setTimeout(() => {
               window.location.href = targetUrl;
             }, 300);

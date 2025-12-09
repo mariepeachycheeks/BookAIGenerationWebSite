@@ -13,6 +13,10 @@
             overflow-y: auto;
             min-height: 100vh;
             padding: 2rem 0;
+            /* Fond radial violet */
+            background: radial-gradient(circle at top, #6D3A8E 0%, #2D0A43 60%, #2D0A43 100%);
+            color: #fffada;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         .voices-container {
@@ -24,7 +28,8 @@
         .page-title {
             text-align: center;
             font-size: 2.5rem;
-            background: linear-gradient(135deg, #ffd966 0%, #ffb347 100%);
+            /* Or dégradé */
+            background: linear-gradient(135deg, #ffa719 0%, #ffcd7b 50%, #fffada 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -55,26 +60,29 @@
             letter-spacing: 0.3px;
         }
 
+        /* Bouton Principal (Or) */
         .btn-primary {
-            background: linear-gradient(135deg, #ffd966, #ffb347);
-            color: #2c2c2c;
-            box-shadow: 0 4px 12px rgba(255, 217, 102, 0.4);
+            background: linear-gradient(135deg, #ffa719 0%, #ffcd7b 100%);
+            color: #2D0A43;
+            box-shadow: 0 4px 12px rgba(45, 10, 67, 0.4);
         }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(255, 217, 102, 0.6);
+            box-shadow: 0 8px 20px rgba(45, 10, 67, 0.6);
         }
 
+        /* Bouton Secondaire (Violet) */
         .btn-secondary {
-            background: linear-gradient(135deg, #a78bfa, #8b5cf6);
-            color: white;
-            box-shadow: 0 4px 12px rgba(167, 139, 250, 0.3);
+            background: rgba(45, 10, 67, 0.6);
+            border: 1px solid rgba(255, 205, 123, 0.3);
+            color: #fffada;
         }
 
         .btn-secondary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(167, 139, 250, 0.4);
+            background: rgba(45, 10, 67, 0.9);
+            border-color: #ffcd7b;
         }
 
         .voices-grid {
@@ -84,25 +92,28 @@
             margin-bottom: 2rem;
         }
 
+        /* Carte style verre sombre */
         .voice-card {
-            background: rgba(255, 255, 255, 0.12);
+            background: rgba(45, 10, 67, 0.85);
             border-radius: 16px;
             padding: 1.5rem;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 205, 123, 0.3);
             backdrop-filter: blur(20px) saturate(180%);
             -webkit-backdrop-filter: blur(20px) saturate(180%);
             transition: all 0.3s ease;
         }
 
         .voice-card.default {
-            border: 2px solid #ffd966;
-            background: rgba(255, 217, 102, 0.08);
+            border: 2px solid #ffcd7b;
+            background: rgba(45, 10, 67, 0.95);
+            box-shadow: 0 0 15px rgba(255, 205, 123, 0.2);
         }
 
         .voice-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 12px 40px rgba(255, 217, 102, 0.2);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+            border-color: #fffada;
         }
 
         .voice-header {
@@ -115,12 +126,12 @@
         .voice-name {
             font-size: 1.2rem;
             font-weight: 700;
-            color: #ffffff;
+            color: #fffada;
         }
 
         .default-badge {
-            background: linear-gradient(135deg, #ffd966, #ffb347);
-            color: #2c2c2c;
+            background: linear-gradient(135deg, #ffa719, #ffcd7b);
+            color: #2D0A43;
             padding: 0.3rem 0.8rem;
             border-radius: 20px;
             font-size: 0.75rem;
@@ -129,7 +140,7 @@
         }
 
         .voice-info {
-            color: #e0e0e0;
+            color: rgba(255, 250, 218, 0.7);
             font-size: 0.9rem;
             margin-bottom: 1rem;
         }
@@ -144,35 +155,50 @@
             padding: 0.5rem 1rem;
             font-size: 0.85rem;
             border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            font-weight: bold;
+            transition: transform 0.2s;
         }
 
         .btn-default {
-            background: linear-gradient(135deg, #ffd966, #ffb347);
-            color: #2c2c2c;
+            background: linear-gradient(135deg, #ffa719, #ffcd7b);
+            color: #2D0A43;
         }
 
         .btn-delete {
-            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
-            color: white;
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+            border: 1px solid #ff6b6b;
+        }
+        
+        .btn-delete:hover {
+             background: rgba(255, 107, 107, 0.4);
+             color: white;
+        }
+
+        .btn-small:hover {
+            transform: translateY(-2px);
         }
 
         .empty-state {
             text-align: center;
             padding: 4rem 2rem;
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(45, 10, 67, 0.6);
             border-radius: 20px;
-            border: 2px dashed rgba(255, 217, 102, 0.3);
+            border: 2px dashed rgba(255, 205, 123, 0.3);
             backdrop-filter: blur(20px);
         }
 
         .empty-state h2 {
-            color: #ffd966;
+            color: #ffcd7b;
             margin-bottom: 1rem;
         }
 
         .empty-state p {
-            color: #e0e0e0;
+            color: #fffada;
             margin-bottom: 2rem;
+            opacity: 0.8;
         }
 
         .flash-messages {

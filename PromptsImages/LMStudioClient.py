@@ -1,7 +1,7 @@
 import requests
 
 class LMStudioClient:
-    def __init__(self, base_url="http://127.0.0.1:1234/v1"):
+    def __init__(self, base_url="http://10.42.191.183:1234/v1"):
         self.base_url = base_url
         self.chat_endpoint = f"{base_url}/chat/completions"
 

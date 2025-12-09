@@ -5,6 +5,161 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>🎙️ Enregistrer ma voix</title>
     <link rel="stylesheet" href="static/css/recorder.css" />
+    <style>
+      body {
+        /* Fond global violet */
+        background: radial-gradient(circle at top, #6D3A8E 0%, #2D0A43 60%, #2D0A43 100%);
+        min-height: 100vh;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #fffada;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem;
+      }
+
+      .back-link a {
+        color: #ffcd7b;
+        text-decoration: none;
+        font-weight: bold;
+        padding: 10px 20px;
+        border-radius: 12px;
+        background: rgba(45, 10, 67, 0.6);
+        border: 1px solid rgba(255, 205, 123, 0.3);
+        transition: all 0.3s;
+      }
+      
+      .back-link a:hover {
+        background: rgba(45, 10, 67, 0.9);
+        box-shadow: 0 0 15px rgba(255, 205, 123, 0.2);
+      }
+
+      h2 {
+        font-size: 2.5rem;
+        background: linear-gradient(135deg, #ffa719 0%, #ffcd7b 50%, #fffada 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 2rem;
+      }
+
+      section {
+        background: rgba(45, 10, 67, 0.85);
+        padding: 2rem;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 205, 123, 0.3);
+        backdrop-filter: blur(20px);
+        margin-bottom: 2rem;
+        width: 100%;
+        max-width: 600px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      }
+
+      label, .instruction {
+        color: #ffcd7b;
+        font-weight: bold;
+        display: block;
+        margin-bottom: 1rem;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 1rem;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 205, 123, 0.3);
+        background: rgba(0, 0, 0, 0.2);
+        color: #fffada;
+        font-size: 1rem;
+      }
+      
+      input[type="text"]:focus {
+        outline: none;
+        border-color: #ffcd7b;
+        box-shadow: 0 0 10px rgba(255, 205, 123, 0.2);
+      }
+
+      .read_text {
+        font-size: 1.2rem;
+        line-height: 1.6;
+        font-style: italic;
+        color: #fffada;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 1.5rem;
+        border-radius: 12px;
+        border-left: 4px solid #ffa719;
+      }
+
+      .controls {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .btn {
+        padding: 1rem 2rem;
+        border-radius: 12px;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-size: 1rem;
+      }
+
+      /* Bouton Démarrer (Or) */
+      #startBtn {
+        background: linear-gradient(135deg, #ffa719 0%, #ffcd7b 100%);
+        color: #2D0A43;
+        box-shadow: 0 4px 15px rgba(255, 167, 25, 0.3);
+      }
+
+      /* Bouton Arrêter (Rouge/Rose) */
+      #stopBtn {
+        background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+        color: white;
+      }
+
+      /* Bouton Confirmer (Vert/Turquoise -> Violet ici pour le thème) */
+      #confirmBtn {
+        background: linear-gradient(135deg, #6D3A8E, #2D0A43);
+        color: #fffada;
+        border: 1px solid #ffcd7b;
+      }
+
+      /* Bouton Recommencer */
+      #redoBtn {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fffada;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        background: #4a4a4a !important;
+        color: #888 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+
+      .btn:not(:disabled):hover {
+        transform: translateY(-2px);
+        filter: brightness(1.1);
+      }
+
+      #audioPreview {
+        margin-top: 1rem;
+        width: 100%;
+        max-width: 600px;
+      }
+      
+      #successMessage {
+        color: #ffcd7b;
+        font-weight: bold;
+        margin-top: 1rem;
+        display: none; /* géré par JS */
+      }
+    </style>
   </head>
   <body>
     <div class="back-link">

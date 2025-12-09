@@ -5,7 +5,7 @@ import requests
 
 def test_lm_studio():
     """Test de connexion à LM Studio"""
-    url = "http://127.0.0.1:1234/v1/models"
+    url = "http://10.42.191.183:1234/v1"
 
     print("🔗 Testing LM Studio connection...")
     print(f"   URL: {url}")
