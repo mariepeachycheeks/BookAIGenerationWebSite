@@ -103,7 +103,7 @@ class LMStudioClient:
             "Format: Separate each page with '---' (three dashes). Include a title at the beginning and a moral at the end.\n"
             "IMPORTANT: The moral MUST be on a separate page, preceded by '---'\n"
             "Example format:\n"
-            "Title: [Story Title]\n"
+            "[Story Title]\n"
             "---\n"
             "[Text for page 1]\n"
             "---\n"
