@@ -260,13 +260,20 @@ def generate_prompts_json(story_json: str, story_id: int, output_path: str) -> b
         "NEGATIVE": DEFAULT_NEGATIVE
     }
 
-    # Generate prompts for each page
+    # Generate prompts for each page (skip first page which is the title)
     for i, page in enumerate(pages, start=1):
+        # Skip the first page (title)
+        if i == 1:
+            print(f"⏭️  Skipping page 1 (title page)...")
+            continue
+
         print(f"🖼️  Generating prompt for page {i}...")
         page_text = page.get('text', '')
         prompts = generate_prompt_for_page(page_text, i, characters)
-        result[f"POSITIVE_Img{i}"] = prompts["positive"]
-        result[f"NEGATIVE_Img{i}"] = prompts["negative"]
+        # Generate image numbers starting from 1 (even though we skip page 1)
+        img_num = i - 1
+        result[f"POSITIVE_Img{img_num}"] = prompts["positive"]
+        result[f"NEGATIVE_Img{img_num}"] = prompts["negative"]
 
     # Save to file
     try:
