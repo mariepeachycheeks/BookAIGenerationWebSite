@@ -118,7 +118,7 @@
             id="page-{{ item.page }}"
             data-page-type="{{ 'title' if item.page == 1 else ('moral' if 'moral' in item.text.lower() or 'morale' in item.text.lower() else 'normal') }}"
           >
-            {% if item.image_url %}
+            {% if item.image_url and item.page != 1 %}
             <img
               src="{{ item.image_url }}"
               alt="Image page {{ item.page }}"

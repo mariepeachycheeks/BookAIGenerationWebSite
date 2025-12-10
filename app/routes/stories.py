@@ -142,11 +142,18 @@ def view_story(story_id):
         for i, page in enumerate(pages_list, start=1):
             page['image_url'] = None
 
+            # Skip image for first page (title page)
+            if i == 1:
+                continue
+
+            # Map page numbers to image numbers (page 2 -> Img1, page 3 -> Img2, etc.)
+            img_num = i - 1
+
             # Chercher l'image correspondant à cette page
             if os.path.exists(comfy_output_dir):
                 for filename in os.listdir(comfy_output_dir):
-                    # Chercher les fichiers qui correspondent à Story_{id}_*_Img{i}_*
-                    if filename.startswith(story_prefix) and f"Img{i}_" in filename and filename.lower().endswith(('.png', '.jpg', '.jpeg')):
+                    # Chercher les fichiers qui correspondent à Story_{id}_*_Img{img_num}_*
+                    if filename.startswith(story_prefix) and f"Img{img_num}_" in filename and filename.lower().endswith(('.png', '.jpg', '.jpeg')):
                         # Copier l'image dans le dossier static pour la servir
                         static_images_dir = os.path.join('app', 'static', 'images', 'generated', f'story_{story_id}')
                         os.makedirs(static_images_dir, exist_ok=True)
