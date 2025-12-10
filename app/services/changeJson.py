@@ -20,6 +20,7 @@ def changeJson(ai_response):
             clean_section = re.sub(r'\*\*Page\s*\d+\*\*', '', section)
             clean_section = re.sub(r'Page\s*\d+', '', clean_section)
             clean_section = re.sub(r'\*\*', '', clean_section)
+            clean_section = re.sub(r'^[Tt]itle:\s*', '', clean_section)
             clean_section = clean_section.strip()
 
             # Détecter si c'est la morale
