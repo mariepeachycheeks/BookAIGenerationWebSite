@@ -195,17 +195,17 @@ def generate_images(story_id):
         # Ajouter le chemin PromptsImages au PYTHONPATH pour l'import de LMStudioClient
         prompts_images_dir = os.path.join(os.path.dirname(__file__), '..', '..', 'PromptsImages')
 
-        print(f"📁 PromptsImages directory: {prompts_images_dir}")
-        print(f"📄 Story response type: {type(story.ai_response)}")
-        print(f"📝 Story response preview: {story.ai_response[:200] if story.ai_response else 'None'}...")
+        print(f"PromptsImages directory: {prompts_images_dir}")
+        print(f"Story response type: {type(story.ai_response)}")
+        print(f"Story response preview: {story.ai_response[:200] if story.ai_response else 'None'}...")
 
         # Importer le module de génération
         sys.path.insert(0, prompts_images_dir)
         from generate_for_story import generate_prompts_json
 
         # Générer les prompts avec LM Studio
-        print(f"🎨 Generating AI-powered prompts for Story #{story_id}...")
-        print(f"🔗 Calling LM Studio at http://127.0.0.1:1234/v1")
+        print(f"Generating AI-powered prompts for Story #{story_id}...")
+        print(f"Calling LM Studio at http://127.0.0.1:1234/v1")
 
         success = generate_prompts_json(story.ai_response, story_id, prompts_output_path)
 
@@ -215,14 +215,14 @@ def generate_images(story_id):
             flash('ERROR: Erreur: LM Studio n\'est pas disponible. Veuillez:\n1. Démarrer LM Studio\n2. Charger le modèle qwen2.5:latest\n3. Démarrer le serveur (port 1234)\n4. Réessayer', 'error')
             return redirect(url_for('stories.list_stories'))
 
-        print(f"SUCCESS: AI-powered prompts generated successfully!")
-        print(f"📄 Prompts saved to: {prompts_output_path}")
+        print(f"AI-powered prompts generated successfully!")
+        print(f"Prompts saved to: {prompts_output_path}")
         flash('Prompts AI générés avec succès! Génération des images en cours...', 'success')
 
     except Exception as e:
         import traceback
         print(f"ERROR: Error generating prompts: {e}")
-        print(f"🔍 Traceback: {traceback.format_exc()}")
+        print(f"Traceback: {traceback.format_exc()}")
         flash(f'Erreur lors de la génération des prompts: {str(e)}', 'error')
         return redirect(url_for('stories.list_stories'))
 
@@ -233,12 +233,12 @@ def generate_images(story_id):
         return redirect(url_for('stories.list_stories'))
 
     print(f"\n{'='*60}")
-    print(f"SUCCESS: prompts.json successfully created!")
-    print(f"📄 File location: {prompts_output_path}")
+    print(f"prompts.json successfully created!")
+    print(f"File location: {prompts_output_path}")
     print(f"{'='*60}\n")
 
     # Maintenant on peut lancer ComfyUI
-    print(f"🚀 Launching ComfyUI...")
+    print(f"Launching ComfyUI...")
     script_path = os.path.join(os.path.dirname(__file__), '..', '..', 'Comfy', 'run-mac.command')
 
     try:
@@ -346,51 +346,6 @@ def check_story_status(story_id):
 
 
 
-"""    # Division simple : environ 500 caractères par page
-        chars_per_page = 500
-        pages_list = []
-
-        # Si nb_pages est défini, on utilise ça
-        if hasattr(story, 'nb_pages') and story.nb_pages:
-            num_pages = int(story.nb_pages)
-            chars_per_page = len(text) // num_pages if num_pages > 0 else 500
-
-        page_num = 1
-        start = 0
-        while start < len(text):
-            end = start + chars_per_page
-            # Essayer de couper à la fin d'une phrase
-            if end < len(text):
-                # Chercher le dernier point
-                last_period = text[start:end].rfind('.')
-                if last_period > chars_per_page // 2:  # Au moins à mi-page
-                    end = start + last_period + 1
-
-            page_text = text[start:end].strip()
-
-            # Vérifier si un fichier audio existe pour cette page
-            audio_path = f"output_audio/story_{story_id}/page_{page_num}.wav"
-            audio_url = None
-            if os.path.exists(os.path.join('app/static', audio_path)):
-                audio_url = url_for('static', filename=audio_path)
-
-            pages_list.append({
-                'page': page_num,
-                'text': page_text,
-                'audio_url': audio_url
-            })
-
-            page_num += 1
-            start = end
-    else:
-        # Pas de réponse IA, juste afficher la demande
-        pages_list = [{
-            'page': 1,
-            'text': story.text,
-            'audio_url': None
-        }]
-
-    return render_template('stories/story.html', stories=pages_list, story=story)*/"""
 
 
 
@@ -473,7 +428,7 @@ def upload_audio():
         # Retourner la réponse de succès
         return jsonify({
             'success': True,
-            'message': 'Voix enregistrée avec succès! 🎉',
+            'message': 'Voix enregistrée avec succès!',
             'voice_id': voice_recording.id,
             'voice_name': voice_name,
             'filename': filename,
