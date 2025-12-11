@@ -125,15 +125,15 @@ class StyleFilterService:
                 return valid_styles[:2]  # Retourner au maximum 2 styles
 
             else:
-                print(f"❌ Erreur HTTP {response.status_code}: {response.text}")
+                print(f"ERROR: Erreur HTTP {response.status_code}: {response.text}")
                 return ["other", "fiction"]
 
         except requests.exceptions.Timeout:
-            print("⚠️ Timeout lors de la détection de styles")
+            print("WARNING: Timeout lors de la détection de styles")
             return ["other", "fiction"]
 
         except Exception as e:
-            print(f"❌ Erreur lors de la détection de styles: {e}")
+            print(f"ERROR: Erreur lors de la détection de styles: {e}")
             return ["other", "fiction"]
 
     def get_style_description(self, style_name):

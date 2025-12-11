@@ -45,7 +45,7 @@ class TTSService:
         self.tts = None
 
         if not TTS_AVAILABLE:
-            print("⚠️ Service TTS désactivé (bibliothèque TTS non installée)")
+            print("WARNING: Service TTS désactivé (bibliothèque TTS non installée)")
 
     def _get_tts(self):
         """Charge le modèle TTS (lazy loading)"""
@@ -53,7 +53,7 @@ class TTSService:
             raise RuntimeError("TTS non disponible. Installez avec: pip install TTS")
 
         if self.tts is None:
-            print(f"🔊 Chargement du modèle TTS: {self.model_name}")
+            print(f"LOADING: Chargement du modèle TTS: {self.model_name}")
             self.tts = TTSModel(self.model_name)
         return self.tts
 
@@ -128,11 +128,11 @@ class TTSService:
                     file_path=output_file
                 )
 
-            print(f"✅ Audio généré: {output_file}")
+            print(f"SUCCESS: Audio généré: {output_file}")
             return output_file
 
         except Exception as e:
-            print(f"❌ Erreur lors de la génération audio: {e}")
+            print(f"ERROR: Erreur lors de la génération audio: {e}")
             raise
 
     def generate_story_audio(self, story_id, pages_text, language="en",
@@ -180,7 +180,7 @@ class TTSService:
                     'audio_path': output_file
                 })
             except Exception as e:
-                print(f"⚠️ Erreur page {page_num}: {e}")
+                print(f"WARNING: Erreur page {page_num}: {e}")
                 audio_files.append({
                     'page': page_num,
                     'audio_path': None,

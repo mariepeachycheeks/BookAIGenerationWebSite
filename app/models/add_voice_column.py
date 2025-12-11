@@ -8,8 +8,8 @@ DB_PATH = '/Users/mariyavashchenko/Desktop/L3ProjetS1/fairytailes/instance/fairy
 try:
     # Check if database exists
     if not os.path.exists(DB_PATH):
-        print(f"❌ Database not found at: {DB_PATH}")
-        print("⚠️ Please verify the path is correct.")
+        print(f"ERROR: Database not found at: {DB_PATH}")
+        print("WARNING: Please verify the path is correct.")
         exit(1)
     
     print(f"📂 Connecting to database: {DB_PATH}")
@@ -36,7 +36,7 @@ try:
             ADD COLUMN chosen_voice_id INTEGER
         """)
         conn.commit()
-        print("✅ Column 'chosen_voice_id' added successfully!")
+        print("SUCCESS: Column 'chosen_voice_id' added successfully!")
     
     # Verify the column was added
     cursor.execute("PRAGMA table_info(stories)")
@@ -47,7 +47,7 @@ try:
     
 except sqlite3.OperationalError as e:
     if "no such table" in str(e):
-        print(f"❌ Error: The 'stories' table doesn't exist!")
+        print(f"ERROR: Error: The 'stories' table doesn't exist!")
         # List all tables to help debug
         cursor.execute("SELECT name FROM sqlite_master WHERE type='table';")
         tables = cursor.fetchall()
@@ -55,11 +55,11 @@ except sqlite3.OperationalError as e:
         for table in tables:
             print(f"  - {table[0]}")
     elif "duplicate column name" in str(e):
-        print("⚠️ Column 'chosen_voice_id' already exists!")
+        print("WARNING: Column 'chosen_voice_id' already exists!")
     else:
-        print(f"❌ SQL Error: {e}")
+        print(f"ERROR: SQL Error: {e}")
 except Exception as e:
-    print(f"❌ Unexpected error: {e}")
+    print(f"ERROR: Unexpected error: {e}")
 finally:
     if 'conn' in locals():
         conn.close()

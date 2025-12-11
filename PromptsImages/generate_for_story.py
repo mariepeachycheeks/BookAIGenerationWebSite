@@ -16,7 +16,7 @@ DEFAULT_NEGATIVE = "ngtvH, ngtv, ngtvB"
 # Initialize LM Studio client
 client = LMStudioClient("http://10.42.191.183:1234/v1")
 
-print(f"🤖 Using model: {MODEL_NAME}")
+print(f"Using model: {MODEL_NAME}")
 
 
 def clean_text(text: str) -> str:
@@ -49,7 +49,7 @@ def parse_story_pages(story_json: str) -> List[Dict]:
 
     except (json.JSONDecodeError, ValueError):
         # --- TENTATIVE 2 : MODE SAUVETAGE (TEXTE BRUT) ---
-        print("⚠️ Warning: Input is not valid JSON. Switching to Raw Text parsing.")
+        print("Warning: Input is not valid JSON. Switching to Raw Text parsing.")
         
         # On découpe le texte par paragraphes (doubles sauts de ligne)
         # On ignore les lignes trop courtes ou vides
@@ -71,13 +71,13 @@ def parse_story_pages(story_json: str) -> List[Dict]:
             })
             
         if pages:
-            print(f"✅ Recovered {len(pages)} pages from raw text.")
+            print(f"SUCCESS: Recovered {len(pages)} pages from raw text.")
             return pages
         
-        print("❌ Error: Could not parse JSON and could not extract text pages.")
+        print("Error: Could not parse JSON and could not extract text pages.")
         return []
     except Exception as e:
-        print(f"❌ Unexpected error in parsing: {e}")
+        print(f"ERROR: Unexpected error in parsing: {e}")
         return []
 
 
@@ -206,7 +206,7 @@ def generate_prompt_for_page(page_text: str, page_index: int, characters: List[s
             "negative": DEFAULT_NEGATIVE
         }
     except Exception as e:
-        print(f"⚠️ Warning: Could not generate prompt for page {page_index}: {e}")
+        print(f"WARNING: Warning: Could not generate prompt for page {page_index}: {e}")
         return {
             "positive": f"{page_text}, children's storybook art, colorful illustration, fantasy style",
             "negative": DEFAULT_NEGATIVE
@@ -230,16 +230,16 @@ def generate_prompts_json(story_json: str, story_id: int, output_path: str) -> b
     print(f"{'='*60}\n")
 
     # Parse story pages
-    print(f"📝 Parsing story JSON...")
+    print(f"Parsing story JSON...")
     print(f"   JSON type: {type(story_json)}")
     print(f"   JSON length: {len(story_json) if story_json else 0} chars")
 
     pages = parse_story_pages(story_json)
     if not pages:
-        print("❌ Error: Could not parse story pages")
+        print("Error: Could not parse story pages")
         return False
 
-    print(f"✅ Successfully parsed {len(pages)} pages")
+    print(f"Successfully parsed {len(pages)} pages")
     for i, page in enumerate(pages[:3], 1):  # Show first 3 pages as sample
         text_preview = page.get('text', '')[:50]
         print(f"   Page {i}: {text_preview}...")
@@ -264,7 +264,7 @@ def generate_prompts_json(story_json: str, story_id: int, output_path: str) -> b
     for i, page in enumerate(pages, start=1):
         # Skip the first page (title)
         if i == 1:
-            print(f"⏭️  Skipping page 1 (title page)...")
+            print(f"SKIPPING: Skipping page 1 (title page)...")
             continue
 
         print(f"🖼️  Generating prompt for page {i}...")
@@ -283,10 +283,10 @@ def generate_prompts_json(story_json: str, story_id: int, output_path: str) -> b
         with open(output_file, 'w', encoding='utf-8') as f:
             json.dump([result], f, indent=2, ensure_ascii=False)
 
-        print(f"✅ Prompts saved to {output_path}")
+        print(f"SUCCESS: Prompts saved to {output_path}")
         return True
     except Exception as e:
-        print(f"❌ Error saving file: {e}")
+        print(f"ERROR: Error saving file: {e}")
         return False
 
 

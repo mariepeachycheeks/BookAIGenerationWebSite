@@ -8,14 +8,13 @@ import subprocess
 import json
 import shutil
 from app.services.changeJson import changeJson
-#from app.services.tts_service import generate_story_audio
 try:
     from TTS.api import TTS as TTSModel
     TTS_AVAILABLE = True
 except ImportError:
     TTSModel = None
     TTS_AVAILABLE = False
-    print("⚠️ TTS module not available. Audio generation will be limited.")
+    print("WARNING: TTS module not available. Audio generation will be limited.")
 
 try:
     from app.services.tts_service import TTSService
@@ -95,21 +94,15 @@ def view_story(story_id):
             flash('Une erreur s\'est produite lors de la génération de l\'histoire. Veuillez réessayer.', 'error')
             return redirect(url_for('stories.list_stories'))
 
-        # Supposons qu'on divise par paragraphes ou par nombre de caractères
         text = story.ai_response
-        print(text)
         pages_list = changeJson(text)
-        print ('I print now changed text')
-        print(text)
         tts_service = TTSService()
 
         directory_path = f"static/output_audio/story_{story_id}"
 
         if not(os.path.exists(directory_path)):
             os.makedirs(directory_path, exist_ok=True)
-            #speaker = tts_service.change_format_to_wav("app/static/input_audio/audio_test_fr.m4a")
         speaker_wav_path = "app/static/voices_input/voice_fr.wav"
-        
         if story.chosen_voice_id:
             voice_recording = VoiceRecording.query.filter_by(id=story.chosen_voice_id).first()
             
@@ -117,11 +110,8 @@ def view_story(story_id):
                 speaker_wav_path = voice_recording.file_path
         try:
             tts_service.generate_story_audio(story_id, pages_list, language ="fr-fr", speaker_wav=speaker_wav_path)
-            #message pour yassine - il faut sauvegarder cette nouvelle version de storydans la base de donnée sinon il faut recreer audio a chaque fois
-            print("❤️‍🔥i print story with an audio")
-            print(pages_list)
         except Exception as e:
-            print(f"⚠️ Erreur lors de la génération audio: {e}")
+            print(f"WARNING: Erreur lors de la génération audio: {e}")
             # Continuer sans audio en cas d'erreur
             for page in pages_list:
                 page['audio_url'] = None
@@ -221,29 +211,29 @@ def generate_images(story_id):
 
         if not success:
             # LM Studio a échoué - BLOQUER le lancement de ComfyUI
-            print("❌ LM Studio generation failed - STOPPING!")
-            flash('❌ Erreur: LM Studio n\'est pas disponible. Veuillez:\n1. Démarrer LM Studio\n2. Charger le modèle qwen2.5:latest\n3. Démarrer le serveur (port 1234)\n4. Réessayer', 'error')
+            print("ERROR: LM Studio generation failed - STOPPING!")
+            flash('ERROR: Erreur: LM Studio n\'est pas disponible. Veuillez:\n1. Démarrer LM Studio\n2. Charger le modèle qwen2.5:latest\n3. Démarrer le serveur (port 1234)\n4. Réessayer', 'error')
             return redirect(url_for('stories.list_stories'))
 
-        print(f"✅ AI-powered prompts generated successfully!")
+        print(f"SUCCESS: AI-powered prompts generated successfully!")
         print(f"📄 Prompts saved to: {prompts_output_path}")
         flash('Prompts AI générés avec succès! Génération des images en cours...', 'success')
 
     except Exception as e:
         import traceback
-        print(f"❌ Error generating prompts: {e}")
+        print(f"ERROR: Error generating prompts: {e}")
         print(f"🔍 Traceback: {traceback.format_exc()}")
         flash(f'Erreur lors de la génération des prompts: {str(e)}', 'error')
         return redirect(url_for('stories.list_stories'))
 
     # Vérifier que le fichier prompts.json a bien été créé
     if not os.path.exists(prompts_output_path):
-        print(f"❌ Error: prompts.json not found at {prompts_output_path}")
+        print(f"ERROR: Error: prompts.json not found at {prompts_output_path}")
         flash('Erreur: Le fichier prompts.json n\'a pas été créé', 'error')
         return redirect(url_for('stories.list_stories'))
 
     print(f"\n{'='*60}")
-    print(f"✅ prompts.json successfully created!")
+    print(f"SUCCESS: prompts.json successfully created!")
     print(f"📄 File location: {prompts_output_path}")
     print(f"{'='*60}\n")
 
@@ -260,7 +250,7 @@ def generate_images(story_id):
             start_new_session=True,
             cwd=os.path.join(os.path.dirname(__file__), '..', '..', 'Comfy')
         )
-        print(f"✅ ComfyUI process started (PID: {process.pid})")
+        print(f"SUCCESS: ComfyUI process started (PID: {process.pid})")
     except Exception as e:
         flash(f'Erreur lors du lancement de ComfyUI: {str(e)}', 'error')
         return redirect(url_for('stories.view_story', story_id=story_id))
@@ -458,7 +448,7 @@ def upload_audio():
         file_path = os.path.join(upload_folder, filename)
         audio_file.save(file_path)
 
-        print(f"✅ Audio saved successfully: {file_path}")
+        print(f"SUCCESS: Audio saved successfully: {file_path}")
 
         # Chemin relatif pour l'accès web
         relative_path = f"voice_input/{filename}"
@@ -478,7 +468,7 @@ def upload_audio():
         db.session.add(voice_recording)
         db.session.commit()
 
-        print(f"✅ Voice recording saved to database: {voice_recording.id}")
+        print(f"SUCCESS: Voice recording saved to database: {voice_recording.id}")
 
         # Retourner la réponse de succès
         return jsonify({
@@ -492,7 +482,7 @@ def upload_audio():
         }), 200
 
     except Exception as e:
-        print(f"❌ Error uploading audio: {e}")
+        print(f"ERROR: Error uploading audio: {e}")
         db.session.rollback()
         return jsonify({
             'success': False,
@@ -563,9 +553,9 @@ def delete_voice(voice_id):
     try:
         if os.path.exists(voice.file_path):
             os.remove(voice.file_path)
-            print(f"✅ Audio file deleted: {voice.file_path}")
+            print(f"SUCCESS: Audio file deleted: {voice.file_path}")
     except Exception as e:
-        print(f"⚠️ Could not delete audio file: {e}")
+        print(f"WARNING: Could not delete audio file: {e}")
 
     # Supprimer de la base de données
     voice_name = voice.name

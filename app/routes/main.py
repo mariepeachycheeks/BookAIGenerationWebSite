@@ -33,9 +33,9 @@ def generate_story_async(app, story_id, prompt, age, language, pages):
                 story.ai_response = ai_response
                 story.detected_styles = styles_str
                 db.session.commit()
-                print(f"✅ Histoire {story_id} générée avec succès")
+                print(f"SUCCESS: Histoire {story_id} générée avec succès")
         except Exception as e:
-            print(f"❌ Erreur lors de la génération de l'histoire {story_id}: {e}")
+            print(f"ERROR: Erreur lors de la génération de l'histoire {story_id}: {e}")
             # Sauvegarder l'erreur dans la base de données
             story = Story.query.get(story_id)
             if story:

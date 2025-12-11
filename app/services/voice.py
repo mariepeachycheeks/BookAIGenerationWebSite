@@ -12,7 +12,7 @@ try:
 except ImportError:
     TTS_AVAILABLE = False
     TTSModel = None
-    print("⚠️ TTS module not available in voice.py")
+    print("WARNING: TTS module not available in voice.py")
 
 from datetime import datetime
 
@@ -22,11 +22,11 @@ try:
 except ImportError:
     PYDUB_AVAILABLE = False
     AudioSegment = None
-    print("⚠️ pydub not available")
+    print("WARNING: pydub not available")
 
 def change_format_to_wav (audioname):
     if not PYDUB_AVAILABLE:
-        print("⚠️ pydub not available, cannot convert audio format")
+        print("WARNING: pydub not available, cannot convert audio format")
         return None
 
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -41,7 +41,7 @@ def change_format_to_wav (audioname):
 
 def generate_audio (text="test text to be transitioned to audio", output_file = "static/output_audio",tts=None, voice = 'voices_input/voices_input20251002_122401.wav' ):
     if not TTS_AVAILABLE:
-        print("⚠️ TTS not available, skipping audio generation")
+        print("WARNING: TTS not available, skipping audio generation")
         return None
 
     if tts is None:
