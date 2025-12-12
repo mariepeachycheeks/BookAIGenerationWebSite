@@ -11,7 +11,7 @@
             align-items: center;
             justify-content: center;
             min-height: 100vh;
-            /* Fond radial violet profond comme list.html */
+            /* Fond radial violet profond */
             background: radial-gradient(circle at top, #6D3A8E 0%, #2D0A43 60%, #2D0A43 100%);
             overflow: hidden;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -76,25 +76,31 @@
             font-weight: bold;
         }
 
+        /* --- NOUVEAU STYLE POUR LE DRAGON --- */
         .spinner-container {
             margin: 2rem 0;
+            height: 140px; /* Hauteur ajustée pour laisser la place à l'animation */
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .spinner {
-            width: 60px;
-            height: 60px;
-            border: 4px solid rgba(255, 205, 123, 0.1);
-            border-top: 4px solid #ffcd7b;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 0 auto;
-            box-shadow: 0 0 15px rgba(255, 205, 123, 0.2);
+        .dragon-loader {
+            width: 120px; /* Taille du dragon, ajustez si nécessaire */
+            height: auto;
+            /* Animation : vol infini de 3 secondes */
+            animation: dragonFly 3s ease-in-out infinite;
+            /* Ombre portée pour donner de la profondeur */
+            filter: drop-shadow(0 15px 10px rgba(0,0,0,0.4));
         }
 
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+        /* Animation de vol : monte et descend doucement */
+        @keyframes dragonFly {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); } /* Monte de 20px et penche un peu */
+            100% { transform: translateY(0px) rotate(0deg); }
         }
+        /* ------------------------------------ */
 
         .status-message {
             color: #ffcd7b;
@@ -149,9 +155,8 @@
         </p>
 
         <div class="spinner-container">
-            <div class="spinner"></div>
+            <img src="{{ url_for('static', filename='data/dragon2.png') }}" alt="Dragon volant écrivant" class="dragon-loader">
         </div>
-
         <div class="progress-bar-container">
             <div class="progress-bar" id="progressBar"></div>
         </div>
@@ -162,7 +167,7 @@
     </div>
 
     <script>
-        const storyId = {{ story_id }};
+        const storyId = "{{ story_id }}";
         let progress = 0;
         let checkInterval;
         let progressInterval;

@@ -15,7 +15,6 @@
             overflow-y: auto;
             min-height: 100vh;
             padding: 2rem 0;
-            /* fond global plus sombre violet */
             background: radial-gradient(circle at top, #6D3A8E 0%, #2D0A43 60%, #2D0A43 100%);
             color: #fffada;
         }
@@ -26,17 +25,37 @@
             padding: 0 2rem 2rem 2rem;
         }
 
+        /* --- TITRE ET DRAGON --- */
         .page-title {
-            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* J'ai augmenté l'espace ici pour écarter les éléments */
+            gap: 1rem; 
+            margin-bottom: 3rem;
+        }
+
+        .title-icon {
+            height: 95px; /* Légèrement plus grand */
+            width: auto;
+          
+            filter: drop-shadow(0 0 5px rgba(255, 205, 123, 0.6));
+            
+            /* Décalage vers la gauche : on ajoute une marge à droite */
+            margin-right: 1.5rem; 
+        }
+        
+
+        .title-text {
             font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
             background: linear-gradient(135deg, #ffa719 0%, #ffcd7b 50%, #fffada 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            margin-bottom: 3rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
         }
+        /* ----------------------- */
 
         .stories-grid {
             display: grid;
@@ -46,12 +65,12 @@
         }
 
         .story-card {
-            background: rgba(45, 10, 67, 0.85); /* basé sur #2D0A43 */
+            background: rgba(45, 10, 67, 0.85);
             border-radius: 20px;
             padding: 1.8rem;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            border: 1px solid rgba(255, 205, 123, 0.5); /* #ffcd7b */
+            border: 1px solid rgba(255, 205, 123, 0.5);
             backdrop-filter: blur(20px) saturate(180%);
             -webkit-backdrop-filter: blur(20px) saturate(180%);
             position: relative;
@@ -76,8 +95,8 @@
 
         .story-card:hover {
             transform: translateY(-8px);
-            box-shadow: 0 16px 48px rgba(109, 58, 142, 0.6); /* #6D3A8E */
-            border-color: rgba(255, 250, 218, 0.9); /* #fffada */
+            box-shadow: 0 16px 48px rgba(109, 58, 142, 0.6);
+            border-color: rgba(255, 250, 218, 0.9);
             background: rgba(45, 10, 67, 0.95);
         }
 
@@ -87,7 +106,7 @@
             align-items: center;
             margin-bottom: 1.2rem;
             padding-bottom: 0.8rem;
-            border-bottom: 1px solid rgba(255, 205, 123, 0.4); /* #ffcd7b */
+            border-bottom: 1px solid rgba(255, 205, 123, 0.4);
         }
 
         .story-id {
@@ -283,7 +302,7 @@
         .empty-state {
             text-align: center;
             padding: 5rem 2rem;
-            background: rgba(255, 250, 218, 0.98); /* #fffada */
+            background: rgba(255, 250, 218, 0.98);
             border-radius: 24px;
             border: 2px dashed rgba(255, 205, 123, 0.7);
             backdrop-filter: blur(10px);
@@ -338,8 +357,11 @@
 
 <body>
     <div class="stories-container">
-        <h1 class="page-title">Mes Histoires</h1>
-
+        <h1 class="page-title">
+            <img src="{{ url_for('static', filename='data/dragon4.png') }}" alt="Dragon Bibliothèque" class="title-icon">
+            <span class="title-text">Mes Histoires</span>
+        </h1>
+        
         {% if stories %}
         <div class="stories-grid">
             {% for story in stories %}

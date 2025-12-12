@@ -4,7 +4,7 @@
 <head>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<title>Connexion</title>
+	<title>Connexion - Fairytailes</title>
 	<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
     <style>
       /* Styles Magiques unifiés */
@@ -30,21 +30,33 @@
         text-align: center;
       }
       
-      .logo {
-        font-size: 2rem;
-        font-weight: bold;
-        margin-bottom: 1rem;
-        color: #ffcd7b;
-        text-shadow: 0 0 10px rgba(255, 205, 123, 0.5);
+      /* NOUVEAUX STYLES POUR LE LOGO DRAGON ET LE TITRE */
+      .logo-img {
+        width: 200px; 
+        height: auto;
+        margin-bottom: 0.1rem;
+        /* Ajoute une lueur douce autour du dragon pour l'intégrer au thème */
+        filter: drop-shadow(0 0 15px rgba(255, 205, 123, 0.4));
       }
-      
-      h1 {
+
+      .brand-title {
+        font-size: 2.2rem;
+        font-weight: bold;
+        margin: 0 0 1.5rem 0; /* Espace sous le titre "Fairytailes" */
+        color: #ffcd7b;
+        text-shadow: 0 0 10px rgba(255, 205, 123, 0.6);
+      }
+
+      /* Style modifié pour le sous-titre "Connexion" */
+      h2.connexion-title {
         background: linear-gradient(135deg, #ffa719 0%, #ffcd7b 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
         margin-bottom: 0.5rem;
+        font-size: 1.8rem;
       }
+      /* FIN DES NOUVEAUX STYLES */
       
       .lead { color: #fffada; opacity: 0.8; margin-bottom: 2rem; }
       
@@ -111,9 +123,10 @@
 
 <body class="page-login">
 	<main class="login-panel">
-		<div class="logo">Fairytailes</div>
-		<h1>Connexion</h1>
-		<p class="lead">Accédez à votre espace sécurisé</p>
+        <img src="{{ url_for('static', filename='data/dragon1.png') }}" alt="Logo Fairytailes" class="logo-img">
+		<div class="brand-title">Fairytailes</div>
+        <h2 class="connexion-title">Connexion</h2>
+        <p class="lead">Accédez à votre espace sécurisé</p>
 
 		{% with messages = get_flashed_messages(with_categories=true) %}
 			{% if messages %}

@@ -13,7 +13,7 @@ LM_MODEL="qwen/qwen3-8b"
 
 
 class LMStudioClient:
-    def __init__(self, base_url="http://127.0.0.1:1234"): 
+    def __init__(self, base_url="http://10.42.189.132:1234"): 
         self.base_url = base_url
         self.chat_endpoint = f"{base_url}/v1/chat/completions"
     

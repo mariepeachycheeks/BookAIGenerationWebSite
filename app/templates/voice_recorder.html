@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>🎙️ Enregistrer ma voix</title>
+    <title>Enregistrer ma voix - Fairytailes</title>
     <link rel="stylesheet" href="static/css/recorder.css" />
     <style>
       body {
@@ -15,7 +15,17 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding: 2rem;
+        /* MODIFICATION ICI : Padding haut réduit à 1rem pour remonter le bouton retour */
+        padding: 1rem 2rem 2rem 2rem;
+      }
+
+      /* MODIFICATION : Le bouton retour a maintenant un peu de marge en bas pour ne pas coller au titre */
+      .back-link {
+        width: 100%;
+        max-width: 600px;
+        display: flex;
+        justify-content: flex-start; /* Aligné à gauche */
+        margin-bottom: 1.5rem;
       }
 
       .back-link a {
@@ -27,11 +37,31 @@
         background: rgba(45, 10, 67, 0.6);
         border: 1px solid rgba(255, 205, 123, 0.3);
         transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
       }
       
       .back-link a:hover {
         background: rgba(45, 10, 67, 0.9);
         box-shadow: 0 0 15px rgba(255, 205, 123, 0.2);
+        transform: translateY(-2px);
+      }
+
+      /* Container pour aligner le dragon et le titre */
+      .title-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      /* NOUVEAU STYLE POUR LE DRAGON */
+      .dragon-icon {
+        width: 100px; /* Ajustez la taille selon vos goûts */
+        height: auto;
+        filter: drop-shadow(0 0 10px rgba(255, 205, 123, 0.4)); /* Petite lueur magique */
       }
 
       h2 {
@@ -40,7 +70,8 @@
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
-        margin-bottom: 2rem;
+        margin: 0; /* La marge est gérée par le container maintenant */
+        line-height: 1.2;
       }
 
       section {
@@ -70,6 +101,7 @@
         background: rgba(0, 0, 0, 0.2);
         color: #fffada;
         font-size: 1rem;
+        box-sizing: border-box; /* Important pour que le padding ne dépasse pas */
       }
       
       input[type="text"]:focus {
@@ -119,7 +151,7 @@
         color: white;
       }
 
-      /* Bouton Confirmer (Vert/Turquoise -> Violet ici pour le thème) */
+      /* Bouton Confirmer (Violet thème) */
       #confirmBtn {
         background: linear-gradient(135deg, #6D3A8E, #2D0A43);
         color: #fffada;
@@ -166,7 +198,10 @@
       <a href="{{ url_for('stories.my_voices') }}">← Retour à mes voix</a>
     </div>
 
-    <h2>🎧 Enregistrer ma voix</h2>
+    <div class="title-container">
+        <img src="{{ url_for('static', filename='data/dragon5.png') }}" alt="Dragon chanteur" class="dragon-icon">
+        <h2>Enregistrer ma voix</h2>
+    </div>
 
     <section class="voice-name-section">
       <label for="voiceName">Nom de la voix :</label>
@@ -181,7 +216,7 @@
     <section class="voiceover-section">
       <h3 class="instruction">Lisez ce texte à voix haute :</h3>
       <p class="read_text">
-        Je veux être la voix off pour le livre audio de mon enfant bien-aimé ❤️
+        Je veux être la voix off pour le livre audio de mon enfant bien-aimé 
       </p>
     </section>
 
@@ -190,15 +225,15 @@
 
       <button id="stopBtn" class="btn" disabled>Arrêter</button>
 
-      <button id="confirmBtn" class="btn" disabled>✅ Confirmer & Sauvegarder</button>
+      <button id="confirmBtn" class="btn" disabled>Confirmer & Sauvegarder</button>
 
-      <button id="redoBtn" class="btn" disabled>🔁 Recommencer</button>
+      <button id="redoBtn" class="btn" disabled> Recommencer</button>
     </div>
 
     <audio id="audioPreview" controls style="display: none"></audio>
 
     <span id="successMessage"
-      >Voix enregistrée avec succès ! 🧸</span
+      >Voix enregistrée avec succès ! </span
     >
 
     <script src="static/js/audio_recorder.js"></script>

@@ -13,7 +13,7 @@ MODEL_NAME = "qwen/qwen2.5-vl-7b"
 DEFAULT_NEGATIVE = "ngtvH, ngtv, ngtvB"
 
 # Initialize our local LM Studio client
-client = LMStudioClient("http://10.42.191.183:1234/v1")
+client = LMStudioClient("http://10.42.189.132:1234/v1")
 
 
 # ------------------------------------------------------
