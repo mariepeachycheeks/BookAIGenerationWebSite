@@ -1,19 +1,19 @@
-# 📚 Fairytailes - Générateur d'Histoires Illustrées pour Enfants
+# Fairytailes - Générateur d'Histoires Illustrées pour Enfants
 
 Application web Flask qui génère automatiquement des histoires personnalisées pour enfants avec illustrations et narration audio, en utilisant l'IA.
 
-## ✨ Fonctionnalités
+##  Fonctionnalités
 
-- 🎨 **Génération d'histoires** personnalisées avec IA
-- 🖼️ **Génération d'images** via ComfyUI + Stable Diffusion
-- 🎙️ **Narration audio** avec voix personnalisée (enregistrement et clonage)
-- 📖 **Interface livre interactif** avec effet de page tournée
-- 👤 **Gestion utilisateurs** (authentification, profils)
-- 💾 **Sauvegarde** et historique des histoires
-- 🌍 **Multilingue** (Français, Anglais, Espagnol)
-- 🎯 **Paramètres personnalisables** (âge, nombre de pages, style)
+-  **Génération d'histoires** personnalisées avec IA
+-  **Génération d'images** via ComfyUI + Stable Diffusion
+-  **Narration audio** avec voix personnalisée (enregistrement et clonage)
+-  **Interface livre interactif** avec effet de page tournée
+-  **Gestion utilisateurs** (authentification, profils)
+-  **Sauvegarde** et historique des histoires
+-  **Multilingue** (Français, Anglais, Espagnol)
+-  **Paramètres personnalisables** (âge, nombre de pages, style)
 
-## 🏗️ Architecture du Projet
+##  Architecture du Projet
 
 ```
 fairytailes/
@@ -50,6 +50,7 @@ fairytailes/
 
 ### Prérequis
 
+- version numpy = 1.26.4
 - Python 3.8+
 - Node.js (pour certains outils)
 - [LM Studio](https://lmstudio.ai) (pour génération de prompts IA)
@@ -75,7 +76,7 @@ pip install -r requirements.txt
 1. **Base de données**: Créée automatiquement au premier lancement
 2. **LM Studio**:
    - Télécharger et installer LM Studio
-   - Charger le modèle `qwen2.5:latest`
+   - Charger le modèle `qwen/qwen3-8b`
    - Démarrer le serveur local (port 1234)
 3. **ComfyUI**: Installer selon la documentation officielle
 
@@ -224,7 +225,6 @@ Créer un fichier `.env`:
 ```env
 FLASK_APP=run.py
 FLASK_ENV=development
-SECRET_KEY=votre_clé_secrète
 DATABASE_URL=sqlite:///instance/fairytales.db
 LM_STUDIO_URL=http://127.0.0.1:1234/v1
 COMFYUI_PORT=8188
@@ -263,12 +263,12 @@ curl http://127.0.0.1:1234/v1/models
 - Vérifier les fichiers dans `app/static/voice_input/`
 - Vérifier les enregistrements dans la base de données
 
-## 📚 Documentation
+## Documentation
 
 - [PromptsImages/README.md](PromptsImages/README.md) - Système de génération de prompts
 - [Comfy/README.md](Comfy/README.md) - Configuration ComfyUI (si existe)
 
-## 🤝 Contribution
+## Contribution
 
 Pour contribuer au projet:
 
@@ -278,11 +278,11 @@ Pour contribuer au projet:
 4. Push vers la branche (`git push origin feature/AmazingFeature`)
 5. Ouvrir une Pull Request
 
-## 📄 Licence
+## Licence
 
-Ce projet est sous licence [à définir].
+Ce projet est sous licence MIT.
 
-## 👥 Équipe
+## Équipe
 
 Projet réalisé dans le cadre de L3 Informatique - Université Lyon 1
 
